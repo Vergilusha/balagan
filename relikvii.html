@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реликвии — Балаган безумия · Кодекс Балагана</title>
+<meta name="description" content="Все 22 реликвии режима Dota 2 «Балаган безумия»: что дают, рецепты сборки с картинками, пулы 29 героев, популярность и трекер достижения «Создайте каждую реликвию».">
+<meta name="theme-color" content="#15181d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#15181d;--bg-2:#1a1e24;--bg-hero:#111418;
+  --panel-1:#1b1f25;--panel-2:#23282e;--panel-3:#2b323c;
+  --line:rgba(51,64,86,.38);--line-strong:rgba(51,64,86,.70);
+  --shadow-card:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -18px rgba(0,0,0,.8);
+  --text-hi:#f2f4f6;--text:#cfd4da;--text-mute:#8d97a5;
+  --gold:#e3c77d;--gold-deep:#c9a24b;--gold-grad:linear-gradient(180deg,#f4ece0,#c9b08a);
+  --mint:#7fe0c0;--violet:#a996ff;--azure:#0396ff;--sky:#62c6ff;
+  --g-common:#2fb143;--g-uncommon:#6aa5f8;--g-rare:#ec57ce;--g-legendary:#ffd45c;--g-ancient:#ff8f3d;--g-divine:#6ff2ff;--g-immortal:#c48bff;--g-eerie:#ff4a4a;
+  --tier-s:#ff7a45;--tier-a:#f2c14e;--tier-b:#5fb3ff;--tier-c:#8a94a6;--tier-ink:#10131a;
+  --font-display:"Cinzel","Cormorant Garamond","Reaver","Trajan Pro",Georgia,serif;
+  --font-ui:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--t:.15s cubic-bezier(.22,1,.36,1);
+  --r-panel:14px;--r-el:10px;--r-pill:999px;
+  --header-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (min-width:760px){body{font-size:16px}}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;color:var(--text-hi);margin:0;letter-spacing:.01em}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.08}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.12}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #62c6ff;outline-offset:2px}
+.tnum,table,.num{font-variant-numeric:lining-nums tabular-nums}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:760px){.container{padding:0 24px}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--gold);color:#1a1e24;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip:focus{left:12px}
+[id]{scroll-margin-top:76px}
+.muted{color:var(--text-mute)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--font-ui);letter-spacing:.04em;padding:4px 8px;border-radius:999px;border:1px solid rgba(169,150,255,.45);color:#cfc5ff;background:rgba(169,150,255,.08);white-space:nowrap;vertical-align:middle}
+.tag.calc{border-color:rgba(98,198,255,.45);color:#a9dcff;background:rgba(98,198,255,.08)}
+.tag.src{border-color:rgba(127,224,192,.4);color:#bfeedd;background:rgba(127,224,192,.07)}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(21,24,29,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text-hi);font:700 15px/1 var(--font-display);letter-spacing:.06em;white-space:nowrap;flex:none}
+.brand:hover{text-decoration:none}
+.brand svg{width:28px;height:28px;flex:none}
+.brand small{display:block;font:600 10.5px/1.2 var(--font-ui);letter-spacing:.12em;color:var(--text-mute);text-transform:uppercase;margin-top:3px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:16px}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--r-pill);color:var(--text-mute);font:600 14px/1 var(--font-ui);white-space:nowrap;transition:color var(--t),background var(--t)}
+.nav-links a:hover{color:var(--text-hi);background:rgba(255,255,255,.04);text-decoration:none}
+.nav-links a.active{color:var(--gold);background:rgba(227,199,125,.09)}
+@media (min-width:1000px){.nav-links{-webkit-mask-image:none;mask-image:none;padding-right:0}}
+@media (max-width:560px){.brand .bt{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--bg-hero);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;top:-30%;right:-12%;width:62%;height:100%;background:radial-gradient(closest-side,rgba(227,199,125,.17),rgba(227,199,125,.05) 55%,transparent);pointer-events:none;z-index:1}
+.hero-art{position:absolute;top:0;right:0;bottom:0;width:min(60%,780px);z-index:0}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111418 0%,rgba(17,20,24,.82) 16%,rgba(17,20,24,0) 52%),linear-gradient(0deg,#111418 0%,rgba(17,20,24,0) 38%)}
+.spin{animation:spin 120s linear infinite}.spin-r{animation:spin 80s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;padding:56px 0 52px;max-width:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(227,199,125,.3);border-radius:999px;font:600 12.5px/1.2 var(--font-ui);color:var(--gold);background:rgba(227,199,125,.06);letter-spacing:.02em;margin-bottom:18px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.hero h1 .accent{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--text);margin:16px 0 22px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px;max-width:560px}
+@media (min-width:600px){.hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-el);background:rgba(27,31,37,.72);box-shadow:var(--shadow-card)}
+.stat b{display:block;font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.stat span{font-size:12.5px;color:var(--text-mute);line-height:1.3;display:block;margin-top:2px}
+.fresh{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:var(--r-el);border:1px solid rgba(127,224,192,.3);background:rgba(127,224,192,.06);color:#bfeedd;font-size:13px;line-height:1.35}
+.fresh svg{flex:none;color:var(--mint)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-el);font:600 14px/1 var(--font-ui);border:1px solid var(--line-strong);background:var(--panel-2);color:var(--text-hi);cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t)}
+.btn:hover{background:var(--panel-3);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1e24}
+.btn-gold:hover{background:#ecd697;border-color:#ecd697}
+.btn-sm{min-height:38px;padding:0 14px;font-size:13px}
+@media (max-width:759px){
+  .hero-art{width:100%;height:330px;bottom:auto;opacity:.4}
+  .hero-art::after{background:linear-gradient(90deg,#111418 0%,rgba(17,20,24,.6) 60%,rgba(17,20,24,.3)),linear-gradient(0deg,#111418 0%,rgba(17,20,24,0) 45%)}
+  .hero-inner{padding:36px 0 36px}
+  .lead{font-size:16px}
+}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:72px}
+@media (min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 210px}}
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block;position:sticky;top:84px;align-self:start}}
+.toc-title{font:700 11.5px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--text-mute);margin:0 0 12px}
+.toc nav a{display:flex;align-items:center;min-height:34px;padding:4px 12px;border-left:2px solid var(--line);color:var(--text-mute);font-size:13.5px;line-height:1.3;transition:color var(--t),border-color var(--t)}
+.toc nav a:hover{color:var(--text-hi);text-decoration:none}
+.toc nav a.sub{padding-left:24px;font-size:13px}
+.toc nav a.active{border-left-color:var(--gold);color:var(--gold)}
+.toc-build{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1);box-shadow:var(--shadow-card);font-size:12.5px;color:var(--text-mute)}
+.toc-build b{display:block;font:700 22px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;margin:4px 0 2px}
+.toc-m{display:block;margin-bottom:28px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1)}
+@media (min-width:1100px){.toc-m{display:none}}
+.toc-m summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600;color:var(--text-hi)}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m[open] summary svg{transform:rotate(180deg)}
+.toc-m nav{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 10px 12px}
+.toc-m nav a{display:flex;align-items:center;min-height:40px;padding:0 8px;border-radius:8px;color:var(--text);font-size:14px}
+
+/* ---------- sections ---------- */
+.sec{margin-bottom:64px}
+.sec:last-child{margin-bottom:0}
+.sec-head{display:flex;align-items:center;gap:8px 16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head .sub{color:var(--text-mute);font-size:14px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sec-head .rule{flex:1 1 60px;height:1px;min-width:40px;background:linear-gradient(90deg,rgba(51,64,86,.7),transparent)}
+@media (max-width:559px){.sec-head .rule{display:none}.sec-head .sub{white-space:normal;flex-basis:100%}}
+.kicker{font:700 11.5px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:10px}
+.panel{background:var(--panel-1);border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--shadow-card);padding:20px}
+.grid-2{display:grid;gap:12px}
+@media (min-width:860px){.grid-2{grid-template-columns:1fr 1fr}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+@media (min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fact{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1);box-shadow:var(--shadow-card)}
+.fact b{display:block;font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.fact span{display:block;font-size:13.5px;color:var(--text-mute);line-height:1.4;margin-top:4px}
+.reward{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(169,150,255,.10),rgba(227,199,125,.06) 60%,transparent),var(--panel-1);border-color:rgba(227,199,125,.28)}
+.reward .rh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.medal{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#4a3d22,#1d1811 75%);border:1px solid rgba(227,199,125,.5);color:var(--gold);box-shadow:0 0 18px rgba(227,199,125,.25)}
+.reward h3{font-size:20px}
+.reward .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.grade{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--text-hi);white-space:nowrap}
+.grade i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.grade small{color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.small{font-size:13.5px;color:var(--text-mute)}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1);box-shadow:var(--shadow-card)}
+.kpi .ico{width:40px;height:40px;border-radius:var(--r-el);flex:none;display:grid;place-items:center;color:var(--gold);background:rgba(227,199,125,.08);border:1px solid rgba(227,199,125,.25)}
+.kpi .v{font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.kpi .l{font-size:13.5px;color:var(--text-mute);line-height:1.4;margin-top:4px}
+@media (max-width:759px){.kpi{flex-direction:column;gap:10px;padding:16px}}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-el);background:var(--panel-1);border:1px solid var(--line);font-size:14px;line-height:1.55}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.note .bar{width:3px;align-self:stretch;border-radius:2px;background:var(--gold);flex:none}
+
+/* ---------- board / simulator ---------- */
+.board{position:relative;border-radius:var(--r-panel);border:1px solid var(--line-strong);background:radial-gradient(120% 80% at 50% 0%,rgba(60,44,90,.35),transparent 60%),linear-gradient(180deg,#11131c,#0b0c12);box-shadow:var(--shadow-card);overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 23% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 57% 41%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 69% 83%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 84% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 67%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 92%,#fff 50%,transparent 51%)}
+.board>*{position:relative}
+.board-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.bh-block{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bh-label{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute)}
+.bh-val{font:700 28px/1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.bh-val small{font:600 15px var(--font-ui);color:var(--text-mute)}
+.bh-val.gold{color:var(--gold)}
+.meter{height:6px;width:180px;max-width:100%;border-radius:999px;background:rgba(51,64,86,.55);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24b,#e3c77d);box-shadow:0 0 8px rgba(227,199,125,.5);transition:width .3s var(--ease)}
+.bh-sub{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.bh-actions{margin-left:auto}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 4px;align-items:center}
+.presets .lbl{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-right:4px}
+.pill{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:rgba(35,40,46,.65);color:var(--text);font:600 13.5px/1 var(--font-ui);cursor:pointer;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;transition:background var(--t),border-color var(--t),color var(--t)}
+.pill:hover{border-color:rgba(227,199,125,.55);color:var(--text-hi)}
+.pill.active{background:#e3c77d;border-color:#e3c77d;color:#1a1e24}
+.preset-note{font-size:12.5px;color:var(--text-mute);padding:6px 20px 0;margin:0;max-width:none}
+.scroll-hint{display:none;align-items:center;gap:8px;padding:10px 20px 0;font-size:12.5px;color:var(--sky)}
+.tree-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:8px 0 10px;scrollbar-width:thin;scrollbar-color:rgba(51,64,86,.9) transparent}
+.tree{min-width:640px;padding:0 20px}
+.row{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;min-height:80px;border-top:1px solid rgba(51,64,86,.22)}
+.row:first-child{border-top:0}
+.row-label{display:flex;flex-direction:column;gap:4px;padding:0 12px 0 0;position:sticky;left:0;z-index:3;align-self:stretch;justify-content:center}
+.bname{font:700 15px/1.2 var(--font-display);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
+.bname.lg{font-size:18px}
+.bcount{font-size:12px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.bcount b{color:var(--text-hi);font-weight:700}
+.bmark{width:26px;height:3px;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c)}
+.track{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;height:80px}
+.line{position:absolute;left:6.25%;right:6.25%;top:50%;height:2px;margin-top:-1px;background:rgba(51,64,86,.75);border-radius:2px}
+.line i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,#c9a24b,#e3c77d 70%,#f4ece0);box-shadow:0 0 10px rgba(227,199,125,.5);transition:width .3s var(--ease)}
+.node{position:relative;z-index:1;justify-self:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line-strong);background:#161a22;color:var(--text-mute);font:700 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;display:grid;place-items:center;transition:transform var(--t),box-shadow var(--t),border-color var(--t),background var(--t),color var(--t),opacity var(--t)}
+.node.m{width:48px;height:48px;font-size:14px}
+.node.f{width:58px;height:58px;font-size:16px}
+.node.m::after,.node.f::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(227,199,125,.25);pointer-events:none;transition:border-color var(--t)}
+.node:hover{transform:scale(1.07);border-color:var(--c);color:var(--text-hi)}
+.node.next{border-color:var(--c);color:var(--text-hi);box-shadow:0 0 0 3px rgba(255,255,255,.03),0 0 12px var(--ca)}
+.node.on{background:radial-gradient(circle at 50% 30%,#4c3f22,#1d1811 75%);border-color:#e3c77d;color:#f4ece0;box-shadow:0 0 0 2px var(--ca),0 0 18px rgba(227,199,125,.35)}
+.node.on.m::after,.node.on.f::after{border-style:solid;border-color:rgba(227,199,125,.55)}
+.node.cant{opacity:.4}
+.node.cant:hover{transform:none}
+.node.shake{animation:shake .38s var(--ease)}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.board-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 20px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-strong);background:#161a22}
+.legend i.on{background:#4c3f22;border-color:#e3c77d}
+.legend i.nx{border-color:#7fe0c0}
+.legend i.ct{opacity:.4}
+.msg{min-height:20px;font-size:13px;color:var(--text)}
+.msg.warn{color:#ffb38a}
+@media (max-width:759px){
+  .scroll-hint{display:flex}
+  .row-label{background:linear-gradient(90deg,#0e1017 0%,#0e1017 86%,rgba(14,16,23,0))}
+  .tree-scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .board-head{padding:16px}
+  .bh-actions{margin-left:0;width:100%}
+  .bh-actions .btn{width:100%}
+  .presets{padding:14px 16px 4px}
+  .preset-note{padding:6px 16px 0}
+  .tree{padding:0 16px}
+  .board-foot{padding:12px 16px 14px}
+}
+/* tooltip */
+.tip{position:fixed;left:0;top:0;z-index:100;width:min(310px,calc(100vw - 24px));background:#1b1f25;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 44px -14px rgba(0,0,0,.9);padding:14px 16px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity var(--t),transform var(--t),visibility var(--t)}
+.tip.show{opacity:1;visibility:visible;transform:none}
+.tip .tb{display:flex;align-items:center;gap:8px;font:700 11px/1.3 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--text-mute)}
+.tip .tb i{width:16px;height:3px;border-radius:2px;flex:none}
+.tip h4{font-size:17px;line-height:1.25;margin:7px 0 4px}
+.tip p{font-size:13.5px;line-height:1.5;margin:0 0 8px;color:var(--text)}
+.tip p.tn{font-size:12.5px;color:var(--text-mute)}
+.tip dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:lining-nums tabular-nums}
+.tip dt{color:var(--text-mute)}
+.tip dd{margin:0;text-align:right;font-weight:700;color:var(--text-hi);white-space:nowrap}
+.tip dd.ok{color:var(--mint)}.tip dd.warn{color:#ffb38a}.tip dd.gold{color:var(--gold)}
+.tip .tf{margin-top:9px;font-size:11.5px;color:var(--text-mute)}
+
+/* ---------- points ---------- */
+.pgrid{display:grid;gap:12px;margin-top:14px}
+@media (min-width:860px){.pgrid{grid-template-columns:1.2fr 1fr}}
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--panel-1);box-shadow:var(--shadow-card)}
+.tbl-scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums;font-size:14.5px}
+.tbl th{font:700 11.5px/1.2 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);text-align:left;padding:13px 16px;border-bottom:1px solid var(--line-strong);background:var(--panel-2);white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--text);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background var(--t)}
+.tbl tbody tr:hover{background:rgba(255,255,255,.025)}
+.tbl .r{text-align:right}
+.tbl td.strong{color:var(--text-hi);font-weight:700}
+.tbl-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-mute);background:rgba(0,0,0,.12)}
+.calc h3{font-size:17px;margin-bottom:4px}
+.calc input[type=range]{width:100%;height:36px;accent-color:#e3c77d;margin:10px 0 6px;cursor:pointer}
+.calc .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.calc dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:14px 0 0;font-variant-numeric:lining-nums tabular-nums}
+.calc dt{color:var(--text-mute);font-size:13.5px}
+.calc dd{margin:0;text-align:right;font:700 18px/1.2 var(--font-display);color:var(--text-hi);white-space:nowrap}
+.calc dd.gold{color:var(--gold)}
+.calc dd.sm{font:600 13.5px var(--font-ui);color:var(--text-mute)}
+
+/* ---------- branches ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar p{margin:0;font-size:14px;color:var(--text-mute)}
+.branches{display:grid;gap:12px}
+details.br{background:#1b1f25;border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--shadow-card);overflow:hidden;transition:border-color var(--t)}
+details.br[open]{border-color:var(--line-strong)}
+summary.br-sum{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 18px;min-height:68px;cursor:pointer;transition:background var(--t)}
+summary.br-sum:hover{background:rgba(255,255,255,.02)}
+summary.br-sum::-webkit-details-marker{display:none}
+.br-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:var(--ca);border:1px solid var(--c)}
+.br-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+.br-meta{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.br-live{font:600 12px/1 var(--font-ui);padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-mute);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.br-live.has{border-color:rgba(227,199,125,.45);color:var(--gold);background:rgba(227,199,125,.07)}
+.chev{color:var(--text-mute);transition:transform var(--t)}
+details.br[open] .chev{transform:rotate(180deg)}
+.br-body{padding:0 18px 12px;border-top:1px solid var(--line)}
+.br-note{font-size:14px;color:var(--text);background:rgba(255,255,255,.02);border-left:2px solid var(--c);padding:10px 14px;border-radius:0 var(--r-el) var(--r-el) 0;margin:14px 0 6px;max-width:none}
+.br-order{font-size:12.5px;color:var(--text-mute);margin:10px 0 2px}
+ol.nodes{list-style:none;margin:0;padding:0}
+li.nd{display:grid;grid-template-columns:34px minmax(0,1fr) 30px;gap:14px;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(51,64,86,.25)}
+li.nd:last-child{border-bottom:0}
+.nd-ico{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:var(--ca);border:1.5px solid var(--c);transition:box-shadow var(--t)}
+.nd-ico small{position:absolute;right:-7px;bottom:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#15181d;border:1px solid var(--line-strong);font:700 10px/15px var(--font-ui);color:var(--text-mute);text-align:center;font-variant-numeric:lining-nums tabular-nums}
+li.nd.inb .nd-ico{box-shadow:0 0 0 2px rgba(227,199,125,.55),0 0 12px rgba(227,199,125,.3)}
+li.nd.inb .nd-ico small{color:#1a1e24;background:var(--gold);border-color:var(--gold)}
+.nd-name{font-weight:700;color:var(--text-hi);font-size:15px;line-height:1.35;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nd-tag{font:700 10px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid rgba(227,199,125,.35);color:var(--gold-deep)}
+.nd-tag.fin{border-color:rgba(227,199,125,.6);color:var(--gold);background:rgba(227,199,125,.07)}
+.nd-eff{font-size:14px;color:var(--text);line-height:1.5;margin-top:2px}
+.nd-note{font-size:12.5px;color:var(--text-mute);margin-top:3px}
+.cost{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(227,199,125,.4);background:rgba(227,199,125,.06);color:var(--gold);font:700 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:559px){summary.br-sum{grid-template-columns:auto minmax(0,1fr) auto;padding:12px 14px}.br-live{grid-column:2;justify-self:start}.chev{grid-row:1;grid-column:3}.br-body{padding:0 14px 10px}}
+
+/* ---------- heroes ---------- */
+.hsum{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--text-mute);margin:0 0 16px}
+.hsum b{color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.hfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.hgroup{margin-bottom:26px}
+.hgroup[hidden]{display:none}
+.hgroup h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:12px}
+.count{font:700 12px/1 var(--font-ui);padding:5px 9px;border-radius:999px;background:var(--panel-3);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.hgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.htile{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px 12px;border-radius:var(--r-el);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);text-align:center;min-height:118px;transition:border-color var(--t),transform var(--t)}
+.htile[hidden]{display:none!important}
+.htile:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--font-display);color:var(--gold);background:radial-gradient(circle at 50% 30%,#2b323c,#1a1e24);border:1px solid rgba(227,199,125,.35);letter-spacing:.02em}
+.htile.free .mono{color:var(--mint);border-color:rgba(127,224,192,.4)}
+.hname{font-size:12.5px;font-weight:600;color:var(--text-hi);line-height:1.25}
+.hprice{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--font-ui);color:var(--gold);font-variant-numeric:lining-nums tabular-nums;margin-top:auto}
+.hprice.free{color:var(--mint)}
+.htile.ritual{border:1px dashed rgba(169,150,255,.7);background:linear-gradient(180deg,rgba(169,150,255,.07),transparent 70%),var(--panel-1)}
+.htile.ritual .mono{color:#d3caff;border-color:rgba(169,150,255,.5);border-style:dashed}
+.mono{position:relative;overflow:hidden}.mono img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.mono .fb{display:none}.mono.fail img{display:none}.mono.fail .fb{display:block}
+.hlock{position:absolute;top:7px;right:7px;color:#bdb2ff;opacity:.85}
+.rbadge{font:600 9.5px/1.25 var(--font-ui);color:#d3caff;border:1px dashed rgba(169,150,255,.6);border-radius:6px;padding:3px 5px;margin-top:2px}
+.legend-r{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-mute)}
+.legend-r i{width:22px;height:14px;border:1px dashed rgba(169,150,255,.8);border-radius:4px}
+
+/* ---------- run & bosses ---------- */
+.stages{display:grid;gap:12px}
+@media (min-width:760px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stage{padding:16px}
+.stage-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.stage-h h3{font-size:18px}
+.stage-h span{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.rounds{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rd{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 10px 6px 6px;border-radius:var(--r-el);background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--k)}
+.rd b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font-ui);color:var(--text-hi);background:#15181d;border:1px solid var(--line-strong);font-variant-numeric:lining-nums tabular-nums;flex:none}
+.rd span{font-size:14px;color:var(--text-hi);font-weight:600}
+.rd em{margin-left:auto;font-style:normal;font-size:12px;color:var(--text-mute)}
+.k-fight{--k:#62c6ff}.k-boss{--k:#e3c77d}.k-side{--k:#7fe0c0}.k-def{--k:#a996ff}.k-final{--k:#ff8f3d}.k-encore{--k:#c48bff}
+.rd.k-final{background:linear-gradient(90deg,rgba(255,143,61,.12),transparent 70%),var(--panel-2)}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 18px;font-size:12.5px;color:var(--text-mute)}
+.rlegend span{display:inline-flex;align-items:center;gap:7px}
+.rlegend i{width:14px;height:3px;border-radius:2px;background:var(--k)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (min-width:760px){.minis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.mini{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1)}
+.mini b{display:block;font:700 19px/1.15 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.mini span{font-size:12.5px;color:var(--text-mute);line-height:1.35;display:block;margin-top:3px}
+ul.facts-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.facts-list li{position:relative;padding-left:18px;font-size:14.5px;max-width:80ch}
+ul.facts-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;transform:rotate(45deg);background:var(--gold-deep)}
+.bgroup{margin-bottom:18px}
+.bgroup-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;color:var(--text-mute)}
+.bgroup-h strong{font:700 12px/1 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-hi)}
+.bosses{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.boss{position:relative;padding:18px 18px 16px;border-radius:var(--r-panel);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);overflow:hidden}
+.boss::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--k)}
+.boss .bi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--k);border:1px solid var(--k);background:rgba(255,255,255,.02);margin-bottom:12px}
+.boss h3{font-size:18px;margin-bottom:6px}
+.boss .bt{display:inline-flex;font:600 12px/1 var(--font-ui);padding:6px 9px;border-radius:999px;background:var(--panel-3);color:var(--text)}
+.boss .br2{font-size:12.5px;color:var(--text-mute);margin-top:10px;font-variant-numeric:lining-nums tabular-nums}
+.boss.final{border-color:rgba(227,199,125,.35);background:radial-gradient(120% 120% at 100% 0%,rgba(227,199,125,.12),transparent 55%),var(--panel-1)}
+.boss.final h3{font-size:22px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- difficulty ---------- */
+.lvl{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:5px;font:800 12.5px/1 var(--font-ui);color:#10131a;font-variant-numeric:lining-nums tabular-nums}
+.dname{font-weight:700;color:var(--text-hi)}
+.dname small{display:block;font-weight:500;color:var(--text-mute);font-size:12px}
+.carry{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.carry i{display:block;width:80px;height:5px;border-radius:999px;background:rgba(51,64,86,.6);overflow:hidden}
+.carry i b{display:block;height:100%;background:linear-gradient(90deg,#c9a24b,#e3c77d)}
+.dtag{display:inline-flex;margin-left:8px;font:700 10px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid rgba(169,150,255,.5);color:#d3caff;vertical-align:middle}
+tr.hl td{background:rgba(169,150,255,.05)}
+
+/* ---------- faq ---------- */
+.faq{border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1);box-shadow:var(--shadow-card);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;color:var(--text-hi);transition:background var(--t)}
+.faq summary:hover{background:rgba(255,255,255,.02)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{position:relative;width:14px;height:14px;flex:none}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:var(--gold);transition:transform var(--t)}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq .ans{padding:0 20px 18px;font-size:15px}
+.faq .ans p:last-child{margin-bottom:0}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:32px 0 40px;font-size:13.5px;color:var(--text-mute)}
+.foot{display:grid;gap:20px}
+@media (min-width:860px){.foot{grid-template-columns:1.2fr 1fr}}
+.foot .brand{margin-bottom:10px}
+.foot ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.foot a{color:var(--text)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ================= souvenirs page ================= */
+.skip{position:absolute}
+.nav-links a.active{color:var(--text-hi)}
+.ob-grid{display:grid;gap:14px}
+@media (min-width:860px){.ob-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ob{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--r-panel);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);min-width:0}
+.ob-top{display:flex;align-items:center;gap:12px}
+.ob-ico{width:40px;height:40px;border-radius:var(--r-el);flex:none;display:grid;place-items:center;color:var(--gold);background:rgba(227,199,125,.08);border:1px solid rgba(227,199,125,.25)}
+.ob-ico.mint{color:var(--mint);background:rgba(127,224,192,.08);border-color:rgba(127,224,192,.3)}
+.ob-ico.violet{color:var(--violet);background:rgba(169,150,255,.08);border-color:rgba(169,150,255,.32)}
+.ob-when{display:block;font:700 11px/1.2 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-bottom:4px}
+.ob h3{font-size:18px}
+.ob p{font-size:14.5px;line-height:1.55;margin:0}
+.ob-fig{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border-radius:var(--r-el);background:var(--panel-2);border:1px solid var(--line)}
+.ob-fig b{font:700 22px/1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.ob-fig span{font-size:12.5px;color:var(--text-mute);line-height:1.35}
+.ob-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ob-list li{position:relative;padding-left:16px}
+.ob-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.ob-foot{margin-top:auto}
+.price-minis .mini b small{font:600 12px/1 var(--font-ui);color:var(--text-mute);margin-left:4px}
+/* ----- catalog board ----- */
+.cat-board .cb{padding:16px 20px;border-bottom:1px solid var(--line)}
+.cat-board .cb:last-child{border-bottom:0}
+.cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.cb-row+.cb-row{margin-top:12px}
+.cb-label{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-right:4px}
+.cb-sp{flex:1 1 auto}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;gap:2px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(17,20,24,.6)}
+.seg button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--text-mute);font:600 12.5px/1 var(--font-ui);cursor:pointer;white-space:nowrap;transition:background var(--t),color var(--t)}
+.seg button:hover{color:var(--text-hi)}
+.seg button[aria-pressed="true"]{background:var(--panel-3);color:var(--text-hi);box-shadow:inset 0 0 0 1px rgba(227,199,125,.35)}
+.seg.mint button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(127,224,192,.45)}
+.pill.sm{min-height:34px;padding:0 13px;font-size:13px}
+.pill .n{margin-left:7px;opacity:.65;font-weight:600}
+.pill.active .n{opacity:.8}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text);cursor:pointer;min-height:34px}
+.chk input{accent-color:#e3c77d;width:16px;height:16px;margin:0}
+.hp{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hchip{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 5px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(35,40,46,.65);color:var(--text);font:600 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap;transition:background var(--t),border-color var(--t),color var(--t)}
+.hchip:hover{border-color:rgba(227,199,125,.55);color:var(--text-hi)}
+.hchip .hm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 11.5px/1 var(--font-display);color:var(--gold);background:radial-gradient(circle at 50% 30%,#2b323c,#1a1e24);border:1px solid rgba(227,199,125,.4);flex:none}
+.hchip.free .hm{color:var(--mint);border-color:rgba(127,224,192,.5)}
+.hchip.ritual{border-style:dashed;border-color:rgba(169,150,255,.62)}
+.hchip.ritual .hm{color:#cfc5ff;border:1px dashed rgba(169,150,255,.7)}
+.hchip .hm{position:relative;overflow:hidden}.hchip .hm img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.hchip .hm .fb{display:none}.hchip .hm.fail img{display:none}.hchip .hm.fail .fb{display:block}
+.hchip .lk{color:#bdb2ff;margin-left:-2px;flex:none}
+.hchip.all{padding:0 16px;font-weight:700}
+.hchip .n{opacity:.65}
+.hchip[aria-pressed="true"]{background:#e3c77d;border-color:#e3c77d;color:#1a1e24}
+.hchip[aria-pressed="true"] .hm{background:#1a1e24}
+.hchip[aria-pressed="true"] .lk{color:#4a3a8a}
+.hp-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;font-size:12.5px;color:var(--text-mute)}
+.hp-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.hp-legend i.f{background:var(--mint)} .hp-legend i.p{background:var(--gold)} .hp-legend i.r{border:1px dashed #a996ff;background:rgba(169,150,255,.15)}
+.hp-more{display:none}
+.search{position:relative;flex:1 1 320px;min-width:0}
+.search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-mute);pointer-events:none}
+.search input{width:100%;min-height:44px;padding:0 46px 0 42px;border-radius:var(--r-el);border:1px solid var(--line-strong);background:var(--panel-2);color:var(--text-hi);font:400 15px/1.2 var(--font-ui);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--text-mute)}
+.search input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(98,198,255,.18)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clr{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;border:0;background:none;color:var(--text-mute);display:grid;place-items:center;cursor:pointer}
+.search .clr:hover{color:var(--text-hi);background:var(--panel-3)}
+.search .clr[hidden]{display:none}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:18px 0 14px;font-size:14px;color:var(--text-mute);min-height:22px}
+.status b{color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.subgroup-h{display:flex;align-items:center;gap:10px;margin:30px 0 12px;font:700 17px/1.2 var(--font-display);color:var(--text-hi)}
+.subgroup-h .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,87,206,.4),transparent)}
+.sgrid.off-grid .souv-card{opacity:.72}
+/* ----- souvenir card ----- */
+.souv-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border-radius:var(--r-panel);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);min-width:0;transition:border-color var(--t)}
+.souv-card:hover{border-color:var(--line-strong)}
+.souv-card::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:2px;border-radius:0 0 2px 2px;background:transparent}
+.souv-card.r1{background:radial-gradient(120% 90% at 100% 0%,rgba(227,199,125,.10),transparent 55%),var(--panel-1);border-color:rgba(227,199,125,.32)}
+.souv-card.r1::before{background:var(--gold);left:0;right:0;border-radius:var(--r-panel) var(--r-panel) 0 0}
+.souv-card.r2::before{background:var(--mint);left:0;right:0;border-radius:var(--r-panel) var(--r-panel) 0 0}
+.souv-card.r2.top1::before{background:linear-gradient(90deg,var(--gold),var(--mint))}
+.sc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sc-head h3{font-size:17px;line-height:1.25;overflow-wrap:anywhere;flex:1;min-width:0;align-self:center}
+.sc-ico{width:46px;height:46px;flex:none;position:relative;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line-strong)}.souv-card.r1 .sc-ico{border-color:rgba(227,199,125,.45)}.sc-ico img{width:100%;height:100%;object-fit:cover;display:block}.sc-ico .fb{display:none;font:700 13px/1 var(--font-display);color:var(--gold)}.sc-ico.fail img{display:none}.sc-ico.fail .fb{display:block}
+.price{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid rgba(227,199,125,.35);background:rgba(227,199,125,.07);color:var(--gold);font:700 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;cursor:help}
+.price.off{color:var(--text-mute);border-color:var(--line-strong);background:none;text-decoration:line-through}
+.sc-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.abtag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid rgba(227,199,125,.42);background:rgba(227,199,125,.10);color:var(--gold);font:600 12px/1.2 var(--font-ui)}
+.abtag svg{flex:none}
+.pk{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;border:1px solid rgba(127,224,192,.4);background:rgba(127,224,192,.07);color:var(--mint);font:700 11.5px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;cursor:help}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text);font:600 11.5px/1.25 var(--font-ui);background:rgba(35,40,46,.5);white-space:nowrap;max-width:100%}
+.chip.own{border-color:rgba(227,199,125,.38);color:#ecdcae}
+.chip.offc{border-color:rgba(236,87,206,.45);color:#f3a9e2}
+.chip.both{border-color:rgba(98,198,255,.4);color:#bfe3ff}
+button.chip{cursor:pointer;font-family:inherit}
+button.chip:hover{border-color:rgba(227,199,125,.65);color:var(--text-hi)}
+.chip.more{cursor:help;color:var(--text-mute)}
+.micro{display:inline-flex;font:700 10px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:6px;border:1px solid rgba(227,199,125,.45);color:var(--gold)}
+.pop-mute{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.pop-line{font-size:12.5px;color:var(--text-mute);line-height:1.4}
+.pop-line b{color:var(--mint);font-variant-numeric:lining-nums tabular-nums}
+.chip.own img,.pop-line img{width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:-3px;flex:none}.pop-line img{margin-right:4px}
+.popb{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:var(--r-el);background:rgba(17,20,24,.55);border:1px solid var(--line);width:100%}
+.popb .pl{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.popb .rk{font:700 12px/1 var(--font-ui);color:var(--text-mute)}
+.popb .pc{font:700 20px/1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.popb .phase{font:700 10.5px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.popb .bar{height:4px;border-radius:999px;background:rgba(51,64,86,.6);overflow:hidden}
+.popb .bar i{display:block;height:100%;background:linear-gradient(90deg,#5fb3ff,#7fe0c0);border-radius:999px}
+.popb .cap{font-size:12.5px;color:var(--text-mute);line-height:1.4}
+.lift{display:inline-flex;padding:3px 7px;border-radius:999px;border:1px solid rgba(98,198,255,.45);color:#a9dcff;background:rgba(98,198,255,.08);font:700 11px/1 var(--font-ui);cursor:help;white-space:nowrap}
+.dchips{display:flex;flex-wrap:wrap;gap:4px}
+.dchips span{font:600 11px/1 var(--font-ui);padding:4px 6px;border-radius:6px;background:var(--panel-2);color:var(--text);font-variant-numeric:lining-nums tabular-nums}
+.dchips span.best{color:#1a1e24;background:var(--mint)}
+.sc-desc{font-size:14px;line-height:1.55;color:var(--text);margin:0;max-width:none}
+.sc-desc strong{color:var(--text-hi);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.sc-desc .abl{color:var(--gold);font-weight:600}
+.sc-desc.more{font-size:13.5px;color:#b9c0c9}
+.sc-req{display:flex;flex-wrap:wrap;gap:6px}
+.sc-req .tag{white-space:normal;line-height:1.25}
+.souv-augs{margin-top:auto;padding:10px 12px;border-radius:var(--r-el);background:var(--panel-2);border:1px solid var(--line)}
+.souv-augs.none{font-size:13px;color:var(--text-mute)}
+.sa-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font:700 11px/1.2 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute)}
+.sa-lg{display:inline-flex;gap:10px;letter-spacing:.02em;text-transform:none;font-weight:600;white-space:nowrap}
+.sa-lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.sa-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-top:1px solid rgba(51,64,86,.38);font-size:13px;line-height:1.35}
+.sa-h+.sa-row{border-top:0}
+.sa-row>span:first-child{color:var(--text);min-width:0}
+.sa-v{flex:none;font-variant-numeric:lining-nums tabular-nums;font-weight:700;white-space:nowrap}
+.sa-v .r{color:var(--g-rare)} .sa-v .l{color:var(--g-legendary)} .sa-v .sl{color:var(--text-mute);margin:0 5px;font-weight:400}
+.sa-low{display:block;font-size:11.5px;color:var(--text-mute)}
+.souv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+/* ----- hero mode ----- */
+.ctx{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:20px}
+.ctx::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--st,var(--gold))}
+.ctx.free{--st:var(--mint)} .ctx.paid{--st:var(--gold)} .ctx.ritual{--st:var(--violet)}
+.ctx.ritual{border:1px dashed rgba(169,150,255,.55)}
+.ctx-who{display:flex;align-items:center;gap:14px;min-width:0}
+.ctx.free .mono{color:var(--mint);border-color:rgba(127,224,192,.45)}
+.ctx.ritual .mono{color:#cfc5ff;border:1px dashed rgba(169,150,255,.7)}
+.ctx-name{font:700 22px/1.15 var(--font-display);color:var(--text-hi);margin:0}
+.ctx-st{font-size:13px;color:var(--text-mute);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctx-st b{color:var(--st)}
+.ctx-f{font-size:13.5px;color:var(--text);margin-top:4px;font-variant-numeric:lining-nums tabular-nums}
+.ctx-f b{color:var(--text-hi)}
+.ctx-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.anc{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px 0 6px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(35,40,46,.65);color:var(--text);font:600 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.anc:hover{text-decoration:none;color:var(--text-hi);border-color:rgba(227,199,125,.5)}
+.anc i{font-style:normal;font:700 11px/1 var(--font-ui);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.anc.a1 i{background:rgba(227,199,125,.16);color:var(--gold);border:1px solid rgba(227,199,125,.5)}
+.anc.a2 i{background:rgba(127,224,192,.12);color:var(--mint);border:1px solid rgba(127,224,192,.5)}
+.anc.a3 i{background:var(--panel-3);color:var(--text-hi);border:1px solid var(--line-strong)}
+.srow{position:relative;margin-top:28px;padding-top:20px}
+.srow::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--rc),transparent)}
+.srow.r1{--rc:rgba(227,199,125,.55)} .srow.r2{--rc:rgba(127,224,192,.55)} .srow.r3{--rc:rgba(141,151,165,.55)}
+.srow-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.rnum{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 14px/1 var(--font-display);flex:none;font-variant-numeric:lining-nums tabular-nums}
+.r1 .rnum{background:rgba(227,199,125,.14);border:1px solid rgba(227,199,125,.55);color:var(--gold)}
+.r2 .rnum{background:rgba(127,224,192,.12);border:1px solid rgba(127,224,192,.5);color:var(--mint)}
+.r3 .rnum{background:var(--panel-3);border:1px solid var(--line-strong);color:var(--text-hi)}
+.srow-t{flex:1 1 260px;min-width:0}
+.srow-t h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:19px}
+.srow-sub{margin:4px 0 0;font-size:13px;color:var(--text-mute);max-width:none}
+.srow-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.arr{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--text-hi);display:grid;place-items:center;cursor:pointer;transition:border-color var(--t),opacity var(--t)}
+.arr:hover{border-color:rgba(227,199,125,.55)}
+.arr:disabled{opacity:.35;cursor:default}
+.arr[hidden]{display:none}
+.arr.l svg{transform:rotate(90deg)} .arr.r svg{transform:rotate(-90deg)}
+.shelf-wrap{position:relative}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(51,64,86,.9) transparent;overscroll-behavior-x:contain}
+.shelf>.souv-card{flex:0 0 300px;scroll-snap-align:start}
+.shelf-wrap.more::after{content:"";position:absolute;top:0;right:0;bottom:12px;width:56px;pointer-events:none;background:linear-gradient(90deg,rgba(21,24,29,0),var(--bg))}
+.shelf.as-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));overflow:visible;scroll-snap-type:none}
+.shelf.as-grid>.souv-card{flex:none}
+.swipe-hint{display:none;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;color:var(--sky)}
+.srow-note{margin:6px 0 0;font-size:12.5px;color:var(--text-mute);max-width:none}
+.rempty{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-el);border:1px dashed var(--line-strong);color:var(--text-mute);font-size:13.5px}
+.ritual-ph,.nodata-ph{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-radius:var(--r-el);font-size:14px;line-height:1.55}
+.ritual-ph{border:1px dashed rgba(169,150,255,.55);background:linear-gradient(180deg,rgba(169,150,255,.07),transparent 80%),var(--panel-1);color:#d3caff}
+.ritual-ph svg{flex:none;margin-top:2px;color:#bdb2ff}
+.nodata-ph{border:1px dashed rgba(98,198,255,.45);background:linear-gradient(180deg,rgba(98,198,255,.06),transparent 80%),var(--panel-1);color:#cfe9ff;flex-wrap:wrap}
+.nodata-ph .seg{margin-top:2px}
+.gempty{text-align:center;padding:36px 20px;border:1px dashed var(--line-strong);border-radius:var(--r-panel);color:var(--text-mute);background:var(--panel-1)}
+.gempty b{display:block;font:700 19px/1.3 var(--font-display);color:var(--text-hi);margin-bottom:6px}
+.gempty .btn{margin-top:14px}
+.toc-live .tl-h{display:block;font:700 15px/1.25 var(--font-display);color:var(--text-hi);margin-top:4px}
+.toc-live .tl-rows{display:block;margin-top:2px;line-height:1.5}
+.toc-live .btn{width:100%;margin-top:10px}
+.aug-panel h3{font-size:18px;margin-bottom:10px}
+.aug-panel ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6}
+.aug-panel li{margin-bottom:6px}
+.aug-panel li:last-child{margin-bottom:0}
+@media (max-width:759px){
+  .hp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+  .hp.open{flex-wrap:wrap;overflow:visible}
+  .hchip{flex:none;scroll-snap-align:start}
+  .hp-more{display:inline-flex}
+  .cat-board .cb{padding:14px 16px}
+  .shelf>.souv-card{flex-basis:min(84vw,320px)}
+  .swipe-hint{display:flex}
+  .shelf.as-grid,.sgrid.r3g{grid-template-columns:minmax(0,1fr)}
+  .ctx{padding:18px 16px}
+  .view-seg{display:none}
+}
+@media (max-width:559px){
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .ctx-nav{width:100%}
+  .search{flex-basis:100%}
+}
+
+/* ---------- relics page ---------- */
+[hidden]{display:none!important}
+.rel-hero .hero-inner{padding:44px 0 36px;max-width:820px}
+.rel-hero .fresh{max-width:640px}
+.rel-main{padding-top:36px;padding-bottom:72px}
+kbd{font:600 11px/1 var(--font-ui);padding:3px 6px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;color:var(--text-mute);background:var(--panel-2)}
+.tools{display:flex;flex-direction:column;gap:14px;padding:16px;margin-bottom:14px}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tlbl{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-right:4px;min-width:74px}
+.rhp{display:flex;flex-wrap:wrap;gap:8px}
+.rhp .hchip .n{margin-left:2px}
+.ctx{margin-bottom:14px}
+.rstatus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 14px;font-size:14px;color:var(--text-mute)}
+.rstatus b{color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.rgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r-panel);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);min-width:0;transition:border-color var(--t),box-shadow var(--t)}
+.rc:hover{border-color:var(--line-strong)}
+.rc.flash{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(227,199,125,.35)}
+.rc.is-done{border-color:rgba(127,224,192,.45)}
+.rc-head{display:flex;gap:12px;align-items:flex-start}
+.rc-ttl{flex:1;min-width:0}
+.rc-ttl h3{font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.rc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.rc-meta .price{cursor:default}
+.ii{position:relative;flex:none;display:inline-grid;place-items:center;width:44px;height:32px;border-radius:8px;overflow:hidden;background:var(--panel-3);border:1px solid rgba(227,199,125,.4);vertical-align:middle}
+.ii img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ii .fb{display:none;font:700 11px/1 var(--font-ui);color:var(--gold)}
+.ii.fail img{display:none}.ii.fail .fb{display:block}
+.ii.lg{width:56px;height:42px}
+.ii.xs{width:24px;height:18px;border-radius:5px}.ii.xs .fb{font-size:8px}
+.popb{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(127,224,192,.4);background:rgba(127,224,192,.07);color:var(--mint);font:600 12px/1.4 var(--font-ui);cursor:help}
+.popb .hmini,.hc .hmini{width:16px;height:16px;border-radius:50%;object-fit:cover;flex:none}
+.rtag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;border:1px dashed rgba(169,150,255,.55);color:#d3caff;font:600 11.5px/1.3 var(--font-ui)}
+.got{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-ui);color:var(--text-mute);cursor:pointer;padding:7px 10px;border:1px solid var(--line-strong);border-radius:999px;white-space:nowrap}
+.got input{accent-color:#7fe0c0;width:15px;height:15px;margin:0}
+.rc.is-done .got{color:var(--mint);border-color:rgba(127,224,192,.5);background:rgba(127,224,192,.07)}
+.rc-short{font-size:14px;color:var(--text);margin:0}
+.rc-blk{border-top:1px solid var(--line);padding-top:11px}
+.rc-lbl{display:flex;align-items:center;gap:6px;font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:9px}
+.rc-lbl .muted{letter-spacing:.02em;text-transform:none;font-weight:600}
+.stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stats li{padding:4px 9px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--text)}
+b.n{color:var(--text-hi);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.stats b.n{color:var(--gold)}
+.eff{padding:10px 12px;border-radius:10px;background:rgba(35,40,46,.55);border:1px solid var(--line);border-left:3px solid var(--mint);margin-top:8px}
+.eff.t-act{border-left-color:var(--gold)}.eff.t-aura{border-left-color:var(--violet)}
+.eff-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
+.etype{font:700 10.5px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--panel-3);color:var(--text-mute)}
+.eff.t-act .etype{color:var(--gold)}.eff.t-pas .etype{color:var(--mint)}.eff.t-aura .etype{color:#d3caff}
+.eff-h b{color:var(--text-hi);font-size:14px}
+.eff p{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-line;max-width:none}
+.noeff{margin:8px 0 0;font-size:12.5px;color:var(--text-mute)}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.comp{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel-2);font:600 12.5px/1.2 var(--font-ui);color:var(--text-hi);transition:border-color var(--t),box-shadow var(--t)}
+.comp.hit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(227,199,125,.35);background:rgba(227,199,125,.10)}
+.comp.rec .cn{color:var(--gold)}
+.comp.has-sub{border-style:dashed}
+.comp.norec{padding:8px 10px;color:var(--text-mute);border-style:dashed;background:none}
+.plus{color:var(--text-mute);font-weight:700}
+.or{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--text-mute);font-size:11.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.or i{font-style:normal;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:100%;text-align:left;margin-top:8px;padding:6px 10px;border-radius:8px;border:1px dashed rgba(227,199,125,.35);background:rgba(227,199,125,.04);color:var(--text);font:500 12.5px/1.5 var(--font-ui)}
+button.sub{cursor:pointer}
+button.sub:hover{border-color:var(--gold);color:var(--text-hi)}
+.sub b{color:var(--gold)}
+.sub .hitp{color:var(--gold);font-weight:700}
+.sub i{font-style:normal;color:var(--text-mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.rc-foot{border-top:1px solid var(--line);padding-top:11px;margin-top:auto}
+.cnt{font-size:12.5px;color:var(--text-mute)}.cnt b{color:var(--text-hi)}
+.hlist{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.hlist:not(.open) .xtra{display:none}
+.hlist.open .more{display:none}
+.hc{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px 0 4px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(35,40,46,.5);color:var(--text);font:600 11.5px/1 var(--font-ui);cursor:pointer;white-space:nowrap}
+.hc:hover{border-color:rgba(227,199,125,.55);color:var(--text-hi)}
+.hc.on{background:#e3c77d;border-color:#e3c77d;color:#1a1e24}
+.hc.more{padding:0 10px;color:var(--sky)}
+.via{margin:8px 0 0;font-size:12.5px;color:var(--text-mute)}
+.rempty{padding:36px;text-align:center;color:var(--text-mute);border:1px dashed var(--line-strong);border-radius:var(--r-panel)}
+.linkbtn{background:none;border:0;padding:0;color:var(--sky);font:inherit;cursor:pointer;text-decoration:underline}
+.achp{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:16px 20px;margin-bottom:14px;background:linear-gradient(135deg,rgba(127,224,192,.08),rgba(227,199,125,.05) 60%,transparent),var(--panel-1);border-color:rgba(127,224,192,.28)}
+.ach-l{display:flex;flex-direction:column;gap:6px}
+.ach-m{flex:1 1 300px;font-size:13.5px;color:var(--text)}
+.ach-m .ttl{font:700 15px/1.3 var(--font-display);color:var(--text-hi);margin-bottom:4px}
+.trio{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.trio .hc{cursor:pointer}
+.ach-r{display:flex;flex-wrap:wrap;gap:8px}
+.ach-r .btn.active{background:var(--mint);border-color:var(--mint);color:#11231c}
+.meter i{width:0}
+.files-sec{margin-top:48px}
+.filesd{border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1);box-shadow:var(--shadow-card)}
+.filesd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 20px}
+.filesd>summary::-webkit-details-marker{display:none}
+.filesd>summary h2{font-size:clamp(19px,2.4vw,24px);flex:1}
+.filesd>summary h2 span{color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.filesd>summary>svg{flex:none;transition:transform var(--t);color:var(--text-mute)}
+.filesd[open]>summary>svg{transform:rotate(180deg)}
+.filesd .fin{padding:0 20px 20px}
+.filesd .fin>p{font-size:13.5px;color:var(--text-mute)}
+.rc-f{background:linear-gradient(180deg,rgba(169,150,255,.04),transparent 40%),var(--panel-1)}
+.rfaq details{border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1);margin-bottom:8px}
+.rfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:12px 16px;font-weight:600;color:var(--text-hi)}
+.rfaq summary::-webkit-details-marker{display:none}
+.rfaq summary svg{flex:none;transition:transform var(--t);color:var(--text-mute)}
+.rfaq details[open] summary svg{transform:rotate(180deg)}
+.rfaq p{padding:0 16px 14px;margin:0;color:var(--text);max-width:none}
+@media (max-width:559px){.rc{padding:14px}.tlbl{min-width:0;flex-basis:100%}.got span{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ic-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></g></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></g></symbol><symbol id="ic-percent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></g></symbol><symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></g></symbol><symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V6l7-3z"/></g></symbol><symbol id="ic-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4H20v5.5L10.5 19 5 13.5z"/><path d="M7 16l-3 3M5 21l-2-2M8.5 11.5l4 4"/></g></symbol><symbol id="ic-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3"/></g></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.00,3.80 L12.75,1.23 L14.98,1.62 L14.80,4.29 L17.27,5.72 L19.50,4.23 L20.95,5.96 L19.10,7.90 L20.08,10.58 L22.74,10.87 L22.74,13.13 L20.08,13.42 L19.10,16.10 L20.95,18.04 L19.50,19.77 L17.27,18.28 L14.80,19.71 L14.98,22.38 L12.75,22.77 L12.00,20.20 L9.20,19.71 L7.61,21.87 L5.65,20.74 L6.73,18.28 L4.90,16.10 L2.29,16.73 L1.52,14.61 L3.92,13.42 L3.92,10.58 L1.52,9.39 L2.29,7.27 L4.90,7.90 L6.73,5.72 L5.65,3.26 L7.61,2.13 L9.20,4.29 Z M15.30,12.00 A3.3,3.3 0 1 0 8.70,12.00 A3.3,3.3 0 1 0 15.30,12.00 Z"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></g></symbol><symbol id="ic-ability" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></g></symbol><symbol id="ic-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></g></symbol><symbol id="ic-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol><symbol id="ic-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9c2 0 5.5 0 5.5-1.5S13.5 5.5 12 9z"/></g></symbol><symbol id="ic-clown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="9.5" cy="12" r=".9"/><circle cx="14.5" cy="12" r=".9"/><path d="M9.5 16c1.5 1.2 3.5 1.2 5 0"/><path d="M8 6.5L12 3l4 3.5"/></g></symbol></defs></svg>
+<a class="skip" href="#catalog">Перейти к каталогу</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Кодекс Балагана — на главную"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e3c77d" fill-rule="evenodd" d="M16.00,4.00 L16.94,1.03 L19.73,1.47 L19.71,4.59 L23.05,6.29 L25.56,4.44 L27.56,6.44 L25.71,8.95 L27.41,12.29 L30.53,12.27 L30.97,15.06 L28.00,16.00 L27.41,19.71 L29.95,21.52 L28.66,24.04 L25.71,23.05 L23.05,25.71 L24.04,28.66 L21.52,29.95 L19.71,27.41 L16.00,28.00 L15.06,30.97 L12.27,30.53 L12.29,27.41 L8.95,25.71 L6.44,27.56 L4.44,25.56 L6.29,23.05 L4.59,19.71 L1.47,19.73 L1.03,16.94 L4.00,16.00 L4.59,12.29 L2.05,10.48 L3.34,7.96 L6.29,8.95 L8.95,6.29 L7.96,3.34 L10.48,2.05 L12.29,4.59 Z M24.20,16.00 A8.2,8.2 0 1 0 7.80,16.00 A8.2,8.2 0 1 0 24.20,16.00 Z"/><path fill="#e3c77d" d="M16 9.5l1.7 4.8 4.8 1.7-4.8 1.7L16 22.5l-1.7-4.8-4.8-1.7 4.8-1.7z"/></svg><span class="bt">Кодекс Балагана<small>гайд по режиму</small></span></a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="index.html#overview">Обзор режима</a>
+      <a href="index.html#upgrades">Улучшения</a>
+      <a href="index.html#heroes">Герои</a>
+      <a href="suveniry.html">Сувениры</a>
+      <a href="relikvii.html" class="active" aria-current="page">Реликвии</a>
+      <a href="kalkulyator.html">Калькулятор</a>
+      <a href="index.html#run">Боссы и раунды</a>
+      <a href="index.html#difficulty">Сложность</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<section class="hero rel-hero" aria-labelledby="h-top">
+  <div class="container"><div class="hero-inner">
+    <span class="eyebrow"><i></i>Балаган безумия · реликвии 2 акта</span>
+    <h1 id="h-top">Реликвии <span class="accent">Балагана</span></h1>
+    <p class="lead">Что даёт каждая реликвия, из каких предметов она собирается и у каких героев есть в лавке. Поиск понимает название реликвии, любой предмет из рецепта и слова из описания.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>22</b><span>реликвии в пулах героев</span></div>
+      <div class="stat"><b>7–14</b><span>в пуле одного героя</span></div>
+      <div class="stat"><b>2 000–8 500</b><span>золота за реликвию</span></div>
+      <div class="stat"><b>29</b><span>героев: Spell Prism есть у всех</span></div>
+    </div>
+    <div class="fresh"><svg width="18" height="18" aria-hidden="true"><use href="#ic-shop"/></svg><span>Собирается по рецепту: компоненты из лавки + свиток рецепта.<br>Или попадает в слот лавки уже готовой — с весом ×0,1.</span></div>
+  </div></div>
+</section>
+<main id="main" class="container rel-main">
+  <section class="sec" id="catalog" aria-labelledby="h-cat">
+    <div class="sec-head"><h2 id="h-cat">Реликвии в пулах героев</h2><span class="sub">22 реликвии · 29 героев</span><span class="rule"></span></div>
+    <div class="panel achp" id="ach">
+      <div class="ach-l"><span class="bh-label">Собрано</span><span class="bh-val"><span id="achN">0</span> <small>из 21</small></span><span class="meter"><i id="achBar"></i></span></div>
+      <div class="ach-m"><div class="ttl">Достижение «Создайте каждую реликвию»</div>Нужны 21 реликвий из пулов — все, кроме Trident. Награда: «Тёмный карнавал»: мешочек конфет ×10. Минимальная тройка открытых героев:<div class="trio"><button type="button" class="hc" data-hero="lina"><img class="hmini" src="img/heroes/lina.webp" width="16" height="16" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">Lina · 14</button> <span class="plus">+</span> <button type="button" class="hc" data-hero="kunkka"><img class="hmini" src="img/heroes/kunkka.webp" width="16" height="16" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">Kunkka · +5</button> <span class="plus">+</span> <button type="button" class="hc" data-hero="hoodwink"><img class="hmini" src="img/heroes/hoodwink.webp" width="16" height="16" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">Hoodwink · +2</button> <span class="plus">=</span> <b>все 21</b></div></div>
+      <div class="ach-r"><button type="button" class="btn btn-sm" id="todo" aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>Показать несобранные</button><button type="button" class="btn btn-sm" id="achClear">Сбросить отметки</button></div>
+    </div>
+    <div class="panel tools">
+      <div class="trow"><div class="search"><svg width="18" height="18" aria-hidden="true"><use href="#ic-search"/></svg><input id="q" type="search" placeholder="Реликвия, предмет из рецепта, эффект или способность…" aria-label="Поиск по реликвиям" autocomplete="off"><button type="button" class="clr" id="qClr" aria-label="Очистить поиск" hidden><svg width="16" height="16" aria-hidden="true"><use href="#ic-close"/></svg></button></div><span class="small">Нажмите <kbd>/</kbd> для поиска · например: <i>Vanguard</i>, <i>giants ring</i>, <i>перезаряд</i>, <i>Hex</i></span></div>
+      <div class="trow"><span class="tlbl">Герой</span><div class="rhp" id="hp" role="group" aria-label="Герой"></div></div>
+      <div class="trow" role="group" aria-label="Фильтр"><span class="tlbl">Фильтр</span><button type="button" class="pill sm active" data-f="all" aria-pressed="true">Все в пулах<span class="n">22</span></button><button type="button" class="pill sm" data-f="pop" aria-pressed="false">★ Популярные у игроков<span class="n">13</span></button><button type="button" class="pill sm" data-f="allh" aria-pressed="false">У всех героев<span class="n">1</span></button><button type="button" class="pill sm" data-f="lt5" aria-pressed="false">До 5 000 зол.<span class="n">7</span></button><button type="button" class="pill sm" data-f="ge5" aria-pressed="false">От 5 000 зол.<span class="n">15</span></button><button type="button" class="pill sm" data-f="free" aria-pressed="false">Без платного рецепта<span class="n">5</span></button><button type="button" class="pill sm" data-f="ach" aria-pressed="false">Нужны для достижения<span class="n">21</span></button></div>
+      <div class="trow" role="group" aria-label="Сортировка"><span class="tlbl">Сортировка</span><button type="button" class="pill sm active" data-sort="pop" aria-pressed="true">По популярности</button><button type="button" class="pill sm" data-sort="cheap" aria-pressed="false">Сначала дешевле</button><button type="button" class="pill sm" data-sort="exp" aria-pressed="false">Сначала дороже</button><button type="button" class="pill sm" data-sort="heroes" aria-pressed="false">По числу героев</button><button type="button" class="pill sm" data-sort="az" aria-pressed="false">По алфавиту</button></div>
+    </div>
+    <div class="panel ctx" id="ctx" hidden></div>
+    <div class="rstatus"><span id="status" role="status" aria-live="polite"></span><button type="button" class="pill sm" id="reset" hidden><svg width="14" height="14" aria-hidden="true"><use href="#ic-close"/></svg>&nbsp;Сбросить фильтры</button></div>
+    <div class="rgrid" id="grid"></div>
+    <p class="rempty" id="empty" hidden>Ничего не найдено. Попробуйте другое слово или <button type="button" class="linkbtn" data-reset="1">сбросьте фильтры</button>.</p>
+  </section>
+  <section class="sec files-sec" id="files" aria-label="Записи из файлов игры">
+    <details class="filesd" id="filesD">
+      <summary><h2>Ступени рецептов и неиспользуемые реликвии из файлов игры <span>(<span id="fN">27</span>)</span></h2><svg width="20" height="20" aria-hidden="true"><use href="#ic-chev"/></svg></summary>
+      <div class="fin">
+        <p>Промежуточные ступени рецептов (собираются по пути к старшим реликвиям), устаревшая Imp Claw и реликвии, которые есть в файлах режима, но не входят ни в один пул 2 акта.</p>
+        <div class="trow" role="group" aria-label="Фильтр записей"><button type="button" class="pill sm active" data-ff="all" aria-pressed="true">Все<span class="n">27</span></button><button type="button" class="pill sm" data-ff="comp" aria-pressed="false">Компоненты старших реликвий<span class="n">5</span></button><button type="button" class="pill sm" data-ff="unused" aria-pressed="false">Не в пулах 2 акта<span class="n">22</span></button></div>
+        <div class="rstatus" id="fStatus"></div>
+        <div class="rgrid" id="gridF"></div>
+        <p class="rempty" id="fEmpty" hidden>В этом разделе совпадений нет.</p>
+      </div>
+    </details>
+  </section>
+  <section class="sec rfaq" id="faq" aria-labelledby="h-faq">
+    <div class="sec-head"><h2 id="h-faq">Частые вопросы</h2><span class="rule"></span></div>
+    <details><summary>Что такое реликвии в «Балагане безумия»?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>Особые предметы из пула героя — в игре они так и помечены: «Реликвия». Их собирают по рецепту, в основном из обычных предметов Dota 2, и у каждого героя свой набор.</p></details><details><summary>Сколько реликвий в режиме?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>В пулах героев 22 реликвии. Всего в файлах игры 49 записей, но 27 из них ни в один пул 2 акта не входят.</p></details><details><summary>Как получить реликвию?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>Собрать по рецепту: купить компоненты в лавке и доплатить цену рецепта. Или купить готовой: лавка кладёт реликвию в слот уже собранной — по нашим реплеям в среднем 3 разные реликвии за забег, ближе к концу забега чаще. В лавке бывают только реликвии пула героя.</p></details><details><summary>Какая реликвия есть у всех героев?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>Spell Prism — она в пуле у всех 29 героев. Дальше по частоте Paladin Sword (26) и Timeless Relic (23).</p></details><details><summary>Какая реликвия самая дорогая?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>Devil&#x27;s Will — 8500 золота. За ней Trident (7000) и Ballista (6500).</p></details><details><summary>Какие реликвии нужны для достижения «Создайте каждую реликвию»?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>21 — все реликвии из пулов героев, кроме Trident. Малые реликвии вроде Enchanted Quiver или Grove Bow отдельно не нужны, а Vambrace — ступень Treads of Ermacor — нужна. Хватит трёх героев: лавки Lina, Kunkka и Hoodwink вместе дают все 21. Награда — «Тёмный карнавал»: мешочек конфет ×10.</p></details><details><summary>Дают ли что-то за сбор реликвий?<svg width="16" height="16" aria-hidden="true"><use href="#ic-chev"/></svg></summary><p>Да, в режиме есть достижения «Создайте реликвию» и «Создайте каждую реликвию». Список наград — на странице достижений.</p></details>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e3c77d" fill-rule="evenodd" d="M16.00,4.00 L16.94,1.03 L19.73,1.47 L19.71,4.59 L23.05,6.29 L25.56,4.44 L27.56,6.44 L25.71,8.95 L27.41,12.29 L30.53,12.27 L30.97,15.06 L28.00,16.00 L27.41,19.71 L29.95,21.52 L28.66,24.04 L25.71,23.05 L23.05,25.71 L24.04,28.66 L21.52,29.95 L19.71,27.41 L16.00,28.00 L15.06,30.97 L12.27,30.53 L12.29,27.41 L8.95,25.71 L6.44,27.56 L4.44,25.56 L6.29,23.05 L4.59,19.71 L1.47,19.73 L1.03,16.94 L4.00,16.00 L4.59,12.29 L2.05,10.48 L3.34,7.96 L6.29,8.95 L8.95,6.29 L7.96,3.34 L10.48,2.05 L12.29,4.59 Z M24.20,16.00 A8.2,8.2 0 1 0 7.80,16.00 A8.2,8.2 0 1 0 24.20,16.00 Z"/><path fill="#e3c77d" d="M16 9.5l1.7 4.8 4.8 1.7-4.8 1.7L16 22.5l-1.7-4.8-4.8-1.7 4.8-1.7z"/></svg><span>Кодекс Балагана</span></a>
+      <p>Неофициальный фанатский гайд по режиму «Балаган безумия». Не связан с Valve Corporation; Dota 2 — товарный знак Valve. Значения с пометкой «расчёт» получены по формуле (например, цена со скидкой −20%), а не взяты из клиента игры.</p>
+      <p><a href="index.html">← Гайд-портал</a> · <a href="suveniry.html">Сувениры</a> · <a href="kalkulyator.html">Калькулятор сборки →</a></p>
+    </div>
+    <div>
+      <strong style="color:var(--text-hi)">Источники данных</strong> · сверка 8 декабря 2026
+      <ul><li><a href="https://battlepass.ru/dota2/temnyy-karnaval/balagan-bezumiya/relikvii" target="_blank" rel="noopener">Реликвии</a> — 49 записей из файлов режима: пулы героев, рецепты, описания и % выбора</li><li>Иконки предметов — battlepass.ru и Steam CDN; изображения © Valve</li></ul>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var D={"heroes":[{"id":"legion-commander","name":"Legion Commander","mono":"LC","group":"free"},{"id":"crystal-maiden","name":"Crystal Maiden","mono":"CM","group":"free"},{"id":"dark-seer","name":"Dark Seer","mono":"DS","group":"free"},{"id":"gyrocopter","name":"Gyrocopter","mono":"Gy","group":"free"},{"id":"hoodwink","name":"Hoodwink","mono":"Ho","group":"free"},{"id":"kunkka","name":"Kunkka","mono":"Ku","group":"free"},{"id":"lina","name":"Lina","mono":"Li","group":"free"},{"id":"timbersaw","name":"Timbersaw","mono":"Ti","group":"free"},{"id":"arc-warden","name":"Arc Warden","mono":"AW","group":"ritual"},{"id":"axe","name":"Axe","mono":"Ax","group":"paid"},{"id":"dazzle","name":"Dazzle","mono":"Da","group":"ritual"},{"id":"invoker","name":"Invoker","mono":"In","group":"ritual"},{"id":"keeper-of-the-light","name":"Keeper of the Light","mono":"Ko","group":"ritual"},{"id":"kez","name":"Kez","mono":"Ke","group":"paid"},{"id":"largo","name":"Largo","mono":"La","group":"paid"},{"id":"marci","name":"Marci","mono":"Ma","group":"paid"},{"id":"mars","name":"Mars","mono":"Ma","group":"ritual"},{"id":"mirana","name":"Mirana","mono":"Mi","group":"paid"},{"id":"muerta","name":"Muerta","mono":"Mu","group":"paid"},{"id":"oracle","name":"Oracle","mono":"Or","group":"ritual"},{"id":"snapfire","name":"Snapfire","mono":"Sn","group":"paid"},{"id":"sniper","name":"Sniper","mono":"Sn","group":"paid"},{"id":"spirit-breaker","name":"Spirit Breaker","mono":"SB","group":"ritual"},{"id":"techies","name":"Techies","mono":"Te","group":"paid"},{"id":"troll-warlord","name":"Troll Warlord","mono":"TW","group":"paid"},{"id":"ursa","name":"Ursa","mono":"Ur","group":"ritual"},{"id":"venomancer","name":"Venomancer","mono":"Ve","group":"paid"},{"id":"void-spirit","name":"Void Spirit","mono":"VS","group":"paid"},{"id":"windranger","name":"Windranger","mono":"Wi","group":"ritual"}],"relics":[{"id":"treads-of-ermacor","name":"Treads of Ermacor","icon":"treads-of-ermacor-88.webp","price":5400,"short":"+70 к скорости передвижения · +30 к скорости атаки","heroes":["arc-warden","axe","gyrocopter","hoodwink","invoker","kez","kunkka","legion-commander","lina","marci","mars","mirana","muerta","snapfire","sniper","troll-warlord","ursa","void-spirit","windranger"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Hoodwink — 20 %, Sniper — 19 %, Void Spirit — 19 %","list":[["hoodwink",20.0],["sniper",19.0],["void-spirit",19.0]]},"peak":20.0,"stats":["+70 к скорости передвижения","+30 к скорости атаки","+12 ко всем атрибутам","+30 к выбранному атрибуту"],"eff":[{"k":"pas","type":"Эффект","name":"","text":"Основные бонусы к скорости передвижения от нескольких пар ботинок не складываются."}],"rc":2000,"rt":"Рецепт · 2000 золота","recipes":[[{"n":"Power Treads","t":"Power Treads","f":"power-treads-88.webp","r":false},{"n":"Vambrace","t":"Vambrace","f":"vambrace-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 2000 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"spell-prism","name":"Spell Prism","icon":"spell-prism-88.webp","price":5400,"short":"+15 ко всем атрибутам · +20% к уменьшению перезарядок заклинаний","heroes":["arc-warden","axe","crystal-maiden","dark-seer","dazzle","gyrocopter","hoodwink","invoker","keeper-of-the-light","kez","kunkka","largo","legion-commander","lina","marci","mars","mirana","muerta","oracle","snapfire","sniper","spirit-breaker","techies","timbersaw","troll-warlord","ursa","venomancer","void-spirit","windranger"],"via":[],"inPool":true,"flags":["pop","all","hi"],"pop":{"title":"Techies — 23 %, Kunkka — 19 %, Void Spirit — 19 %","list":[["techies",23.0],["kunkka",19.0],["void-spirit",19.0]]},"peak":23.0,"stats":["+15 ко всем атрибутам","+20% к уменьшению перезарядок заклинаний","+8 к восстановлению здоровья","+4 к восстановлению маны"],"eff":[{"k":"pas","type":"Пассивная","name":"Cooldown Reduction","text":"Уменьшает время перезарядки всех заклинаний и предметов. Суммируется с Octarine Core."}],"rc":600,"rt":"Рецепт · 600 золота","recipes":[[{"n":"Quickening Charm","t":"Quickening Charm","f":"quickening-charm-88.webp","r":false},{"n":"Ultimate Orb","t":"Ultimate Orb","f":"ultimate-orb-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 600 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"watchers-gaze","name":"Watcher's Gaze","icon":"watchers-gaze-88.webp","price":5975,"short":"+80 к урону · +8 к броне","heroes":["arc-warden","hoodwink","kez","kunkka","legion-commander","snapfire","sniper","troll-warlord","ursa","windranger"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Snapfire — 24 %, Hoodwink — 24 %, Kez — 22 %","list":[["snapfire",24.0],["hoodwink",24.0],["kez",22.0]]},"peak":24.0,"stats":["+80 к урону","+8 к броне","+8 к восстановлению здоровья"],"eff":[{"k":"act","type":"Активная","name":"Stone Gaze","text":"Враги в конусе перед героем обращаются в камень на 4 сек. и получают увеличенный на 25% физический урон."}],"rc":1500,"rt":"Рецепт · 1500 золота","recipes":[[{"n":"Desolator","t":"Desolator","f":"desolator-88.webp","r":false},{"n":"Helm of Iron Will","t":"Helm of Iron Will","f":"helm-of-iron-will-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1500 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"ballista","name":"Ballista","icon":"ballista-88.webp","price":6500,"short":"+15 к урону · +15 к ловкости","heroes":["arc-warden","gyrocopter","hoodwink","invoker","lina","mirana","muerta","snapfire","sniper","troll-warlord","venomancer","windranger"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Muerta — 23 %, Sniper — 15 %, Snapfire — 13 %","list":[["muerta",23.0],["sniper",15.0],["snapfire",13.0]]},"peak":23.0,"stats":["+15 к урону","+15 к ловкости","+10 к силе","+10 к интеллекту","+400 к дальности атаки (в дальнем бою)"],"eff":[{"k":"pas","type":"Пассивная","name":"Certain Strike","text":"Усиливает следующую атаку: 250 дополнительного магического урона и точное попадание. Бойцы дальнего боя получают +350 к дальности этой атаки.\n\nПассивная способность: Siege Shot\nАтаки отбрасывают цель на 50 и наносят 65 магического урона."}],"rc":1800,"rt":"Рецепт · 1800 золота","recipes":[[{"n":"Enchanted Quiver","t":"Enchanted Quiver","f":"enchanted-quiver-88.webp","r":false},{"n":"Dragon Lance","t":"Dragon Lance","f":"dragon-lance-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1800 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"giants-ring","name":"Giant's Ring","icon":"giants-ring-88.webp","price":5700,"short":"+40 к силе · +5 к восстановлению здоровья","heroes":["axe","dark-seer","kunkka","largo","legion-commander","marci","mars","snapfire","spirit-breaker","techies","timbersaw","troll-warlord","ursa","venomancer"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Axe — 24 %, Timbersaw — 15 %, Legion Commander — 12 %","list":[["axe",24.0],["timbersaw",15.0],["legion-commander",12.0]]},"peak":24.0,"stats":["+40 к силе","+5 к восстановлению здоровья"],"eff":[{"k":"pas","type":"Пассивная","name":"Giant's Foot","text":"Вы увеличиваетесь в размерах и проходите сквозь существ. Враги, на которых вы стоите, каждую секунду получают магический урон в размере 100% от вашей силы."}],"rc":1200,"rt":"Рецепт · 1200 золота","recipes":[[{"n":"Ring of Health","t":"Ring of Health","f":"ring-of-health-88.webp","r":false},{"n":"Reaver","t":"Reaver","f":"reaver-88.webp","r":false},{"n":"Ogre Axe","t":"Ogre Axe","f":"ogre-axe-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1200 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"slippers-of-the-abyss","name":"Slippers of the Abyss","icon":"slippers-of-the-abyss-88.webp","price":5800,"short":"+65 к скорости передвижения · +50 к урону (ближний бой)","heroes":["gyrocopter","kez","kunkka","legion-commander","lina","marci","mirana","muerta","snapfire","sniper","spirit-breaker","troll-warlord","ursa","venomancer","void-spirit","windranger"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Muerta — 14 %, Troll Warlord — 12 %","list":[["muerta",14.0],["troll-warlord",12.0]]},"peak":14.0,"stats":["+65 к скорости передвижения","+50 к урону (ближний бой)","+25 к урону (дальний бой)","+6 к броне","+25% к вампиризму","+20% к уклонению"],"eff":[{"k":"act","type":"Активная","name":"Aqueous Rush","text":"Герой проходит сквозь существ и на 4 сек. получает +30% к скорости передвижения, +110 к скорости атаки и 30% сопротивления замедлению. Герои дальнего боя вместо этого получают +15% к скорости передвижения и 15% сопротивления замедлению."}],"rc":1150,"rt":"Рецепт · 1150 золота","recipes":[[{"n":"Phase Boots","t":"Phase Boots","f":"phase-boots-88.webp","r":false},{"n":"Mask of Madness","t":"Mask of Madness","f":"mask-of-madness-88.webp","r":false},{"n":"Talisman of Evasion","t":"Talisman of Evasion","f":"talisman-of-evasion-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1150 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"timeless-relic","name":"Timeless Relic","icon":"timeless-relic-88.webp","price":4650,"short":"+225 к здоровью · +35 к интеллекту","heroes":["arc-warden","axe","crystal-maiden","dark-seer","dazzle","gyrocopter","hoodwink","invoker","keeper-of-the-light","kunkka","largo","lina","mars","mirana","muerta","oracle","snapfire","sniper","spirit-breaker","techies","timbersaw","venomancer","void-spirit"],"via":[],"inPool":true,"flags":["pop"],"pop":{"title":"Largo — 14 %, Crystal Maiden — 12 %, Techies — 11 %","list":[["largo",14.0],["crystal-maiden",12.0],["techies",11.0]]},"peak":14.0,"stats":["+225 к здоровью","+35 к интеллекту","+15% к урону от заклинаний","+15% к длительности отрицательных эффектов","+5% к уменьшению расхода маны"],"eff":[],"rc":1000,"rt":"Рецепт · 1000 золота","recipes":[[{"n":"Fairy's Trinket","t":"Fairy's Trinket","f":"fairy-s-trinket-88.webp","r":false},{"n":"Mystic Staff","t":"Mystic Staff","f":"mystic-staff-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"paladin-sword","name":"Paladin Sword","icon":"paladin-sword-88.webp","price":4950,"short":"+45 к урону · +20 к силе","heroes":["arc-warden","axe","crystal-maiden","dark-seer","gyrocopter","invoker","keeper-of-the-light","kez","kunkka","largo","legion-commander","lina","marci","mars","mirana","muerta","oracle","snapfire","sniper","spirit-breaker","timbersaw","troll-warlord","ursa","venomancer","void-spirit","windranger"],"via":[],"inPool":true,"flags":["pop"],"pop":{"title":"Axe — 11 %","list":[["axe",11.0]]},"peak":11.0,"stats":["+45 к урону","+20 к силе","+30% к сопротивлению замедлениям","+15% к пополнению здоровья","+20% к вампиризму","+10% к вампиризму заклинаниями"],"eff":[],"rc":1000,"rt":"Рецепт · 1000 золота","recipes":[[{"n":"Sange","t":"Sange","f":"sange-88.webp","r":false},{"n":"Vampire Fangs","t":"Vampire Fangs","f":"vampire-fangs-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"havoc-hammer","name":"Havoc Hammer","icon":"havoc-hammer-88.webp","price":5300,"short":"+35 к урону · +35 к силе","heroes":["axe","dark-seer","kunkka","largo","legion-commander","mars","snapfire","spirit-breaker","techies","timbersaw"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Axe — 15 %","list":[["axe",15.0]]},"peak":15.0,"stats":["+35 к урону","+35 к силе","+60 к радиусу заклинаний"],"eff":[{"k":"act","type":"Активная","name":"Havoc","text":"Притягивает врагов, находящихся на расстоянии 400 от владельца. Жертвы получают магический урон, равный 195 + силе владельца, помноженной на 1,65, и на 3 сек. замедляются на 55%."}],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Reaver","t":"Reaver","f":"reaver-88.webp","r":false},{"n":"Chasm Stone","t":"Chasm Stone","f":"chasm-stone-88.webp","r":false},{"n":"Mithril Hammer","t":"Mithril Hammer","f":"mithril-hammer-88.webp","r":false}]],"tags":[],"comp":false,"ach":true},{"id":"trident","name":"Trident","icon":"trident-88.webp","price":7000,"short":"+30 к силе · +30 к ловкости","heroes":["arc-warden","invoker","keeper-of-the-light","kez","mirana","oracle","spirit-breaker","techies","venomancer","void-spirit","windranger"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Void Spirit — 42 %, Kez — 21 %, Mirana — 20 %","list":[["void-spirit",42.0],["kez",21.0],["mirana",20.0]]},"peak":42.0,"stats":["+30 к силе","+30 к ловкости","+30 к интеллекту","+30 к урону","+30% к сопротивлению эффектам","+30% к сопротивлению замедлениям","+30% к пополнению здоровья","+30 к скорости атаки","+15% к скорости передвижения","+15% к урону от заклинаний","+30% к усилению восстановления маны","+0% к уменьшению расхода и потери маны","+30% к скорости применения заклинаний"],"eff":[],"rc":1000,"rt":"Рецепт · 1000 золота","recipes":[[{"n":"Kaya","t":"Kaya","f":"kaya-88.webp","r":false},{"n":"Sange","t":"Sange","f":"sange-88.webp","r":false},{"n":"Yasha","t":"Yasha","f":"yasha-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}],[{"n":"Kaya and Sange","t":"Kaya and Sange","f":"kaya-and-sange-88.webp","r":false},{"n":"Yasha","t":"Yasha","f":"yasha-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}],[{"n":"Sange and Yasha","t":"Sange and Yasha","f":"sange-and-yasha-88.webp","r":false},{"n":"Kaya","t":"Kaya","f":"kaya-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}],[{"n":"Yasha and Kaya","t":"Yasha and Kaya","f":"yasha-and-kaya-88.webp","r":false},{"n":"Sange","t":"Sange","f":"sange-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1000 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":false},{"id":"wand-of-the-brine","name":"Wand of the Brine","icon":"wand-of-the-brine-88.webp","price":5500,"short":"+50 к интеллекту · +10% к урону от заклинаний","heroes":["crystal-maiden","dark-seer","dazzle","hoodwink","keeper-of-the-light","largo","lina","muerta","oracle","snapfire","techies","venomancer","void-spirit"],"via":[],"inPool":true,"flags":["pop","hi"],"pop":{"title":"Crystal Maiden — 18 %, Techies — 16 %, Largo — 13 %","list":[["crystal-maiden",18.0],["techies",16.0],["largo",13.0]]},"peak":18.0,"stats":["+50 к интеллекту","+10% к урону от заклинаний","+20% к усилению восстановления маны"],"eff":[{"k":"act","type":"Активная","name":"Brinefoam","text":"Помещает союзника в защитный целительный пузырь на 3 сек., излечивая 130 здоровья каждые 1 сек."}],"rc":600,"rt":"Рецепт · 600 золота","recipes":[[{"n":"Mystic Staff","t":"Mystic Staff","f":"mystic-staff-88.webp","r":false},{"n":"Kaya","t":"Kaya","f":"kaya-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 600 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"force-boots","name":"Force Boots","icon":"force-boots-88.webp","price":4800,"short":"+115 к скорости передвижения · +30 к восстановлению здоровья","heroes":["arc-warden","crystal-maiden","dark-seer","dazzle","hoodwink","invoker","keeper-of-the-light","largo","lina","mirana","oracle","snapfire","techies","timbersaw","venomancer"],"via":[],"inPool":true,"flags":["pop"],"pop":{"title":"Crystal Maiden — 10 %","list":[["crystal-maiden",10.0]]},"peak":10.0,"stats":["+115 к скорости передвижения","+30 к восстановлению здоровья","+175 к здоровью","+10 к интеллекту","+300 к мане","+2,5 к восстановлению маны"],"eff":[{"k":"act","type":"Активная","name":"Force","text":"Толкает цель на 750 в направлении, куда она смотрит. При применении на союзника развеивает эффекты.\n\nПассивная способность: Aether\nУвеличивает дальность применения ваших способностей и предметов на 200."}],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Boots of Speed","t":"Boots of Speed","f":"boots-of-speed-88.webp","r":false},{"n":"Force Staff","t":"Force Staff","f":"force-staff-88.webp","r":false},{"n":"Aether Lens","t":"Aether Lens","f":"aether-lens-88.webp","r":false}]],"tags":[],"comp":false,"ach":true},{"id":"minotaur-horn","name":"Minotaur Horn","icon":"minotaur-horn-88.webp","price":3925,"short":"+20 к силе · +25% к сопротивлению замедлениям","heroes":["axe","dark-seer","kunkka","legion-commander","marci","mars","spirit-breaker","timbersaw"],"via":[],"inPool":true,"flags":["pop","lo"],"pop":{"title":"Axe — 11 %","list":[["axe",11.0]]},"peak":11.0,"stats":["+20 к силе","+25% к сопротивлению замедлениям","+350 к здоровью","+6 к восстановлению здоровья","+25 к скорости передвижения"],"eff":[{"k":"act","type":"Активная","name":"Stampede","text":"Вы устремляетесь к вражескому существу с +900 к скорости передвижения и по прибытии оглушаете его на 1,5 с. Враги на вашем пути отбрасываются в сторону и получают магический урон в размере 25% от вашей скорости передвижения. Во время рывка и ещё 3 с после него вы невосприимчивы к негативным эффектам."}],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Sange","t":"Sange","f":"sange-88.webp","r":false},{"n":"Vanguard","t":"Vanguard","f":"vanguard-88.webp","r":false},{"n":"Wind Lace","t":"Wind Lace","f":"wind-lace-88.webp","r":false}]],"tags":[],"comp":false,"ach":true},{"id":"penta-edged-sword","name":"Penta-Edged Sword","icon":"penta-edged-sword-88.webp","price":6500,"short":"+87 к урону · +7 к броне","heroes":["axe","kez","kunkka","legion-commander","marci","mars","troll-warlord","ursa"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+87 к урону","+7 к броне","+100 к дальности атаки (в ближнем бою)"],"eff":[{"k":"pas","type":"Пассивная","name":"Maiming Strike","text":"Усиливает следующую атаку: она становится критическим ударом на 185% урона и замедляет цель на 40% скорости передвижения и 60 скорости атаки на 3 с."}],"rc":1500,"rt":"Рецепт · 1500 золота","recipes":[[{"n":"Broom Handle","t":"Broom Handle","f":"broom-handle-88.webp","r":false},{"n":"Broadsword","t":"Broadsword","f":"broadsword-88.webp","r":false},{"n":"Sacred Relic","t":"Sacred Relic","f":"sacred-relic-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1500 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"elven-tunic","name":"Elven Tunic","icon":"elven-tunic-88.webp","price":5500,"short":"+6 к броне · +30 к скорости передвижения","heroes":["axe","gyrocopter","kez","legion-commander","lina","marci","mars","mirana","sniper","spirit-breaker","troll-warlord","ursa","void-spirit"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+6 к броне","+30 к скорости передвижения","+30% к уклонению","+60 к скорости атаки"],"eff":[],"rc":500,"rt":"Рецепт · 500 золота","recipes":[[{"n":"Pelt of the Old Wolf","t":"Pelt of the Old Wolf","f":"pelt-of-the-old-wolf-88.webp","r":false},{"n":"Hyperstone","t":"Hyperstone","f":"hyperstone-88.webp","r":false},{"n":"Talisman of Evasion","t":"Talisman of Evasion","f":"talisman-of-evasion-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 500 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"trickster-cloak","name":"Trickster Cloak","icon":"trickster-cloak-88.webp","price":5925,"short":"+10 к броне · +35 к скорости передвижения","heroes":["crystal-maiden","dark-seer","dazzle","hoodwink","keeper-of-the-light","largo","mirana","oracle","snapfire","spirit-breaker","techies","timbersaw","venomancer","windranger"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+10 к броне","+35 к скорости передвижения","+25% к сопротивлению магии","+225 к здоровью","+225 к мане"],"eff":[{"k":"act","type":"Активная","name":"Glimmering Crest","text":"Даёт выбранному союзному существу и вам 5,5 брони, 60 скорости атаки, 25% скорости передвижения и барьер, поглощающий до 550 урона любого типа, на 7 с.\n\nЧерез 0,5 с существа под действием эффекта также становятся невидимыми и получают 20 скорости передвижения, пока остаются незамеченными.\n\nМожно применять во время поддержания способностей."}],"rc":1200,"rt":"Рецепт · 1200 золота","recipes":[[{"n":"Solar Crest","t":"Solar Crest","f":"solar-crest-88.webp","r":false},{"n":"Glimmer Cape","t":"Glimmer Cape","f":"glimmer-cape-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1200 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"telescope","name":"Telescope","icon":"telescope-88.webp","price":5675,"short":"+325 к мане · +4 к восстановлению маны","heroes":["crystal-maiden","dazzle","hoodwink","invoker","keeper-of-the-light","largo","lina","muerta","oracle","snapfire","sniper","techies","venomancer"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+325 к мане","+4 к восстановлению маны","+20 к интеллекту","+15 к ловкости","+15 к силе","+150 к дальности заклинаний","доп. дальность атаки (в дальнем бою): 150","доп. дальность заклинаний от ауры: 150"],"eff":[{"k":"pas","type":"Пассивная","name":"Prescient Aura","text":"Увеличивает дальность атаки (только в дальнем бою) и заклинаний союзников в радиусе 1200."}],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Keen Optic","t":"Keen Optic","f":"keen-optic-88.webp","r":false},{"n":"Aether Lens","t":"Aether Lens","f":"aether-lens-88.webp","r":false},{"n":"Ultimate Orb","t":"Ultimate Orb","f":"ultimate-orb-88.webp","r":false}]],"tags":[],"comp":false,"ach":true},{"id":"devils-will","name":"Devil's Will","icon":"devils-will-88.webp","price":8500,"short":"+11 ко всем атрибутам · +250 к здоровью","heroes":["crystal-maiden","invoker","keeper-of-the-light","lina","oracle","techies","timbersaw","void-spirit"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+11 ко всем атрибутам","+250 к здоровью","+475 к мане","+210 к дальности заклинаний"],"eff":[{"k":"act","type":"Активная","name":"Energy Burst","text":"Обрушивает на выбранное вражеское существо мощный взрыв магического урона.\n\nУрон: 900\n\nПассивная способность: Profane Power\nУбийство капитана с помощью Energy Burst навсегда усиливает Devil's Will. Каждый уровень увеличивает урон на 100 и бонус к дальности применения на 30, но для следующего улучшения нужно на 1 убийство капитана больше, чем для предыдущего.\n\nУровень: 1\nУбийств капитанов до следующего уровня: 1"}],"rc":1100,"rt":"Рецепт · 1100 золота","recipes":[[{"n":"Dagon","t":"Dagon","f":"dagon-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1100 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"vambrace","name":"Vambrace","icon":"vambrace-88.webp","price":2000,"short":"+15 к выбранному атрибуту · +10 ко всем атрибутам","heroes":["crystal-maiden","dark-seer"],"via":["arc-warden","axe","gyrocopter","hoodwink","invoker","kez","kunkka","legion-commander","lina","marci","mars","mirana","muerta","snapfire","sniper","troll-warlord","ursa","void-spirit","windranger"],"inPool":true,"flags":["lo"],"pop":null,"peak":0,"stats":["+15 к выбранному атрибуту","+10 ко всем атрибутам"],"eff":[{"k":"act","type":"Активная","name":"Switch Attributes","text":"При активации переключает активный атрибут между силой, ловкостью и интеллектом. Vambrace даёт +15 к выбранному атрибуту и +10 к двум другим атрибутам.\n\nСила: +175 к здоровью и +3 к восстановлению здоровья.\nЛовкость: +6 к броне и +20 к скорости атаки.\nИнтеллект: +10% к макс. мане и +3 к восстановлению маны."}],"rc":990,"rt":"Рецепт · 990 золота","recipes":[[{"n":"Bracer","t":"Bracer","f":"bracer-88.webp","r":false},{"n":"Bracer","t":"Bracer","f":"bracer-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 990 золота","f":"enchantment-paper-88.webp","r":true}],[{"n":"Null Talisman","t":"Null Talisman","f":"null-talisman-88.webp","r":false},{"n":"Null Talisman","t":"Null Talisman","f":"null-talisman-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 990 золота","f":"enchantment-paper-88.webp","r":true}],[{"n":"Wraith Band","t":"Wraith Band","f":"wraith-band-88.webp","r":false},{"n":"Wraith Band","t":"Wraith Band","f":"wraith-band-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 990 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["компонент Treads of Ermacor"],"comp":true,"ach":true},{"id":"princes-knife","name":"Prince's Knife","icon":"princes-knife-88.webp","price":4700,"short":"+200 к здоровью · +18% к сопротивлению магии","heroes":["arc-warden","gyrocopter","hoodwink","kez","marci","muerta","spirit-breaker","void-spirit","windranger"],"via":[],"inPool":true,"flags":[],"pop":null,"peak":0,"stats":["+200 к здоровью","+18% к сопротивлению магии","+5,5 к восстановлению здоровья","+4,3 к восстановлению маны","+26 к урону"],"eff":[{"k":"pas","type":"Пассивная","name":"Hex","text":"Следующая атака превращает цель на 1,5 с. Если эта атака задевает сразу нескольких врагов — заклинанием или несколькими атаками, — превращаются все задетые враги. Враги, на которых не действует контроль, вместо этого получают 200 магического урона.\n\nПассивная способность: Mage Slayer\nАтаки поджигают врагов, нанося 35 магического урона в секунду в течение 3 с."}],"rc":750,"rt":"Рецепт · 750 золота","recipes":[[{"n":"Falcon Blade","t":"Falcon Blade","f":"falcon-blade-88.webp","r":false},{"n":"Mage Slayer","t":"Mage Slayer","f":"mage-slayer-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 750 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"necronomicon-4","name":"Book of the Dead","icon":"necronomicon-4-88.webp","price":6450,"short":"+35 к силе · +45 к интеллекту","heroes":["arc-warden","crystal-maiden","dark-seer","dazzle","hoodwink","invoker","keeper-of-the-light","largo","lina","muerta","oracle","snapfire","techies","timbersaw","venomancer","void-spirit"],"via":[],"inPool":true,"flags":["hi"],"pop":null,"peak":0,"stats":["+35 к силе","+45 к интеллекту"],"eff":[{"k":"act","type":"Активная","name":"Greater Demonic Summoning","text":"Призывает 2 демонических воина и 2 демонических лучника на 65 с. Воин сжигает ману при каждом ударе и наносит магический урон тому, кто его убьёт. У лучника есть способность со слабым развеиванием и замедлением, а также пассивная аура скорости передвижения."}],"rc":1250,"rt":"Рецепт · 1250 золота","recipes":[[{"n":"Necronomicon","t":"Necronomicon","f":"necronomicon-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 1250 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":true},{"id":"khanda","name":"Khanda","icon":"khanda-88.webp","price":4600,"short":"+6 ко всем атрибутам · +5,5 к восстановлению здоровья","heroes":["arc-warden","hoodwink","largo","lina","oracle","sniper"],"via":[],"inPool":true,"flags":[],"pop":null,"peak":0,"stats":["+6 ко всем атрибутам","+5,5 к восстановлению здоровья","+2,25 к восстановлению маны","+32 к урону"],"eff":[{"k":"pas","type":"Пассивная","name":"Empower Spell","text":"Заклинания на одну цель, наносящие урон, дополнительно наносят 150 + 60% от вашего урона от атак в виде магического урона. Часть урона от атак с шансом 30% наносит критический удар на 200%."}],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Phylactery","t":"Phylactery","f":"phylactery-88.webp","r":false},{"n":"Crystalys","t":"Crystalys","f":"crystalys-88.webp","r":false}]],"tags":[],"comp":false,"ach":true},{"id":"ambient-sorcery","name":"Ambient Sorcery","icon":"ambient-sorcery-88.webp","price":1500,"short":"+10 к интеллекту · Уменьшает врагам вокруг сопротивление магии на -15%.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+10 к интеллекту"],"eff":[{"k":"pas","type":"Пассивная","name":"Ambient Sorcery","text":"Уменьшает врагам вокруг сопротивление магии на -15%."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"bogduggs-baldric","name":"Bogdugg's Baldric","icon":"bogduggs-baldric-88.webp","price":1250,"short":"+10 к броне · Оглушения действуют на владельца на 50% меньше времени, но его скорость передвижения уменьшается на 30.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+10 к броне"],"eff":[{"k":"pas","type":"Пассивная","name":"Lumbering","text":"Оглушения действуют на владельца на 50% меньше времени, но его скорость передвижения уменьшается на 30."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"bogduggs-cudgel","name":"Bogdugg's Cudgel","icon":"bogduggs-cudgel-88.webp","price":3000,"short":"+20 к силе · +20 к урону","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+20 к силе","+20 к урону"],"eff":[{"k":"pas","type":"Пассивная","name":"Smash","text":"ТОЛЬКО БЛИЖНИЙ БОЙ — скорость атаки уменьшена вдвое, но каждый удар наносит урон по площади радиусом 250 вокруг цели и оглушает врагов на 1 сек."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"bogduggs-lucky-femur","name":"Bogdugg's Lucky Femur","icon":"bogduggs-lucky-femur-88.webp","price":3250,"short":"-маны 200 · -интеллекта 5","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["-маны 200","-интеллекта 5","+10 к восстановлению маны"],"eff":[{"k":"pas","type":"Пассивная","name":"Skillshot","text":"Когда герой применяет способность, она может мгновенно перезарядиться с шансом в 25%, но этот предмет уйдёт на перезарядку, равную перезарядке применённой способности."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"carapace-of-qaldin","name":"Carapace of Qaldin","icon":"carapace-of-qaldin-88.webp","price":6000,"short":"+500 к здоровью · +500 к мане","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+500 к здоровью","+500 к мане"],"eff":[{"k":"pas","type":"Пассивная","name":"Acidic Regeneration","text":"Восстановление здоровья и маны увеличено на 25%, а 25% получаемого урона отражается в нападающего."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"bear-cloak","name":"Cloak of the Bear","icon":"bear-cloak-88.webp","price":750,"short":"+15% к сопротивлению магии · Увеличивает сопротивление магии у союзников вокруг на 10%.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+15% к сопротивлению магии"],"eff":[{"k":"aura","type":"Аура","name":"Rough Bearskin","text":"Увеличивает сопротивление магии у союзников вокруг на 10%."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"creed-of-omniscience","name":"Creed of Omniscience","icon":"creed-of-omniscience-88.webp","price":750,"short":"Владелец получает на 18% больше опыта.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":[],"eff":[{"k":"pas","type":"Пассивная","name":"Study","text":"Владелец получает на 18% больше опыта."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"enchanted-quiver","name":"Enchanted Quiver","icon":"enchanted-quiver-88.webp","price":2700,"short":"+16 к урону · +12 к интеллекту","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+16 к урону","+12 к интеллекту","+85 к дальности атаки (в дальнем бою)"],"eff":[{"k":"pas","type":"Пассивная","name":"Certain Strike","text":"Следующая атака нанесёт 275 дополнительного магического урона, а если владелец сражается в дальнем бою, то её дальность увеличится на 385. Этой атакой нельзя промахнуться."}],"rc":700,"rt":"Рецепт · 700 золота","recipes":[[{"n":"Broadsword","t":"Broadsword","f":"broadsword-88.webp","r":false},{"n":"Staff of Wizardry","t":"Staff of Wizardry","f":"staff-of-wizardry-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 700 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["компонент Ballista"],"comp":true,"ach":false},{"id":"fairy-trinket","name":"Fairy's Trinket","icon":"fairy-trinket-88.webp","price":850,"short":"+175 к здоровью · +5 к интеллекту","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+175 к здоровью","+5 к интеллекту","+5% к урону от заклинаний","+5% к уменьшению расхода маны"],"eff":[],"rc":460,"rt":"Рецепт · 460 золота","recipes":[[{"n":"Fluffy Hat","t":"Fluffy Hat","f":"fluffy-hat-88.webp","r":false},{"n":"Mantle of Intelligence","t":"Mantle of Intelligence","f":"mantle-of-intelligence-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 460 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["компонент Timeless Relic"],"comp":true,"ach":false},{"id":"glimmerdark-shield","name":"Glimmerdark Shield","icon":"glimmerdark-shield-88.webp","price":5500,"short":"+15 ко всем атрибутам · +40 к восстановлению здоровья","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+15 ко всем атрибутам","+40 к восстановлению здоровья","+20 к броне"],"eff":[{"k":"act","type":"Активная","name":"Gleam","text":"Владелец на 5 сек. получает невосприимчивость к физическому урону, но магия наносит ему на +100% больше урона."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"gravel-foot","name":"Gravel Foot","icon":"gravel-foot-88.webp","price":3000,"short":"+50 к скорости передвижения · +8 ко всем атрибутам","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+50 к скорости передвижения","+8 ко всем атрибутам","+8 к восстановлению здоровья"],"eff":[{"k":"pas","type":"Пассивная","name":"Damage Block","text":"Блокирует 25 урона от атак."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"grove-bow","name":"Grove Bow","icon":"grove-bow-88.webp","price":2000,"short":"+55 к скорости атаки · +75 к дальности атаки (в дальнем бою)","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+55 к скорости атаки","+75 к дальности атаки (в дальнем бою)","+6 к ловкости","+0,7 к восстановлению маны"],"eff":[{"k":"pas","type":"Пассивная","name":"Magic Bow","text":"Атаки снижают сопротивление магии цели на 20% на 6 с."}],"rc":375,"rt":"Рецепт · 375 золота","recipes":[[{"n":"Blitz Knuckles","t":"Blitz Knuckles","f":"blitz-knuckles-88.webp","r":false},{"n":"Band of Elvenskin","t":"Band of Elvenskin","f":"band-of-elvenskin-88.webp","r":false},{"n":"Sage's Mask","t":"Sage's Mask","f":"sage-s-mask-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 375 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":[],"comp":false,"ach":false},{"id":"guardian-shell","name":"Guardian Shell","icon":"guardian-shell-88.webp","price":4250,"short":"+10 к броне · +25% к сопротивлению магии","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+10 к броне","+25% к сопротивлению магии"],"eff":[{"k":"pas","type":"Пассивная","name":"Unwavering","text":"Владельца нельзя замедлить, и на него не действует оцепенение."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"ice-dragon-maw","name":"Ice Dragon Maw","icon":"ice-dragon-maw-88.webp","price":1500,"short":"+12 к урону · +100 к дальности атаки (в дальнем бою)","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+12 к урону","+100 к дальности атаки (в дальнем бою)"],"eff":[{"k":"pas","type":"Пассивная","name":"Chilling Bite","text":"Ваши атаки с вероятностью в 17% могут заморозить цель на 0,75 сек."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"imp-claw","name":"Imp Claw","icon":"imp-claw-88.webp","price":2300,"short":"+45 к урону · Делает следующую атаку владельца критической.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+45 к урону"],"eff":[{"k":"pas","type":"Пассивная","name":"Critical Strike","text":"Делает следующую атаку владельца критической. Она нанесёт 185% урона."}],"rc":500,"rt":"Рецепт · 500 золота","recipes":[[{"n":"Claymore","t":"Claymore","f":"claymore-88.webp","r":false},{"n":"Blades of Attack","t":"Blades of Attack","f":"blades-of-attack-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 500 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["устарела"],"comp":false,"ach":false},{"id":"keen-optic","name":"Keen Optic","icon":"keen-optic-88.webp","price":600,"short":"+1,4 к восстановлению маны · +5 к интеллекту","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+1,4 к восстановлению маны","+5 к интеллекту","+85 к дальности заклинаний"],"eff":[{"k":"pas","type":"Эффект","name":"","text":"Увеличивает дальность применения ваших способностей с выбором цели."}],"rc":200,"rt":"Рецепт · 200 золота","recipes":[[{"n":"Sage's Mask","t":"Sage's Mask","f":"sage-s-mask-88.webp","r":false},{"n":"Mantle of Intelligence","t":"Mantle of Intelligence","f":"mantle-of-intelligence-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 200 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["компонент Telescope"],"comp":true,"ach":false},{"id":"longclaws-amulet","name":"Longclaw's Amulet","icon":"longclaws-amulet-88.webp","price":750,"short":"+4% к вампиризму заклинаниями · +8% к уменьшению перезарядок заклинаний","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+4% к вампиризму заклинаниями","+8% к уменьшению перезарядок заклинаний","+8% к уменьшению расхода маны"],"eff":[],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"oblivions-locket","name":"Oblivion's Locket","icon":"oblivions-locket-88.webp","price":600,"short":"+5 ко всем атрибутам · ПРЕРЫВАЕМАЯ — на 1 секунду придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но увеличивает получаемый…","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+5 ко всем атрибутам"],"eff":[{"k":"act","type":"Активная","name":"Spook","text":"ПРЕРЫВАЕМАЯ — на 1 секунду придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но увеличивает получаемый магический урон на 50%."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"paw-of-lucius","name":"Paw of Lucius","icon":"paw-of-lucius-88.webp","price":1250,"short":"+8 к силе · +15 к скорости атаки","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+8 к силе","+15 к скорости атаки"],"eff":[{"k":"pas","type":"Пассивная","name":"Sharp Claws","text":"Атаки с вероятностью в 20% накладывают эффект способности Rupture."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"pelt-of-the-old-wolf","name":"Pelt of the Old Wolf","icon":"pelt-of-the-old-wolf-88.webp","price":1700,"short":"+4 к броне · +25 к скорости передвижения","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+4 к броне","+25 к скорости передвижения","+16% к уклонению"],"eff":[],"rc":0,"rt":"Рецепт","recipes":[[{"n":"Wind Lace","t":"Wind Lace","f":"wind-lace-88.webp","r":false},{"n":"Ring of Protection","t":"Ring of Protection","f":"ring-of-protection-88.webp","r":false},{"n":"Talisman of Evasion","t":"Talisman of Evasion","f":"talisman-of-evasion-88.webp","r":false}]],"tags":["компонент Elven Tunic"],"comp":true,"ach":false},{"id":"precious-egg","name":"Precious Egg","icon":"precious-egg-88.webp","price":600,"short":"+6 ко всем атрибутам · Когда владелец получает урон, который был бы для него смертельным, он с вероятностью в 33% может выжить с 1 здоровья.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+6 ко всем атрибутам"],"eff":[{"k":"pas","type":"Пассивная","name":"Last Chance","text":"Когда владелец получает урон, который был бы для него смертельным, он с вероятностью в 33% может выжить с 1 здоровья."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"preserved-skull","name":"Preserved Skull","icon":"preserved-skull-88.webp","price":3000,"short":"+15 к интеллекту · Союзники в радиусе 900 от владельца восстанавливают на 5 маны больше маны, а перезарядка их заклинаний уменьшается на 10%.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+15 к интеллекту"],"eff":[{"k":"pas","type":"Пассивная","name":"Conjuration Aura","text":"Союзники в радиусе 900 от владельца восстанавливают на 5 маны больше маны, а перезарядка их заклинаний уменьшается на 10%."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"quickening-charm","name":"Quickening Charm","icon":"quickening-charm-88.webp","price":2000,"short":"+12% к уменьшению перезарядок заклинаний · +7,5 к восстановлению здоровья","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+12% к уменьшению перезарядок заклинаний","+7,5 к восстановлению здоровья","+2,75 к восстановлению маны"],"eff":[{"k":"pas","type":"Пассивная","name":"Cooldown Reduction","text":"Уменьшает время перезарядки всех заклинаний и предметов."}],"rc":600,"rt":"Рецепт · 600 золота","recipes":[[{"n":"Perseverance","t":"Perseverance","f":"perseverance-88.webp","r":false},{"n":"Рецепт","t":"Рецепт — 600 золота","f":"enchantment-paper-88.webp","r":true}]],"tags":["компонент Spell Prism"],"comp":true,"ach":false},{"id":"sign-of-the-arachnid","name":"Sign of the Arachnid","icon":"sign-of-the-arachnid-88.webp","price":2500,"short":"+15 к ловкости · Союзники в радиусе 900 получают +10% к скорости передвижения и +20 к скорости атаки.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+15 к ловкости"],"eff":[{"k":"pas","type":"Пассивная","name":"Arachnid Aura","text":"Союзники в радиусе 900 получают +10% к скорости передвижения и +20 к скорости атаки."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"stonework-pendant","name":"Stonework Pendant","icon":"stonework-pendant-88.webp","price":3750,"short":"+10% к вампиризму заклинаниями · Вместо маны заклинания расходуют здоровье — в 3 раза больше, чем ману.","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+10% к вампиризму заклинаниями"],"eff":[{"k":"pas","type":"Пассивная","name":"Blood From a Stone","text":"Вместо маны заклинания расходуют здоровье — в 3 раза больше, чем ману. Также увеличивает запас и восстановление здоровья в соответствии с запасом и восстановлением маны."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"stony-coat","name":"Stony Coat","icon":"stony-coat-88.webp","price":3250,"short":"+16 к силе · +8 к броне","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+16 к силе","+8 к броне"],"eff":[{"k":"pas","type":"Пассивная","name":"Barrage","text":"Получив урон, владелец может с вероятностью в 25% запустить в ответ камень, наносящий 125 урона и оглушающий на 0,6 сек."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false},{"id":"winter-embrace","name":"Winter's Embrace","icon":"winter-embrace-88.webp","price":750,"short":"+3 к броне · +9 к интеллекту","heroes":[],"via":[],"inPool":false,"flags":[],"pop":null,"peak":0,"stats":["+3 к броне","+9 к интеллекту"],"eff":[{"k":"pas","type":"Пассивная","name":"Icy Shell","text":"Когда владельца атакуют, скорость атаки и передвижения обидчиков уменьшается на -30%. Длительность: 3 сек."}],"rc":0,"rt":"","recipes":[],"tags":[],"comp":false,"ach":false}],"subs":[{"n":"Vambrace","id":"vambrace","icon":"vambrace-88.webp","rc":990,"alts":[[{"n":"Bracer","f":"bracer-88.webp"},{"n":"Bracer","f":"bracer-88.webp"}],[{"n":"Null Talisman","f":"null-talisman-88.webp"},{"n":"Null Talisman","f":"null-talisman-88.webp"}],[{"n":"Wraith Band","f":"wraith-band-88.webp"},{"n":"Wraith Band","f":"wraith-band-88.webp"}]]},{"n":"Enchanted Quiver","id":"enchanted-quiver","icon":"enchanted-quiver-88.webp","rc":700,"alts":[[{"n":"Broadsword","f":"broadsword-88.webp"},{"n":"Staff of Wizardry","f":"staff-of-wizardry-88.webp"}]]},{"n":"Fairy's Trinket","id":"fairy-trinket","icon":"fairy-trinket-88.webp","rc":460,"alts":[[{"n":"Fluffy Hat","f":"fluffy-hat-88.webp"},{"n":"Mantle of Intelligence","f":"mantle-of-intelligence-88.webp"}]]},{"n":"Keen Optic","id":"keen-optic","icon":"keen-optic-88.webp","rc":200,"alts":[[{"n":"Sage's Mask","f":"sage-s-mask-88.webp"},{"n":"Mantle of Intelligence","f":"mantle-of-intelligence-88.webp"}]]},{"n":"Pelt of the Old Wolf","id":"pelt-of-the-old-wolf","icon":"pelt-of-the-old-wolf-88.webp","rc":0,"alts":[[{"n":"Wind Lace","f":"wind-lace-88.webp"},{"n":"Ring of Protection","f":"ring-of-protection-88.webp"},{"n":"Talisman of Evasion","f":"talisman-of-evasion-88.webp"}]]},{"n":"Quickening Charm","id":"quickening-charm","icon":"quickening-charm-88.webp","rc":600,"alts":[[{"n":"Perseverance","f":"perseverance-88.webp"}]]},{"n":"Vampire Fangs","id":"","icon":"vampire-fangs-88.webp","rc":300,"alts":[[{"n":"Morbid Mask","f":"morbid-mask.webp"},{"n":"Voodoo Mask","f":"voodoo-mask-88.webp"}]]}],"paper":"enchantment-paper-88.webp","ach":{"ids":["ballista","necronomicon-4","devils-will","elven-tunic","force-boots","giants-ring","havoc-hammer","khanda","minotaur-horn","paladin-sword","penta-edged-sword","princes-knife","slippers-of-the-abyss","spell-prism","telescope","timeless-relic","treads-of-ermacor","trickster-cloak","vambrace","wand-of-the-brine","watchers-gaze"]},"faq":[["Что такое реликвии в «Балагане безумия»?","Особые предметы из пула героя — в игре они так и помечены: «Реликвия». Их собирают по рецепту, в основном из обычных предметов Dota 2, и у каждого героя свой набор."],["Сколько реликвий в режиме?","В пулах героев 22 реликвии. Всего в файлах игры 49 записей, но 27 из них ни в один пул 2 акта не входят."],["Как получить реликвию?","Собрать по рецепту: купить компоненты в лавке и доплатить цену рецепта. Или купить готовой: лавка кладёт реликвию в слот уже собранной — по нашим реплеям в среднем 3 разные реликвии за забег, ближе к концу забега чаще. В лавке бывают только реликвии пула героя."],["Какая реликвия есть у всех героев?","Spell Prism — она в пуле у всех 29 героев. Дальше по частоте Paladin Sword (26) и Timeless Relic (23)."],["Какая реликвия самая дорогая?","Devil's Will — 8500 золота. За ней Trident (7000) и Ballista (6500)."],["Какие реликвии нужны для достижения «Создайте каждую реликвию»?","21 — все реликвии из пулов героев, кроме Trident. Малые реликвии вроде Enchanted Quiver или Grove Bow отдельно не нужны, а Vambrace — ступень Treads of Ermacor — нужна. Хватит трёх героев: лавки Lina, Kunkka и Hoodwink вместе дают все 21. Награда — «Тёмный карнавал»: мешочек конфет ×10."],["Дают ли что-то за сбор реликвий?","Да, в режиме есть достижения «Создайте реликвию» и «Создайте каждую реликвию». Список наград — на странице достижений."]]};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function escT(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function hl(s){return escT(s).replace(/([+\u2212-]?\d+(?:[.,]\d+)?(?:\s?%)?)/g,'<b class="n">$1</b>');}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");}
+function pctS(p){return String(p).replace(".",",")+"\u00a0%";}
+function norm(s){return String(s==null?"":s).toLowerCase().replace(/ё/g,"е").replace(/[\u2019'`\u02bc]/g,"").replace(/[\s\-_.,:;!?\u00ab\u00bb"()\u2014\u2013\/]+/g," ").trim();}
+function ini(n){var w=String(n).replace(/[^A-Za-z\u0400-\u04FF0-9 ]/g," ").split(/\s+/).filter(Boolean);return w.length>1?(w[0].charAt(0)+w[1].charAt(0)).toUpperCase():String(n).slice(0,2);}
+function ico(id,s){return '<svg width="'+s+'" height="'+s+'" aria-hidden="true"><use href="#'+id+'"/></svg>';}
+var FAIL="this.parentNode.classList.add('fail')";
+function itemImg(f,name,cls){return '<span class="ii '+(cls||"")+'" aria-hidden="true"><img src="img/items/'+esc(f)+'" alt="" loading="lazy" decoding="async" onerror="'+FAIL+'"><span class="fb">'+esc(ini(name||"?"))+'</span></span>';}
+function heroImg(id,s){return '<img class="hmini" src="img/heroes/'+esc(id)+'.webp" width="'+s+'" height="'+s+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';}
+var HB={},RB={},SUBS={},ACH={};
+D.heroes.forEach(function(h){HB[h.id]=h;});
+D.relics.forEach(function(r){RB[r.id]=r;});
+D.subs.forEach(function(s){SUBS[norm(s.n)]=s;});
+D.ach.ids.forEach(function(id){ACH[id]=1;});
+var POOL=D.relics.filter(function(r){return r.inPool;}), FILES=D.relics.filter(function(r){return !r.inPool;});
+var KEY="balagan.relics.done", done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
+function saveDone(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+function hname(id){return HB[id]?HB[id].name:id;}
+D.relics.forEach(function(r){
+  r._n=norm(r.name);
+  var cs={};
+  r.recipes.forEach(function(st){st.forEach(function(c){if(!c.r)cs[norm(c.n)]=1;});});
+  Object.keys(cs).forEach(function(k){var s=SUBS[k];if(s)s.alts.forEach(function(a){a.forEach(function(p){cs[norm(p.n)]=1;});});});
+  r._c=cs;
+  r._t=norm([r.short,r.rt].concat(r.stats,r.eff.map(function(e){return e.type+" "+e.name+" "+e.text;}),r.tags,r.heroes.map(hname),r.via.map(hname)).join(" "));
+});
+function qm(r,q){
+  if(!q)return {ok:true,h:{}};
+  var h={},ok=r._n.indexOf(q)>=0;
+  Object.keys(r._c).forEach(function(k){if(k.indexOf(q)>=0){ok=true;h[k]=1;}});
+  if(!ok&&r._t.indexOf(q)>=0)ok=true;
+  return {ok:ok,h:h};
+}
+function heroHas(r,id){return r.heroes.indexOf(id)>=0||r.via.indexOf(id)>=0;}
+function poolCount(id){return POOL.filter(function(r){return r.heroes.indexOf(id)>=0;}).length;}
+var st={q:"",hero:null,f:"all",sort:"pop",ff:"all",todo:false};
+(function(){try{var p=new URLSearchParams(location.search),h=p.get("hero"),q=p.get("q");if(h&&HB[h])st.hero=h;if(q)st.q=q;}catch(e){}})();
+
+function popBadge(r){
+  if(!r.pop||!r.pop.list.length)return "";
+  return '<span class="popb" title="Чаще всего берут: '+esc(r.pop.title)+'">'+ico("ic-star",12)+'берут: '+r.pop.list.slice(0,2).map(function(p){return heroImg(p[0],16)+esc(hname(p[0]))+' — '+pctS(p[1]);}).join(", ")+'</span>';
+}
+function subLine(n,hits){
+  var s=SUBS[norm(n)];
+  var inner='↳ '+itemImg(s.icon,s.n,"xs")+'<b>'+esc(s.n)+'</b> = '+s.alts.map(function(a){return a.map(function(p){return itemImg(p.f,p.n,"xs")+'<span'+(hits[norm(p.n)]?' class="hitp"':'')+'>'+esc(p.n)+'</span>';}).join(" + ");}).join(' <i>или</i> ')+(s.rc?' + '+itemImg(D.paper,"Рецепт","xs")+'Рецепт '+fmt(s.rc)+' зол.':' · без свитка');
+  if(s.id&&RB[s.id])return '<button type="button" class="sub" data-go="'+s.id+'" title="Показать карточку '+esc(s.n)+'">'+inner+'</button>';
+  return '<div class="sub">'+inner+'</div>';
+}
+function recipeHtml(r,hits){
+  var h='<div class="rc-blk"><div class="rc-lbl">'+ico("ic-gear",13)+'Из чего собирается'+(r.recipes.length>1?' <span class="muted">· '+r.recipes.length+' варианта сборки</span>':'')+'</div>';
+  if(!r.recipes.length)return h+'<p class="noeff">Рецепта нет — запись есть только в файлах игры.</p></div>';
+  var subs=[],seen={};
+  r.recipes.forEach(function(strip,i){
+    if(i)h+='<div class="or"><i>или</i></div>';
+    var hasRec=false;
+    h+='<div class="strip">'+strip.map(function(c,j){
+      var pre=j?'<span class="plus">+</span>':'';
+      if(c.r){hasRec=true;return pre+'<span class="comp rec" title="Свиток рецепта">'+itemImg(c.f,"Рецепт","")+'<span class="cn">Рецепт · '+fmt(r.rc)+' зол.</span></span>';}
+      var k=norm(c.n), sub=SUBS[k];
+      if(sub&&!seen[k]){seen[k]=1;subs.push(c.n);}
+      return pre+'<span class="comp'+(hits[k]?' hit':'')+(sub?' has-sub':'')+'"'+(c.t?' title="'+esc(c.t)+'"':'')+'>'+itemImg(c.f,c.n,"")+'<span class="cn">'+esc(c.n)+'</span></span>';
+    }).join("")+(hasRec?'':'<span class="plus">+</span><span class="comp norec"><span class="cn">Без свитка (0 зол.)</span></span>')+'</div>';
+  });
+  subs.forEach(function(n){h+=subLine(n,hits);});
+  return h+'</div>';
+}
+function heroFoot(r){
+  var n=r.heroes.length;
+  var h='<div class="rc-foot"><span class="cnt">'+(n>=29?'У всех <b>29</b> героев':'В пуле у <b>'+n+'</b> из 29 героев')+'</span><div class="hlist">';
+  r.heroes.forEach(function(id,i){h+='<button type="button" class="hc'+(i>=8?' xtra':'')+(st.hero===id?' on':'')+'" data-hero="'+id+'" title="Показать реликвии '+esc(hname(id))+'">'+heroImg(id,16)+esc(hname(id))+'</button>';});
+  if(n>8)h+='<button type="button" class="hc more" data-more="1">+ ещё '+(n-8)+'</button>';
+  h+='</div>';
+  if(r.via.length)h+='<p class="via">Ещё у '+r.via.length+' героев выпадает как ступень <b>Treads of Ermacor</b>.</p>';
+  return h+'</div>';
+}
+function card(r,hits){
+  var h='<article class="rc'+(r.inPool?'':' rc-f')+(r.ach&&done[r.id]?' is-done':'')+'" id="r-'+r.id+'">';
+  h+='<div class="rc-head">'+itemImg(r.icon,r.name,"lg")+'<div class="rc-ttl"><h3>'+esc(r.name)+'</h3><div class="rc-meta"><span class="price">'+ico("ic-coin",12)+fmt(r.price)+' зол.</span>'+popBadge(r)+r.tags.map(function(t){return '<span class="rtag">'+esc(t)+'</span>';}).join("")+'</div></div>';
+  if(r.ach)h+='<label class="got" title="Отметка для достижения «Создайте каждую реликвию»"><input type="checkbox" data-done="'+r.id+'"'+(done[r.id]?' checked':'')+'><span>Собрано</span></label>';
+  h+='</div>';
+  if(r.short)h+='<p class="rc-short">'+escT(r.short)+'</p>';
+  h+='<div class="rc-blk"><div class="rc-lbl">'+ico("ic-bolt",13)+'Что даёт</div>';
+  if(r.stats.length)h+='<ul class="stats">'+r.stats.map(function(s){return '<li>'+hl(s)+'</li>';}).join("")+'</ul>';
+  r.eff.forEach(function(e){h+='<div class="eff t-'+e.k+'"><div class="eff-h"><span class="etype">'+esc(e.type)+'</span>'+(e.name?'<b>'+esc(e.name)+'</b>':'')+'</div><p>'+hl(e.text)+'</p></div>';});
+  if(!r.eff.length)h+='<p class="noeff">Без активной или пассивной способности — только характеристики.</p>';
+  h+='</div>'+recipeHtml(r,hits);
+  if(r.inPool)h+=heroFoot(r);
+  return h+'</article>';
+}
+function passF(r){
+  var f=st.f;
+  if(f==="pop"&&r.flags.indexOf("pop")<0)return false;
+  if(f==="allh"&&r.heroes.length<29)return false;
+  if(f==="lt5"&&r.price>=5000)return false;
+  if(f==="ge5"&&r.price<5000)return false;
+  if(f==="free"&&r.rc>0)return false;
+  if(f==="ach"&&!r.ach)return false;
+  if(st.todo&&(!r.ach||done[r.id]))return false;
+  if(st.hero&&!heroHas(r,st.hero))return false;
+  return true;
+}
+function sorter(a,b){
+  var s=st.sort, az=a.name.localeCompare(b.name,"en");
+  if(s==="cheap")return a.price-b.price||az;
+  if(s==="exp")return b.price-a.price||az;
+  if(s==="heroes")return b.heroes.length-a.heroes.length||az;
+  if(s==="az")return az;
+  return b.peak-a.peak||b.heroes.length-a.heroes.length||az;
+}
+var GORD={free:0,paid:1,ritual:2};
+function buildPicker(){
+  var hs=D.heroes.slice().sort(function(a,b){return GORD[a.group]-GORD[b.group]||a.name.localeCompare(b.name,"en");});
+  var h='<button type="button" class="hchip all" data-hero="">Все герои <span class="n">(29)</span></button>';
+  hs.forEach(function(x){h+='<button type="button" class="hchip '+x.group+'" data-hero="'+x.id+'" title="'+esc(x.name)+': '+poolCount(x.id)+' реликвий в пуле"><span class="hm" aria-hidden="true"><img src="img/heroes/'+x.id+'.webp" width="30" height="30" alt="" loading="lazy" decoding="async" onerror="'+FAIL+'"><span class="fb">'+esc(x.mono)+'</span></span>'+esc(x.name)+'<span class="n">'+poolCount(x.id)+'</span></button>';});
+  $("#hp").innerHTML=h;
+}
+function renderCtx(){
+  var c=$("#ctx");
+  if(!st.hero){c.hidden=true;c.innerHTML="";return;}
+  var h=HB[st.hero], n=poolCount(h.id), via=POOL.filter(function(r){return r.via.indexOf(h.id)>=0;});
+  c.hidden=false;c.className="panel ctx "+h.group;
+  c.innerHTML='<div class="ctx-who"><span class="mono" aria-hidden="true"><img src="img/heroes/'+h.id+'.webp" width="44" height="44" alt="" decoding="async" onerror="'+FAIL+'"><span class="fb">'+esc(h.mono)+'</span></span><div><p class="ctx-name">'+esc(h.name)+'</p><div class="ctx-f">В лавке героя — <b>'+n+'</b> из 22 реликвий'+(via.length?' · ещё '+via.map(function(r){return '<b>'+esc(r.name)+'</b>';}).join(", ")+' как ступень Treads of Ermacor':'')+'</div></div></div>'+
+    '<div class="ctx-nav"><a class="btn btn-sm" href="suveniry.html?hero='+h.id+'">'+ico("ic-gift",14)+'Сувениры героя</a><a class="btn btn-sm btn-gold" href="kalkulyator.html?hero='+h.id+'#step3">'+ico("ic-gear",14)+'Сборка в калькуляторе</a><button type="button" class="btn btn-sm" data-hero="">'+ico("ic-close",14)+'Все герои</button></div>';
+}
+function renderAch(){
+  var ids=D.ach.ids, n=ids.filter(function(id){return done[id];}).length;
+  $("#achN").textContent=n;
+  $("#achBar").style.width=(ids.length?n/ids.length*100:0).toFixed(1)+"%";
+  var t=$("#todo");t.classList.toggle("active",st.todo);t.setAttribute("aria-pressed",String(st.todo));
+}
+function setPills(attr,val){$$("["+attr+"]").forEach(function(b){var on=b.getAttribute(attr)===val;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
+function syncUrl(){try{var p=new URLSearchParams(location.search);if(st.hero)p.set("hero",st.hero);else p.delete("hero");p.delete("q");var s=p.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash);}catch(e){}}
+function renderFiles(){
+  var q=norm(st.q), out=[];
+  FILES.forEach(function(r){if(st.ff==="comp"&&!r.comp)return;if(st.ff==="unused"&&r.comp)return;var m=qm(r,q);if(m.ok)out.push({r:r,h:m.h});});
+  out.sort(function(a,b){return (b.r.comp?1:0)-(a.r.comp?1:0)||a.r.name.localeCompare(b.r.name,"en");});
+  $("#gridF").innerHTML=out.map(function(x){return card(x.r,x.h);}).join("");
+  $("#fEmpty").hidden=out.length>0;
+  $("#fStatus").innerHTML='Показано <b>'+out.length+'</b> из '+FILES.length+(q?' по запросу «'+esc(st.q)+'»':'');
+  $("#fN").textContent=q?(out.length+" из "+FILES.length):String(FILES.length);
+  if(q&&out.length)$("#filesD").open=true;
+  setPills("data-ff",st.ff);
+}
+function render(){
+  var q=norm(st.q), out=[];
+  POOL.forEach(function(r){if(!passF(r))return;var m=qm(r,q);if(m.ok)out.push({r:r,h:m.h});});
+  out.sort(function(x,y){return sorter(x.r,y.r);});
+  $("#grid").innerHTML=out.map(function(x){return card(x.r,x.h);}).join("");
+  $("#empty").hidden=out.length>0;
+  $("#status").innerHTML='Показано <b>'+out.length+'</b> из 22 реликвий'+(st.hero?' · герой <b>'+esc(hname(st.hero))+'</b>':'')+(q?' · поиск «'+esc(st.q)+'»':'')+(st.todo?' · только несобранные':'');
+  $("#reset").hidden=!(q||st.hero||st.f!=="all"||st.todo);
+  $("#qClr").hidden=!st.q;
+  setPills("data-f",st.f);setPills("data-sort",st.sort);
+  $$("#hp .hchip").forEach(function(b){b.setAttribute("aria-pressed",String((b.getAttribute("data-hero")||null)===st.hero));});
+  renderCtx();renderAch();renderFiles();syncUrl();
+}
+function resetAll(){st.q="";st.hero=null;st.f="all";st.todo=false;$("#q").value="";render();}
+function go(id){
+  var el=document.getElementById("r-"+id);
+  if(!el){st.q="";st.f="all";st.todo=false;st.ff="all";if(RB[id]&&RB[id].inPool)st.hero=null;$("#q").value="";render();el=document.getElementById("r-"+id);}
+  if(!el)return;
+  var d=el.closest("details");if(d)d.open=true;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("flash");setTimeout(function(){el.classList.remove("flash");},1700);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-more],[data-go],[data-f],[data-sort],[data-ff],[data-reset],[data-hero]");
+  if(!t)return;
+  if(t.hasAttribute("data-more")){t.parentNode.classList.add("open");return;}
+  if(t.hasAttribute("data-go")){go(t.getAttribute("data-go"));return;}
+  if(t.hasAttribute("data-f")){var v=t.getAttribute("data-f");st.f=(st.f===v)?"all":v;render();return;}
+  if(t.hasAttribute("data-sort")){st.sort=t.getAttribute("data-sort");render();return;}
+  if(t.hasAttribute("data-ff")){st.ff=t.getAttribute("data-ff");renderFiles();return;}
+  if(t.hasAttribute("data-reset")){resetAll();return;}
+  if(t.hasAttribute("data-hero")){
+    var h=t.getAttribute("data-hero")||null, inPicker=!!t.closest("#hp");
+    if(inPicker&&h===st.hero)h=null;
+    st.hero=h;render();
+    if(!inPicker){var c=$("#catalog");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;if(!t.hasAttribute||!t.hasAttribute("data-done"))return;
+  var id=t.getAttribute("data-done");
+  if(t.checked)done[id]=1;else delete done[id];
+  saveDone();
+  var c=document.getElementById("r-"+id);if(c)c.classList.toggle("is-done",!!t.checked);
+  if(st.todo)render();else renderAch();
+});
+var qi=$("#q");
+qi.value=st.q;
+qi.addEventListener("input",function(){st.q=qi.value;render();});
+qi.addEventListener("keydown",function(e){if(e.key==="Escape"){qi.value="";st.q="";render();}});
+$("#qClr").addEventListener("click",function(){qi.value="";st.q="";render();qi.focus();});
+$("#reset").addEventListener("click",resetAll);
+$("#todo").addEventListener("click",function(){st.todo=!st.todo;render();var c=$("#catalog");if(st.todo&&c)c.scrollIntoView({behavior:"smooth",block:"start"});});
+$("#achClear").addEventListener("click",function(){if(!confirm("Снять все отметки «Собрано»?"))return;done={};saveDone();render();});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;
+  var a=document.activeElement, tg=a&&a.tagName;
+  if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(a&&a.isContentEditable))return;
+  e.preventDefault();qi.focus();qi.select();
+});
+buildPicker();
+render();
+})();
+</script>
+</body>
+</html>

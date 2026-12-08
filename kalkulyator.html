@@ -508,6 +508,7 @@ button.chip:hover{border-color:rgba(227,199,125,.65);color:var(--text-hi)}
       <a href="index.html#upgrades">Улучшения</a>
       <a href="index.html#heroes">Герои</a>
       <a href="suveniry.html">Сувениры</a>
+      <a href="relikvii.html">Реликвии</a>
       <a href="kalkulyator.html" class="active" aria-current="page">Калькулятор</a>
       <a href="index.html#run">Боссы и раунды</a>
       <a href="index.html#difficulty">Сложность</a>
@@ -765,7 +766,8 @@ function imgIcon(url,name,cls){
   return '<span class="c-ico '+cls+'" title="'+esc(name)+'"><img src="'+url+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'fail\')">'+fb+'</span>';
 }
 function itemIcon(name,small){var k=D.itemIcons[name];return imgIcon(k?CDN+"items/"+k+".png":"",name,small?"sm":"");}
-function antIcon(name,small){var a=D.antiques[name],k=a&&a.icon;return imgIcon(k?CDN+"items/"+k+".png":"",name,"ant"+(small?" sm":""));}
+var ANT_IMG={"Treads of Ermacor":"treads-of-ermacor-88.webp","Spell Prism":"spell-prism-88.webp","Watcher's Gaze":"watchers-gaze-88.webp","Giant's Ring":"giants-ring-88.webp","Ballista":"ballista-88.webp","Book of the Dead":"necronomicon-4-88.webp","Devil's Will":"devils-will-88.webp","Elven Tunic":"elven-tunic-88.webp","Force Boots":"force-boots-88.webp","Havoc Hammer":"havoc-hammer-88.webp","Khanda":"khanda-88.webp","Minotaur Horn":"minotaur-horn-88.webp","Paladin Sword":"paladin-sword-88.webp","Penta-Edged Sword":"penta-edged-sword-88.webp","Prince's Knife":"princes-knife-88.webp","Telescope":"telescope-88.webp","Timeless Relic":"timeless-relic-88.webp","Trickster Cloak":"trickster-cloak-88.webp","Vambrace":"vambrace-88.webp","Slippers of the Abyss":"slippers-of-the-abyss-88.webp","Wand of the Brine":"wand-of-the-brine-88.webp","Trident":"trident-88.webp"};
+function antIcon(name,small){var a=D.antiques[name],k=a&&a.icon,f=ANT_IMG[name],cls="ant"+(small?" sm":"");if(!f)return imgIcon(k?CDN+"items/"+k+".png":"",name,cls);return '<span class="c-ico '+cls+'" title="'+esc(name)+'"><img src="img/items/'+f+'" alt="" loading="lazy" decoding="async"'+(k?' data-cdn="'+CDN+'items/'+k+'.png"':'')+' onerror="if(this.dataset.cdn){var u=this.dataset.cdn;this.removeAttribute(\'data-cdn\');this.src=u;}else{this.parentNode.classList.add(\'fail\')}"><span class="fb">'+esc(initials(name))+'</span></span>';}
 function svBadge(s,cls){return '<span class="c-svb k-'+s.kind+' '+(cls||"")+'" aria-hidden="true"><img src="img/souvenirs/'+esc(s.id)+'.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'fail\')"><span class="fb">'+esc(initials(s.name))+'</span></span>';}
 function tierBadge(st){return st?'<span class="c-tb t-'+st.tier+'" title="Тир '+st.tier+'">'+st.tier+'</span>':'<span class="c-tb t-R" title="Статистики пока нет">?</span>';}
 function ratingBar(r){return '<span class="c-rate" title="Оценка калькулятора: '+r+' из 10"><span class="c-rb"><i style="width:'+(r*10)+'%"></i></span>'+r+'/10</span>';}
@@ -1167,6 +1169,7 @@ function antCard(h,mains){
   if(!r.length)return card("ic-shield","Реликвии",html+'<p class="muted">Нет данных.</p>',true);
   html+=r.slice(0,3).map(function(a,i){return antRow(a,i);}).join("");
   if(r.length>3)html+='<details><summary>Остальные реликвии пула ('+(r.length-3)+')</summary><div>'+r.slice(3).map(function(a,i){return antRow(a,i+3);}).join("")+'</div></details>';
+  html+='<p style="margin:12px 0 0"><a href="relikvii.html?hero='+HD[h].slug+'">Все реликвии героя →</a></p>';
   return card("ic-shield","Реликвии",html,true);
 }
 function nodeEff(bid,i,attack){
@@ -1244,6 +1247,7 @@ function moreCard(h){
   var ants=arr(hd.antiques);
   if(ants.length)html+='<details><summary>Пул реликвий ('+ants.length+')</summary><div class="c-pool">'+ants.map(function(a){var db=D.antiques[a.name]||{};return '<span class="c-poolit">'+antIcon(a.name,true)+esc(a.name)+(db.price?' <span class="muted">'+esc(fmtN(num(db.price)))+'</span>':"")+'</span>';}).join("")+'</div></details>';
   html+='<p style="margin:12px 0 0"><a href="suveniry.html?hero='+hd.slug+'#row1">Все '+svList(h).length+' сувениров '+esc(h)+' на странице «Сувениры» →</a></p>';
+  html+='<p style="margin:6px 0 0"><a href="relikvii.html?hero='+hd.slug+'">Все реликвии героя '+esc(h)+' →</a></p>';
   return card("ic-search","Справка по герою",html,true);
 }
 function renderResult(){

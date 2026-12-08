@@ -613,6 +613,7 @@ button.chip:hover{border-color:rgba(227,199,125,.65);color:var(--text-hi)}
       <a href="index.html#upgrades">Улучшения</a>
       <a href="index.html#heroes">Герои</a>
       <a href="suveniry.html" class="active" aria-current="page">Сувениры</a>
+      <a href="relikvii.html">Реликвии</a>
       <a href="kalkulyator.html">Калькулятор</a>
       <a href="index.html#run">Боссы и раунды</a>
       <a href="index.html#difficulty">Сложность</a>
@@ -771,6 +772,7 @@ button.chip:hover{border-color:rgba(227,199,125,.65);color:var(--text-hi)}
           <a class="anc a2" href="#row2"><i>2</i>Топ по % (<span id="anc2">0</span>)</a>
           <a class="anc a3" href="#row3"><i>3</i>Остальные (<span id="anc3">0</span>)</a>
           <a class="btn btn-sm btn-gold" id="ctxCalc" href="kalkulyator.html"><svg width="14" height="14" aria-hidden="true"><use href="#ic-gear"/></svg>Сборка в калькуляторе</a>
+          <a class="btn btn-sm" id="ctxRel" href="relikvii.html"><svg width="14" height="14" aria-hidden="true"><use href="#ic-shield"/></svg>Все реликвии героя →</a>
           <button type="button" class="btn btn-sm" data-hero=""><svg width="14" height="14" aria-hidden="true"><use href="#ic-close"/></svg>Все герои</button>
         </div>
       </div>
@@ -1110,7 +1112,7 @@ function renderB(){
   $("#ctxName").textContent=h.name;
   $("#ctxSt").innerHTML=(h.group==="ritual"?ico("ic-lock",13):"")+'<b>'+(h.group==="free"?"Доступен сразу":h.group==="paid"?"100 шестерёнок":"Глава «Ритуал призыва»")+'</b> · '+(h.attack==="melee"?"ближний бой":"дальний бой");
   $("#ctxF").innerHTML='<b>'+own+'</b> своих + <b>'+(pool.length-own)+'</b> общих = всего <b>'+pool.length+'</b> '+plural(pool.length,"сувенир","сувенира","сувениров");
-  var cc=$("#ctxCalc"); if(cc)cc.href="kalkulyator.html?hero="+h.id+"#step3";
+  var cc=$("#ctxCalc"); if(cc)cc.href="kalkulyator.html?hero="+h.id+"#step3"; var cr=$("#ctxRel"); if(cr)cr.href="relikvii.html?hero="+h.id;
   $("#anc1").textContent=f1.length;
   $("#anc2").textContent=f2.length;
   $("#anc3").textContent=f3.length;
