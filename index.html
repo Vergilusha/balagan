@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Балаган безумия — гайд-портал · Кодекс Балагана</title>
+<meta name="description" content="Интерактивный гайд по режиму Dota 2 «Балаган безумия»: симулятор дерева улучшений на 80 очков, шестерёнки, 29 героев, боссы, раунды и сложности.">
+<meta name="theme-color" content="#15181d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#15181d;--bg-2:#1a1e24;--bg-hero:#111418;
+  --panel-1:#1b1f25;--panel-2:#23282e;--panel-3:#2b323c;
+  --line:rgba(51,64,86,.38);--line-strong:rgba(51,64,86,.70);
+  --shadow-card:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -18px rgba(0,0,0,.8);
+  --text-hi:#f2f4f6;--text:#cfd4da;--text-mute:#8d97a5;
+  --gold:#e3c77d;--gold-deep:#c9a24b;--gold-grad:linear-gradient(180deg,#f4ece0,#c9b08a);
+  --mint:#7fe0c0;--violet:#a996ff;--azure:#0396ff;--sky:#62c6ff;
+  --g-common:#2fb143;--g-uncommon:#6aa5f8;--g-rare:#ec57ce;--g-legendary:#ffd45c;--g-ancient:#ff8f3d;--g-divine:#6ff2ff;--g-immortal:#c48bff;--g-eerie:#ff4a4a;
+  --tier-s:#ff7a45;--tier-a:#f2c14e;--tier-b:#5fb3ff;--tier-c:#8a94a6;--tier-ink:#10131a;
+  --font-display:"Cinzel","Cormorant Garamond","Reaver","Trajan Pro",Georgia,serif;
+  --font-ui:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--t:.15s cubic-bezier(.22,1,.36,1);
+  --r-panel:14px;--r-el:10px;--r-pill:999px;
+  --header-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (min-width:760px){body{font-size:16px}}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;color:var(--text-hi);margin:0;letter-spacing:.01em}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.08}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.12}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #62c6ff;outline-offset:2px}
+.tnum,table,.num{font-variant-numeric:lining-nums tabular-nums}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:760px){.container{padding:0 24px}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--gold);color:#1a1e24;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip:focus{left:12px}
+[id]{scroll-margin-top:76px}
+.muted{color:var(--text-mute)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--font-ui);letter-spacing:.04em;padding:4px 8px;border-radius:999px;border:1px solid rgba(169,150,255,.45);color:#cfc5ff;background:rgba(169,150,255,.08);white-space:nowrap;vertical-align:middle}
+.tag.calc{border-color:rgba(98,198,255,.45);color:#a9dcff;background:rgba(98,198,255,.08)}
+.tag.src{border-color:rgba(127,224,192,.4);color:#bfeedd;background:rgba(127,224,192,.07)}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(21,24,29,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text-hi);font:700 15px/1 var(--font-display);letter-spacing:.06em;white-space:nowrap;flex:none}
+.brand:hover{text-decoration:none}
+.brand svg{width:28px;height:28px;flex:none}
+.brand small{display:block;font:600 10.5px/1.2 var(--font-ui);letter-spacing:.12em;color:var(--text-mute);text-transform:uppercase;margin-top:3px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:16px}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--r-pill);color:var(--text-mute);font:600 14px/1 var(--font-ui);white-space:nowrap;transition:color var(--t),background var(--t)}
+.nav-links a:hover{color:var(--text-hi);background:rgba(255,255,255,.04);text-decoration:none}
+.nav-links a.active{color:var(--gold);background:rgba(227,199,125,.09)}
+@media (min-width:1000px){.nav-links{-webkit-mask-image:none;mask-image:none;padding-right:0}}
+@media (max-width:560px){.brand .bt{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--bg-hero);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;top:-30%;right:-12%;width:62%;height:100%;background:radial-gradient(closest-side,rgba(227,199,125,.17),rgba(227,199,125,.05) 55%,transparent);pointer-events:none;z-index:1}
+.hero-art{position:absolute;top:0;right:0;bottom:0;width:min(60%,780px);z-index:0}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111418 0%,rgba(17,20,24,.82) 16%,rgba(17,20,24,0) 52%),linear-gradient(0deg,#111418 0%,rgba(17,20,24,0) 38%)}
+.spin{animation:spin 120s linear infinite}.spin-r{animation:spin 80s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;padding:56px 0 52px;max-width:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(227,199,125,.3);border-radius:999px;font:600 12.5px/1.2 var(--font-ui);color:var(--gold);background:rgba(227,199,125,.06);letter-spacing:.02em;margin-bottom:18px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.hero h1 .accent{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--text);margin:16px 0 22px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px;max-width:560px}
+@media (min-width:600px){.hero-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-el);background:rgba(27,31,37,.72);box-shadow:var(--shadow-card)}
+.stat b{display:block;font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.stat span{font-size:12.5px;color:var(--text-mute);line-height:1.3;display:block;margin-top:2px}
+.fresh{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:var(--r-el);border:1px solid rgba(127,224,192,.3);background:rgba(127,224,192,.06);color:#bfeedd;font-size:13px;line-height:1.35}
+.fresh svg{flex:none;color:var(--mint)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-el);font:600 14px/1 var(--font-ui);border:1px solid var(--line-strong);background:var(--panel-2);color:var(--text-hi);cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t)}
+.btn:hover{background:var(--panel-3);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1e24}
+.btn-gold:hover{background:#ecd697;border-color:#ecd697}
+.btn-sm{min-height:38px;padding:0 14px;font-size:13px}
+@media (max-width:759px){
+  .hero-art{width:100%;height:330px;bottom:auto;opacity:.4}
+  .hero-art::after{background:linear-gradient(90deg,#111418 0%,rgba(17,20,24,.6) 60%,rgba(17,20,24,.3)),linear-gradient(0deg,#111418 0%,rgba(17,20,24,0) 45%)}
+  .hero-inner{padding:36px 0 36px}
+  .lead{font-size:16px}
+}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:72px}
+@media (min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 210px}}
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block;position:sticky;top:84px;align-self:start}}
+.toc-title{font:700 11.5px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--text-mute);margin:0 0 12px}
+.toc nav a{display:flex;align-items:center;min-height:34px;padding:4px 12px;border-left:2px solid var(--line);color:var(--text-mute);font-size:13.5px;line-height:1.3;transition:color var(--t),border-color var(--t)}
+.toc nav a:hover{color:var(--text-hi);text-decoration:none}
+.toc nav a.sub{padding-left:24px;font-size:13px}
+.toc nav a.active{border-left-color:var(--gold);color:var(--gold)}
+.toc-build{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1);box-shadow:var(--shadow-card);font-size:12.5px;color:var(--text-mute)}
+.toc-build b{display:block;font:700 22px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;margin:4px 0 2px}
+.toc-m{display:block;margin-bottom:28px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1)}
+@media (min-width:1100px){.toc-m{display:none}}
+.toc-m summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600;color:var(--text-hi)}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m[open] summary svg{transform:rotate(180deg)}
+.toc-m nav{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 10px 12px}
+.toc-m nav a{display:flex;align-items:center;min-height:40px;padding:0 8px;border-radius:8px;color:var(--text);font-size:14px}
+
+/* ---------- sections ---------- */
+.sec{margin-bottom:64px}
+.sec:last-child{margin-bottom:0}
+.sec-head{display:flex;align-items:center;gap:8px 16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head .sub{color:var(--text-mute);font-size:14px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sec-head .rule{flex:1 1 60px;height:1px;min-width:40px;background:linear-gradient(90deg,rgba(51,64,86,.7),transparent)}
+@media (max-width:559px){.sec-head .rule{display:none}.sec-head .sub{white-space:normal;flex-basis:100%}}
+.kicker{font:700 11.5px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:10px}
+.panel{background:var(--panel-1);border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--shadow-card);padding:20px}
+.grid-2{display:grid;gap:12px}
+@media (min-width:860px){.grid-2{grid-template-columns:1fr 1fr}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+@media (min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fact{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1);box-shadow:var(--shadow-card)}
+.fact b{display:block;font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.fact span{display:block;font-size:13.5px;color:var(--text-mute);line-height:1.4;margin-top:4px}
+.reward{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(169,150,255,.10),rgba(227,199,125,.06) 60%,transparent),var(--panel-1);border-color:rgba(227,199,125,.28)}
+.reward .rh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.medal{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#4a3d22,#1d1811 75%);border:1px solid rgba(227,199,125,.5);color:var(--gold);box-shadow:0 0 18px rgba(227,199,125,.25)}
+.reward h3{font-size:20px}
+.reward .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.grade{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--text-hi);white-space:nowrap}
+.grade i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.grade small{color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.small{font-size:13.5px;color:var(--text-mute)}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1);box-shadow:var(--shadow-card)}
+.kpi .ico{width:40px;height:40px;border-radius:var(--r-el);flex:none;display:grid;place-items:center;color:var(--gold);background:rgba(227,199,125,.08);border:1px solid rgba(227,199,125,.25)}
+.kpi .v{font:700 26px/1.1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.kpi .l{font-size:13.5px;color:var(--text-mute);line-height:1.4;margin-top:4px}
+@media (max-width:759px){.kpi{flex-direction:column;gap:10px;padding:16px}}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-el);background:var(--panel-1);border:1px solid var(--line);font-size:14px;line-height:1.55}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.note .bar{width:3px;align-self:stretch;border-radius:2px;background:var(--gold);flex:none}
+
+/* ---------- board / simulator ---------- */
+.board{position:relative;border-radius:var(--r-panel);border:1px solid var(--line-strong);background:radial-gradient(120% 80% at 50% 0%,rgba(60,44,90,.35),transparent 60%),linear-gradient(180deg,#11131c,#0b0c12);box-shadow:var(--shadow-card);overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 23% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 57% 41%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 69% 83%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 84% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 67%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 92%,#fff 50%,transparent 51%)}
+.board>*{position:relative}
+.board-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.bh-block{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bh-label{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute)}
+.bh-val{font:700 28px/1 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.bh-val small{font:600 15px var(--font-ui);color:var(--text-mute)}
+.bh-val.gold{color:var(--gold)}
+.meter{height:6px;width:180px;max-width:100%;border-radius:999px;background:rgba(51,64,86,.55);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24b,#e3c77d);box-shadow:0 0 8px rgba(227,199,125,.5);transition:width .3s var(--ease)}
+.bh-sub{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.bh-actions{margin-left:auto}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 4px;align-items:center}
+.presets .lbl{font:700 11px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-right:4px}
+.pill{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:rgba(35,40,46,.65);color:var(--text);font:600 13.5px/1 var(--font-ui);cursor:pointer;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;transition:background var(--t),border-color var(--t),color var(--t)}
+.pill:hover{border-color:rgba(227,199,125,.55);color:var(--text-hi)}
+.pill.active{background:#e3c77d;border-color:#e3c77d;color:#1a1e24}
+.preset-note{font-size:12.5px;color:var(--text-mute);padding:6px 20px 0;margin:0;max-width:none}
+.scroll-hint{display:none;align-items:center;gap:8px;padding:10px 20px 0;font-size:12.5px;color:var(--sky)}
+.tree-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:8px 0 10px;scrollbar-width:thin;scrollbar-color:rgba(51,64,86,.9) transparent}
+.tree{min-width:640px;padding:0 20px}
+.row{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;min-height:80px;border-top:1px solid rgba(51,64,86,.22)}
+.row:first-child{border-top:0}
+.row-label{display:flex;flex-direction:column;gap:4px;padding:0 12px 0 0;position:sticky;left:0;z-index:3;align-self:stretch;justify-content:center}
+.bname{font:700 15px/1.2 var(--font-display);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
+.bname.lg{font-size:18px}
+.bcount{font-size:12px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.bcount b{color:var(--text-hi);font-weight:700}
+.bmark{width:26px;height:3px;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c)}
+.track{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;height:80px}
+.line{position:absolute;left:6.25%;right:6.25%;top:50%;height:2px;margin-top:-1px;background:rgba(51,64,86,.75);border-radius:2px}
+.line i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,#c9a24b,#e3c77d 70%,#f4ece0);box-shadow:0 0 10px rgba(227,199,125,.5);transition:width .3s var(--ease)}
+.node{position:relative;z-index:1;justify-self:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line-strong);background:#161a22;color:var(--text-mute);font:700 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;display:grid;place-items:center;transition:transform var(--t),box-shadow var(--t),border-color var(--t),background var(--t),color var(--t),opacity var(--t)}
+.node.m{width:48px;height:48px;font-size:14px}
+.node.f{width:58px;height:58px;font-size:16px}
+.node.m::after,.node.f::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(227,199,125,.25);pointer-events:none;transition:border-color var(--t)}
+.node:hover{transform:scale(1.07);border-color:var(--c);color:var(--text-hi)}
+.node.next{border-color:var(--c);color:var(--text-hi);box-shadow:0 0 0 3px rgba(255,255,255,.03),0 0 12px var(--ca)}
+.node.on{background:radial-gradient(circle at 50% 30%,#4c3f22,#1d1811 75%);border-color:#e3c77d;color:#f4ece0;box-shadow:0 0 0 2px var(--ca),0 0 18px rgba(227,199,125,.35)}
+.node.on.m::after,.node.on.f::after{border-style:solid;border-color:rgba(227,199,125,.55)}
+.node.cant{opacity:.4}
+.node.cant:hover{transform:none}
+.node.shake{animation:shake .38s var(--ease)}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.board-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 20px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-strong);background:#161a22}
+.legend i.on{background:#4c3f22;border-color:#e3c77d}
+.legend i.nx{border-color:#7fe0c0}
+.legend i.ct{opacity:.4}
+.msg{min-height:20px;font-size:13px;color:var(--text)}
+.msg.warn{color:#ffb38a}
+@media (max-width:759px){
+  .scroll-hint{display:flex}
+  .row-label{background:linear-gradient(90deg,#0e1017 0%,#0e1017 86%,rgba(14,16,23,0))}
+  .tree-scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .board-head{padding:16px}
+  .bh-actions{margin-left:0;width:100%}
+  .bh-actions .btn{width:100%}
+  .presets{padding:14px 16px 4px}
+  .preset-note{padding:6px 16px 0}
+  .tree{padding:0 16px}
+  .board-foot{padding:12px 16px 14px}
+}
+/* tooltip */
+.tip{position:fixed;left:0;top:0;z-index:100;width:min(310px,calc(100vw - 24px));background:#1b1f25;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 44px -14px rgba(0,0,0,.9);padding:14px 16px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity var(--t),transform var(--t),visibility var(--t)}
+.tip.show{opacity:1;visibility:visible;transform:none}
+.tip .tb{display:flex;align-items:center;gap:8px;font:700 11px/1.3 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--text-mute)}
+.tip .tb i{width:16px;height:3px;border-radius:2px;flex:none}
+.tip h4{font-size:17px;line-height:1.25;margin:7px 0 4px}
+.tip p{font-size:13.5px;line-height:1.5;margin:0 0 8px;color:var(--text)}
+.tip p.tn{font-size:12.5px;color:var(--text-mute)}
+.tip dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:lining-nums tabular-nums}
+.tip dt{color:var(--text-mute)}
+.tip dd{margin:0;text-align:right;font-weight:700;color:var(--text-hi);white-space:nowrap}
+.tip dd.ok{color:var(--mint)}.tip dd.warn{color:#ffb38a}.tip dd.gold{color:var(--gold)}
+.tip .tf{margin-top:9px;font-size:11.5px;color:var(--text-mute)}
+
+/* ---------- points ---------- */
+.pgrid{display:grid;gap:12px;margin-top:14px}
+@media (min-width:860px){.pgrid{grid-template-columns:1.2fr 1fr}}
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--panel-1);box-shadow:var(--shadow-card)}
+.tbl-scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums;font-size:14.5px}
+.tbl th{font:700 11.5px/1.2 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);text-align:left;padding:13px 16px;border-bottom:1px solid var(--line-strong);background:var(--panel-2);white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--text);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background var(--t)}
+.tbl tbody tr:hover{background:rgba(255,255,255,.025)}
+.tbl .r{text-align:right}
+.tbl td.strong{color:var(--text-hi);font-weight:700}
+.tbl-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-mute);background:rgba(0,0,0,.12)}
+.calc h3{font-size:17px;margin-bottom:4px}
+.calc input[type=range]{width:100%;height:36px;accent-color:#e3c77d;margin:10px 0 6px;cursor:pointer}
+.calc .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.calc dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:14px 0 0;font-variant-numeric:lining-nums tabular-nums}
+.calc dt{color:var(--text-mute);font-size:13.5px}
+.calc dd{margin:0;text-align:right;font:700 18px/1.2 var(--font-display);color:var(--text-hi);white-space:nowrap}
+.calc dd.gold{color:var(--gold)}
+.calc dd.sm{font:600 13.5px var(--font-ui);color:var(--text-mute)}
+
+/* ---------- branches ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar p{margin:0;font-size:14px;color:var(--text-mute)}
+.branches{display:grid;gap:12px}
+details.br{background:#1b1f25;border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--shadow-card);overflow:hidden;transition:border-color var(--t)}
+details.br[open]{border-color:var(--line-strong)}
+summary.br-sum{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 18px;min-height:68px;cursor:pointer;transition:background var(--t)}
+summary.br-sum:hover{background:rgba(255,255,255,.02)}
+summary.br-sum::-webkit-details-marker{display:none}
+.br-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:var(--ca);border:1px solid var(--c)}
+.br-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+.br-meta{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.br-live{font:600 12px/1 var(--font-ui);padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-mute);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.br-live.has{border-color:rgba(227,199,125,.45);color:var(--gold);background:rgba(227,199,125,.07)}
+.chev{color:var(--text-mute);transition:transform var(--t)}
+details.br[open] .chev{transform:rotate(180deg)}
+.br-body{padding:0 18px 12px;border-top:1px solid var(--line)}
+.br-note{font-size:14px;color:var(--text);background:rgba(255,255,255,.02);border-left:2px solid var(--c);padding:10px 14px;border-radius:0 var(--r-el) var(--r-el) 0;margin:14px 0 6px;max-width:none}
+.br-order{font-size:12.5px;color:var(--text-mute);margin:10px 0 2px}
+ol.nodes{list-style:none;margin:0;padding:0}
+li.nd{display:grid;grid-template-columns:34px minmax(0,1fr) 30px;gap:14px;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(51,64,86,.25)}
+li.nd:last-child{border-bottom:0}
+.nd-ico{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:var(--ca);border:1.5px solid var(--c);transition:box-shadow var(--t)}
+.nd-ico small{position:absolute;right:-7px;bottom:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#15181d;border:1px solid var(--line-strong);font:700 10px/15px var(--font-ui);color:var(--text-mute);text-align:center;font-variant-numeric:lining-nums tabular-nums}
+li.nd.inb .nd-ico{box-shadow:0 0 0 2px rgba(227,199,125,.55),0 0 12px rgba(227,199,125,.3)}
+li.nd.inb .nd-ico small{color:#1a1e24;background:var(--gold);border-color:var(--gold)}
+.nd-name{font-weight:700;color:var(--text-hi);font-size:15px;line-height:1.35;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nd-tag{font:700 10px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid rgba(227,199,125,.35);color:var(--gold-deep)}
+.nd-tag.fin{border-color:rgba(227,199,125,.6);color:var(--gold);background:rgba(227,199,125,.07)}
+.nd-eff{font-size:14px;color:var(--text);line-height:1.5;margin-top:2px}
+.nd-note{font-size:12.5px;color:var(--text-mute);margin-top:3px}
+.cost{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(227,199,125,.4);background:rgba(227,199,125,.06);color:var(--gold);font:700 13px/1 var(--font-ui);font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:559px){summary.br-sum{grid-template-columns:auto minmax(0,1fr) auto;padding:12px 14px}.br-live{grid-column:2;justify-self:start}.chev{grid-row:1;grid-column:3}.br-body{padding:0 14px 10px}}
+
+/* ---------- heroes ---------- */
+.hsum{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--text-mute);margin:0 0 16px}
+.hsum b{color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.hfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.hgroup{margin-bottom:26px}
+.hgroup[hidden]{display:none}
+.hgroup h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:12px}
+.count{font:700 12px/1 var(--font-ui);padding:5px 9px;border-radius:999px;background:var(--panel-3);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums}
+.hgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.htile{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px 12px;border-radius:var(--r-el);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);text-align:center;min-height:118px;transition:border-color var(--t),transform var(--t)}
+.htile[hidden]{display:none!important}
+.htile:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--font-display);color:var(--gold);background:radial-gradient(circle at 50% 30%,#2b323c,#1a1e24);border:1px solid rgba(227,199,125,.35);letter-spacing:.02em}
+.htile.free .mono{color:var(--mint);border-color:rgba(127,224,192,.4)}
+.hname{font-size:12.5px;font-weight:600;color:var(--text-hi);line-height:1.25}
+.hprice{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--font-ui);color:var(--gold);font-variant-numeric:lining-nums tabular-nums;margin-top:auto}
+.hprice.free{color:var(--mint)}
+.htile.ritual{border:1px dashed rgba(169,150,255,.7);background:linear-gradient(180deg,rgba(169,150,255,.07),transparent 70%),var(--panel-1)}
+.htile.ritual .mono{color:#d3caff;border-color:rgba(169,150,255,.5);border-style:dashed}
+.mono{position:relative;overflow:hidden}.mono img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.mono .fb{display:none}.mono.fail img{display:none}.mono.fail .fb{display:block}
+.hlock{position:absolute;top:7px;right:7px;color:#bdb2ff;opacity:.85}
+.rbadge{font:600 9.5px/1.25 var(--font-ui);color:#d3caff;border:1px dashed rgba(169,150,255,.6);border-radius:6px;padding:3px 5px;margin-top:2px}
+.legend-r{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-mute)}
+.legend-r i{width:22px;height:14px;border:1px dashed rgba(169,150,255,.8);border-radius:4px}
+
+/* ---------- run & bosses ---------- */
+.stages{display:grid;gap:12px}
+@media (min-width:760px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stage{padding:16px}
+.stage-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.stage-h h3{font-size:18px}
+.stage-h span{font-size:12.5px;color:var(--text-mute);font-variant-numeric:lining-nums tabular-nums}
+.rounds{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rd{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 10px 6px 6px;border-radius:var(--r-el);background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--k)}
+.rd b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font-ui);color:var(--text-hi);background:#15181d;border:1px solid var(--line-strong);font-variant-numeric:lining-nums tabular-nums;flex:none}
+.rd span{font-size:14px;color:var(--text-hi);font-weight:600}
+.rd em{margin-left:auto;font-style:normal;font-size:12px;color:var(--text-mute)}
+.k-fight{--k:#62c6ff}.k-boss{--k:#e3c77d}.k-side{--k:#7fe0c0}.k-def{--k:#a996ff}.k-final{--k:#ff8f3d}.k-encore{--k:#c48bff}
+.rd.k-final{background:linear-gradient(90deg,rgba(255,143,61,.12),transparent 70%),var(--panel-2)}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 18px;font-size:12.5px;color:var(--text-mute)}
+.rlegend span{display:inline-flex;align-items:center;gap:7px}
+.rlegend i{width:14px;height:3px;border-radius:2px;background:var(--k)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (min-width:760px){.minis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.mini{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-el);background:var(--panel-1)}
+.mini b{display:block;font:700 19px/1.15 var(--font-display);color:var(--text-hi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.mini span{font-size:12.5px;color:var(--text-mute);line-height:1.35;display:block;margin-top:3px}
+ul.facts-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.facts-list li{position:relative;padding-left:18px;font-size:14.5px;max-width:80ch}
+ul.facts-list li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;transform:rotate(45deg);background:var(--gold-deep)}
+.bgroup{margin-bottom:18px}
+.bgroup-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;color:var(--text-mute)}
+.bgroup-h strong{font:700 12px/1 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-hi)}
+.bosses{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.boss{position:relative;padding:18px 18px 16px;border-radius:var(--r-panel);background:var(--panel-1);border:1px solid var(--line);box-shadow:var(--shadow-card);overflow:hidden}
+.boss::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--k)}
+.boss .bi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--k);border:1px solid var(--k);background:rgba(255,255,255,.02);margin-bottom:12px}
+.boss h3{font-size:18px;margin-bottom:6px}
+.boss .bt{display:inline-flex;font:600 12px/1 var(--font-ui);padding:6px 9px;border-radius:999px;background:var(--panel-3);color:var(--text)}
+.boss .br2{font-size:12.5px;color:var(--text-mute);margin-top:10px;font-variant-numeric:lining-nums tabular-nums}
+.boss.final{border-color:rgba(227,199,125,.35);background:radial-gradient(120% 120% at 100% 0%,rgba(227,199,125,.12),transparent 55%),var(--panel-1)}
+.boss.final h3{font-size:22px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- difficulty ---------- */
+.lvl{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:5px;font:800 12.5px/1 var(--font-ui);color:#10131a;font-variant-numeric:lining-nums tabular-nums}
+.dname{font-weight:700;color:var(--text-hi)}
+.dname small{display:block;font-weight:500;color:var(--text-mute);font-size:12px}
+.carry{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.carry i{display:block;width:80px;height:5px;border-radius:999px;background:rgba(51,64,86,.6);overflow:hidden}
+.carry i b{display:block;height:100%;background:linear-gradient(90deg,#c9a24b,#e3c77d)}
+.dtag{display:inline-flex;margin-left:8px;font:700 10px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:999px;border:1px solid rgba(169,150,255,.5);color:#d3caff;vertical-align:middle}
+tr.hl td{background:rgba(169,150,255,.05)}
+
+/* ---------- faq ---------- */
+.faq{border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel-1);box-shadow:var(--shadow-card);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;cursor:pointer;font-weight:600;color:var(--text-hi);transition:background var(--t)}
+.faq summary:hover{background:rgba(255,255,255,.02)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{position:relative;width:14px;height:14px;flex:none}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:var(--gold);transition:transform var(--t)}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq .ans{padding:0 20px 18px;font-size:15px}
+.faq .ans p:last-child{margin-bottom:0}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:32px 0 40px;font-size:13.5px;color:var(--text-mute)}
+.foot{display:grid;gap:20px}
+@media (min-width:860px){.foot{grid-template-columns:1.2fr 1fr}}
+.foot .brand{margin-bottom:10px}
+.foot ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.foot a{color:var(--text)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.hlink{position:absolute;inset:0;border-radius:inherit;z-index:1}
+.hlink:focus-visible{outline:2px solid #62c6ff;outline-offset:2px}
+.htile:has(.hlink):hover{border-color:rgba(227,199,125,.55)}
+.hs-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 16px}
+.hs-hint svg{color:var(--gold);flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ic-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></g></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></g></symbol><symbol id="ic-percent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></g></symbol><symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></g></symbol><symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V6l7-3z"/></g></symbol><symbol id="ic-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4H20v5.5L10.5 19 5 13.5z"/><path d="M7 16l-3 3M5 21l-2-2M8.5 11.5l4 4"/></g></symbol><symbol id="ic-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3"/></g></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.00,3.80 L12.75,1.23 L14.98,1.62 L14.80,4.29 L17.27,5.72 L19.50,4.23 L20.95,5.96 L19.10,7.90 L20.08,10.58 L22.74,10.87 L22.74,13.13 L20.08,13.42 L19.10,16.10 L20.95,18.04 L19.50,19.77 L17.27,18.28 L14.80,19.71 L14.98,22.38 L12.75,22.77 L12.00,20.20 L9.20,19.71 L7.61,21.87 L5.65,20.74 L6.73,18.28 L4.90,16.10 L2.29,16.73 L1.52,14.61 L3.92,13.42 L3.92,10.58 L1.52,9.39 L2.29,7.27 L4.90,7.90 L6.73,5.72 L5.65,3.26 L7.61,2.13 L9.20,4.29 Z M15.30,12.00 A3.3,3.3 0 1 0 8.70,12.00 A3.3,3.3 0 1 0 15.30,12.00 Z"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol></defs></svg><a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Кодекс Балагана — в начало"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e3c77d" fill-rule="evenodd" d="M16.00,4.00 L16.94,1.03 L19.73,1.47 L19.71,4.59 L23.05,6.29 L25.56,4.44 L27.56,6.44 L25.71,8.95 L27.41,12.29 L30.53,12.27 L30.97,15.06 L28.00,16.00 L27.41,19.71 L29.95,21.52 L28.66,24.04 L25.71,23.05 L23.05,25.71 L24.04,28.66 L21.52,29.95 L19.71,27.41 L16.00,28.00 L15.06,30.97 L12.27,30.53 L12.29,27.41 L8.95,25.71 L6.44,27.56 L4.44,25.56 L6.29,23.05 L4.59,19.71 L1.47,19.73 L1.03,16.94 L4.00,16.00 L4.59,12.29 L2.05,10.48 L3.34,7.96 L6.29,8.95 L8.95,6.29 L7.96,3.34 L10.48,2.05 L12.29,4.59 Z M24.20,16.00 A8.2,8.2 0 1 0 7.80,16.00 A8.2,8.2 0 1 0 24.20,16.00 Z"/><path fill="#e3c77d" d="M16 9.5l1.7 4.8 4.8 1.7-4.8 1.7L16 22.5l-1.7-4.8-4.8-1.7 4.8-1.7z"/></svg><span class="bt">Кодекс Балагана<small>гайд по режиму</small></span></a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#overview" data-nav="overview">Обзор режима</a>
+      <a href="#upgrades" data-nav="upgrades">Улучшения</a>
+      <a href="#heroes" data-nav="heroes">Герои</a>
+      <a href="suveniry.html" data-nav="souvenirs">Сувениры</a>
+      <a href="kalkulyator.html" data-nav="calc">Калькулятор</a>
+      <a href="#run" data-nav="run">Боссы и раунды</a>
+      <a href="#difficulty" data-nav="difficulty">Сложность</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-art"><svg viewBox="0 0 640 520" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Иллюстрация: цирковой шатёр среди космических орбит и шестерёнок">
+<defs>
+<radialGradient id="aBg" cx="60%" cy="48%" r="60%"><stop offset="0" stop-color="#3c2c5a" stop-opacity=".75"/><stop offset=".55" stop-color="#1b1830" stop-opacity=".6"/><stop offset="1" stop-color="#111418" stop-opacity="0"/></radialGradient>
+<linearGradient id="aDoor" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3c77d" stop-opacity=".75"/><stop offset="1" stop-color="#e3c77d" stop-opacity=".05"/></linearGradient>
+<radialGradient id="aPl1" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#c9fff0"/><stop offset="1" stop-color="#2f8f75"/></radialGradient>
+<radialGradient id="aPl2" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#e3dcff"/><stop offset="1" stop-color="#5a48b8"/></radialGradient>
+</defs>
+<rect width="640" height="520" fill="url(#aBg)"/>
+<g><circle cx="289.5" cy="246.3" r="1.42" fill="#fff" opacity="0.48"/><circle cx="325.0" cy="258.4" r="0.68" fill="#fff" opacity="0.51"/><circle cx="403.1" cy="348.9" r="0.59" fill="#fff" opacity="0.38"/><circle cx="58.0" cy="356.2" r="1.19" fill="#fff" opacity="0.23"/><circle cx="628.6" cy="424.5" r="1.15" fill="#fff" opacity="0.57"/><circle cx="100.8" cy="6.6" r="1.03" fill="#fff" opacity="0.24"/><circle cx="121.7" cy="106.5" r="0.53" fill="#fff" opacity="0.48"/><circle cx="281.9" cy="370.7" r="1.02" fill="#fff" opacity="0.58"/><circle cx="319.9" cy="291.5" r="0.96" fill="#fff" opacity="0.37"/><circle cx="638.5" cy="438.1" r="1.34" fill="#fff" opacity="0.62"/><circle cx="201.8" cy="101.1" r="0.79" fill="#fff" opacity="0.24"/><circle cx="490.4" cy="176.2" r="1.35" fill="#fff" opacity="0.43"/><circle cx="613.1" cy="372.8" r="0.50" fill="#fff" opacity="0.33"/><circle cx="582.6" cy="206.8" r="1.48" fill="#fff" opacity="0.44"/><circle cx="46.7" cy="277.0" r="1.28" fill="#fff" opacity="0.36"/><circle cx="55.8" cy="146.3" r="1.46" fill="#fff" opacity="0.65"/><circle cx="75.5" cy="108.4" r="0.60" fill="#fff" opacity="0.24"/><circle cx="510.1" cy="78.2" r="1.06" fill="#fff" opacity="0.47"/><circle cx="122.0" cy="322.0" r="0.63" fill="#fff" opacity="0.59"/><circle cx="74.6" cy="185.1" r="0.71" fill="#fff" opacity="0.36"/><circle cx="621.4" cy="353.5" r="0.80" fill="#fff" opacity="0.73"/><circle cx="134.9" cy="173.5" r="1.35" fill="#fff" opacity="0.59"/><circle cx="64.2" cy="435.3" r="0.71" fill="#fff" opacity="0.35"/><circle cx="494.5" cy="144.7" r="0.80" fill="#fff" opacity="0.24"/><circle cx="57.7" cy="256.4" r="0.74" fill="#fff" opacity="0.56"/><circle cx="237.9" cy="199.4" r="1.46" fill="#fff" opacity="0.49"/><circle cx="367.7" cy="381.3" r="0.68" fill="#fff" opacity="0.29"/><circle cx="581.4" cy="359.8" r="0.75" fill="#fff" opacity="0.31"/><circle cx="473.2" cy="413.8" r="0.70" fill="#fff" opacity="0.77"/><circle cx="564.6" cy="265.6" r="0.92" fill="#fff" opacity="0.26"/><circle cx="24.8" cy="423.6" r="0.74" fill="#fff" opacity="0.62"/><circle cx="164.5" cy="362.4" r="1.10" fill="#fff" opacity="0.38"/><circle cx="112.3" cy="317.0" r="0.57" fill="#fff" opacity="0.34"/><circle cx="358.0" cy="375.1" r="1.11" fill="#fff" opacity="0.37"/><circle cx="587.1" cy="89.8" r="0.52" fill="#fff" opacity="0.36"/><circle cx="285.3" cy="26.6" r="0.68" fill="#fff" opacity="0.42"/><circle cx="366.2" cy="57.9" r="0.86" fill="#fff" opacity="0.73"/><circle cx="627.5" cy="289.1" r="1.19" fill="#fff" opacity="0.55"/><circle cx="89.8" cy="15.4" r="0.52" fill="#fff" opacity="0.75"/><circle cx="448.6" cy="423.6" r="0.52" fill="#fff" opacity="0.58"/><circle cx="308.6" cy="321.4" r="0.82" fill="#fff" opacity="0.80"/><circle cx="48.2" cy="240.3" r="1.24" fill="#fff" opacity="0.74"/><circle cx="471.7" cy="309.6" r="1.29" fill="#fff" opacity="0.75"/><circle cx="225.2" cy="301.5" r="1.40" fill="#fff" opacity="0.72"/><circle cx="267.0" cy="347.8" r="1.36" fill="#fff" opacity="0.54"/><circle cx="400.0" cy="168.2" r="1.08" fill="#fff" opacity="0.57"/><circle cx="51.3" cy="281.3" r="1.49" fill="#fff" opacity="0.73"/><circle cx="466.1" cy="170.9" r="1.24" fill="#fff" opacity="0.55"/><circle cx="281.9" cy="368.9" r="0.58" fill="#fff" opacity="0.65"/><circle cx="19.1" cy="264.6" r="0.98" fill="#fff" opacity="0.34"/><circle cx="446.9" cy="218.8" r="1.11" fill="#fff" opacity="0.75"/><circle cx="163.7" cy="5.0" r="0.80" fill="#fff" opacity="0.61"/><circle cx="129.6" cy="74.6" r="1.41" fill="#fff" opacity="0.60"/><circle cx="282.8" cy="392.4" r="0.83" fill="#fff" opacity="0.60"/><circle cx="127.0" cy="189.6" r="1.31" fill="#fff" opacity="0.75"/><circle cx="563.4" cy="169.1" r="1.08" fill="#fff" opacity="0.39"/><circle cx="87.2" cy="218.4" r="1.34" fill="#fff" opacity="0.71"/><circle cx="455.2" cy="418.0" r="0.78" fill="#fff" opacity="0.30"/><circle cx="288.4" cy="121.1" r="0.71" fill="#fff" opacity="0.45"/><circle cx="400.5" cy="217.3" r="0.82" fill="#fff" opacity="0.70"/><circle cx="628.5" cy="199.1" r="0.57" fill="#fff" opacity="0.22"/><circle cx="558.6" cy="18.3" r="1.21" fill="#fff" opacity="0.54"/><circle cx="197.8" cy="348.3" r="0.52" fill="#fff" opacity="0.28"/><circle cx="291.1" cy="10.9" r="1.33" fill="#fff" opacity="0.34"/><circle cx="90.2" cy="20.7" r="1.13" fill="#fff" opacity="0.47"/><circle cx="403.2" cy="288.2" r="1.31" fill="#fff" opacity="0.78"/><circle cx="438.1" cy="87.7" r="0.98" fill="#fff" opacity="0.31"/><circle cx="6.9" cy="207.8" r="1.21" fill="#fff" opacity="0.31"/><circle cx="174.3" cy="152.1" r="1.20" fill="#fff" opacity="0.51"/><circle cx="393.2" cy="332.7" r="0.89" fill="#fff" opacity="0.68"/><circle cx="580.0" cy="38.4" r="1.43" fill="#fff" opacity="0.63"/><circle cx="83.1" cy="199.6" r="1.13" fill="#fff" opacity="0.75"/><circle cx="241.2" cy="250.3" r="1.38" fill="#fff" opacity="0.68"/><circle cx="604.3" cy="204.0" r="1.15" fill="#fff" opacity="0.32"/><circle cx="462.0" cy="360.1" r="1.14" fill="#fff" opacity="0.63"/><circle cx="136.5" cy="396.0" r="1.48" fill="#fff" opacity="0.79"/><circle cx="343.7" cy="347.9" r="0.82" fill="#fff" opacity="0.75"/><circle cx="547.7" cy="153.3" r="0.58" fill="#fff" opacity="0.46"/><circle cx="352.2" cy="338.0" r="0.99" fill="#fff" opacity="0.22"/><circle cx="517.8" cy="28.2" r="1.30" fill="#fff" opacity="0.30"/></g>
+<g class="spin" style="transform-origin:505px 150px"><path d="M505.00,46.00 L509.26,28.07 L521.98,29.19 L523.06,47.58 L540.57,52.27 L550.70,36.88 L562.28,42.28 L557.00,59.93 L571.85,70.33 L586.63,59.34 L595.66,68.37 L584.67,83.15 L595.07,98.00 L612.72,92.72 L618.12,104.30 L602.73,114.43 L607.42,131.94 L625.81,133.02 L626.93,145.74 L609.00,150.00 L607.42,168.06 L624.33,175.37 L621.03,187.70 L602.73,185.57 L595.07,202.00 L608.46,214.65 L601.14,225.11 L584.67,216.85 L571.85,229.67 L580.11,246.14 L569.65,253.46 L557.00,240.07 L540.57,247.73 L542.70,266.03 L530.37,269.33 L523.06,252.42 L505.00,254.00 L500.74,271.93 L488.02,270.81 L486.94,252.42 L469.43,247.73 L459.30,263.12 L447.72,257.72 L453.00,240.07 L438.15,229.67 L423.37,240.66 L414.34,231.63 L425.33,216.85 L414.93,202.00 L397.28,207.28 L391.88,195.70 L407.27,185.57 L402.58,168.06 L384.19,166.98 L383.07,154.26 L401.00,150.00 L402.58,131.94 L385.67,124.63 L388.97,112.30 L407.27,114.43 L414.93,98.00 L401.54,85.35 L408.86,74.89 L425.33,83.15 L438.15,70.33 L429.89,53.86 L440.35,46.54 L453.00,59.93 L469.43,52.27 L467.30,33.97 L479.63,30.67 L486.94,47.58 Z M547.00,150.00 A42,42 0 1 0 463.00,150.00 A42,42 0 1 0 547.00,150.00 Z" fill="rgba(227,199,125,.035)" fill-rule="evenodd" stroke="rgba(227,199,125,.26)" stroke-width="1.2"/></g>
+<g class="spin-r" style="transform-origin:165px 165px"><path d="M165.00,144.00 L166.63,139.05 L171.47,139.82 L171.49,145.03 L177.34,148.01 L181.57,144.97 L185.03,148.43 L181.99,152.66 L184.97,158.51 L190.18,158.53 L190.95,163.37 L186.00,165.00 L184.97,171.49 L189.17,174.57 L186.95,178.93 L181.99,177.34 L177.34,181.99 L178.93,186.95 L174.57,189.17 L171.49,184.97 L165.00,186.00 L163.37,190.95 L158.53,190.18 L158.51,184.97 L152.66,181.99 L148.43,185.03 L144.97,181.57 L148.01,177.34 L145.03,171.49 L139.82,171.47 L139.05,166.63 L144.00,165.00 L145.03,158.51 L140.83,155.43 L143.05,151.07 L148.01,152.66 L152.66,148.01 L151.07,143.05 L155.43,140.83 L158.51,145.03 Z M173.00,165.00 A8,8 0 1 0 157.00,165.00 A8,8 0 1 0 173.00,165.00 Z" fill="none" stroke="rgba(127,224,192,.45)" stroke-width="1.2"/></g>
+<g class="spin" style="transform-origin:592px 410px"><path d="M592.00,396.00 L593.41,392.06 L597.56,392.88 L597.36,397.07 L601.90,400.10 L605.69,398.31 L608.04,401.83 L604.93,404.64 L606.00,410.00 L609.94,411.41 L609.12,415.56 L604.93,415.36 L601.90,419.90 L603.69,423.69 L600.17,426.04 L597.36,422.93 L592.00,424.00 L590.59,427.94 L586.44,427.12 L586.64,422.93 L582.10,419.90 L578.31,421.69 L575.96,418.17 L579.07,415.36 L578.00,410.00 L574.06,408.59 L574.88,404.44 L579.07,404.64 L582.10,400.10 L580.31,396.31 L583.83,393.96 L586.64,397.07 Z M597.00,410.00 A5,5 0 1 0 587.00,410.00 A5,5 0 1 0 597.00,410.00 Z" fill="none" stroke="rgba(169,150,255,.55)" stroke-width="1.2"/></g>
+<ellipse cx="380" cy="300" rx="275" ry="76" fill="none" stroke="rgba(227,199,125,.30)" stroke-dasharray="2 7" transform="rotate(-10 380 300)"/>
+<ellipse cx="380" cy="250" rx="215" ry="56" fill="none" stroke="rgba(169,150,255,.38)" transform="rotate(12 380 250)"/>
+<ellipse cx="380" cy="392" rx="215" ry="15" fill="rgba(227,199,125,.10)"/>
+<g><rect x="236" y="285" width="36" height="100" fill="#1f1a30"/><rect x="272" y="285" width="36" height="100" fill="#2a2241"/><rect x="308" y="285" width="36" height="100" fill="#1f1a30"/><rect x="344" y="285" width="36" height="100" fill="#2a2241"/><rect x="380" y="285" width="36" height="100" fill="#1f1a30"/><rect x="416" y="285" width="36" height="100" fill="#2a2241"/><rect x="452" y="285" width="36" height="100" fill="#1f1a30"/><rect x="488" y="285" width="36" height="100" fill="#2a2241"/></g>
+<path d="M352 385 L352 338 Q380 300 408 338 L408 385 Z" fill="#0b0c12"/>
+<path d="M352 385 L352 338 Q380 300 408 338 L408 385 Z" fill="url(#aDoor)"/>
+<g><path d="M380 122 L220 285 L260 285 Z" fill="#2d2346" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L260 285 L300 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L300 285 L340 285 Z" fill="#2d2346" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L340 285 L380 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L380 285 L420 285 Z" fill="#2d2346" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L420 285 L460 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L460 285 L500 285 Z" fill="#2d2346" stroke="rgba(227,199,125,.28)" stroke-width=".8"/><path d="M380 122 L500 285 L540 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.28)" stroke-width=".8"/></g>
+<g><path d="M220 285 Q240 309 260 285 Z" fill="#c9a24b" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M260 285 Q280 309 300 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M300 285 Q320 309 340 285 Z" fill="#c9a24b" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M340 285 Q360 309 380 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M380 285 Q400 309 420 285 Z" fill="#c9a24b" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M420 285 Q440 309 460 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M460 285 Q480 309 500 285 Z" fill="#c9a24b" stroke="rgba(227,199,125,.35)" stroke-width=".7"/><path d="M500 285 Q520 309 540 285 Z" fill="#3d2f5c" stroke="rgba(227,199,125,.35)" stroke-width=".7"/></g>
+<line x1="380" y1="122" x2="380" y2="84" stroke="#c9a24b" stroke-width="2"/>
+<path d="M380 84 L414 92 L380 100 Z" fill="#e3c77d"/>
+<circle cx="128" cy="348" r="10" fill="url(#aPl1)"/>
+<circle cx="590" cy="282" r="6.5" fill="url(#aPl2)"/>
+<circle cx="250" cy="196" r="3.5" fill="#e3c77d"/>
+<circle cx="470" cy="352" r="2.5" fill="#62c6ff"/>
+</svg></div>
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow"><i></i>Тёмный карнавал · 2 акт «Вселенский хаос»</span>
+      <h1 id="h1"><span class="accent">Балаган безумия</span><br>полный гайд по режиму</h1>
+      <p class="lead">Бесплатный кооперативный режим Dota 2: четыре героя проходят 15 раундов и в финале бьются с Королём-кукловодом Кольяччи. Между забегами шестерёнки идут на новых героев и дерево улучшений из 64 узлов в 8 ветках.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>игрока в команде</span></div>
+        <div class="stat"><b>15</b><span>раундов в забеге</span></div>
+        <div class="stat"><b>29</b><span>героев на выбор</span></div>
+        <div class="stat"><b>64</b><span>узла в 8 ветках</span></div>
+      </div>
+      <div class="fresh"><svg width="18" height="18" aria-hidden="true"><use href="#ic-check"/></svg><span>Сверено с файлами игры · сборка 27103803 / 27160998</span></div>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#tree">Открыть симулятор дерева</a>
+        <a class="btn" href="#branches">Все 64 узла</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container layout">
+<main id="main">
+  <details class="toc-m"><summary>Содержание<svg width="18" height="18" aria-hidden="true"><use href="#ic-chev"/></svg></summary><nav aria-label="Содержание"><a href="#overview">Обзор режима</a><a href="#gears">Шестерёнки</a><a href="#tree">Симулятор дерева</a><a href="#points">Очки улучшений</a><a href="#branches">Все 8 веток</a><a href="#heroes">Герои</a><a href="#run">Забег за минуту</a><a href="#bosses">Боссы</a><a href="#difficulty">Сложность</a><a href="#faq">FAQ</a></nav></details>
+
+  <section class="sec" id="overview" data-spy="overview" aria-labelledby="h-overview">
+    <div class="sec-head"><h2 id="h-overview">Обзор режима</h2><span class="sub">кооператив на четверых</span><span class="rule"></span></div>
+    <p>«Балаган безумия» открылся во 2 акте «Тёмного карнавала» 3 декабря 2026 года. Команда проходит комнату за комнатой: в каждой идут волны врагов, между раундами — кулисы с лавкой, святыней и гостями с наградами. Сила героя — в предметах с примочками, которые покупают в лавке за золото раунда. Режим бесплатный; играть можно с друзьями или одному — подбор найдёт команду.</p>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>игрока в команде</span></div>
+      <div class="fact"><b>15</b><span>раундов, 3 этапа</span></div>
+      <div class="fact"><b>2</b><span>жизни на старте; максимум 3, с веткой «Ресурсы» — до 4</span></div>
+      <div class="fact"><b>70–120 с</b><span>на одну комнату</span></div>
+      <div class="fact"><b>6</b><span>уровней сложности, последний — бесконечный</span></div>
+      <div class="fact"><b>7</b><span>боссов: 6 автоматонов и Кольяччи</span></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel reward">
+        <div class="rh"><span class="medal"><svg width="22" height="22" aria-hidden="true"><use href="#ic-star"/></svg></span><div><div class="lbl">Главная награда режима</div><h3>Cosmic Chaos Baby Roshan</h3></div></div>
+        <p>Легендарный курьер за достижение режима: победите Кольяччи <strong>каждым героем</strong> на сложности «Арлекин» или выше.</p>
+        <p class="small" style="margin:0">9 героев откроются только с главой «Ритуал призыва», поэтому курьер станет доступен не раньше неё.</p>
+      </div>
+      <div class="panel">
+        <h3>Грейды примочек и предметов</h3>
+        <div class="grades"><span class="grade" style="--g:var(--g-common)"><i></i>Обычная <small>ур. 1</small></span><span class="grade" style="--g:var(--g-uncommon)"><i></i>Необычная <small>2</small></span><span class="grade" style="--g:var(--g-rare)"><i></i>Редкая <small>3</small></span><span class="grade" style="--g:var(--g-legendary)"><i></i>Легендарная <small>4</small></span><span class="grade" style="--g:var(--g-ancient)"><i></i>Древняя <small>5</small></span><span class="grade" style="--g:var(--g-divine)"><i></i>Божественная <small>6</small></span><span class="grade" style="--g:var(--g-immortal)"><i></i>Бессмертная <small>7+</small></span><span class="grade" style="--g:var(--g-eerie)"><i></i>Жуткая <small>минусы</small></span></div>
+        <p class="small" style="margin:0">Цифра — уровень примочки, с которого начинается грейд: чем он выше, тем сильнее эффект. Жуткие примочки дают минусы и появляются на высокой сложности.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="upgrades">
+  <section class="sec" id="gears" data-spy="upgrades" aria-labelledby="h-gears">
+    <div class="kicker">Улучшения · шаг 1</div>
+    <div class="sec-head"><h2 id="h-gears">Как получить шестерёнки</h2><span class="sub">валюта между забегами</span><span class="rule"></span></div>
+    <p>Шестерёнки тратят на две вещи: открытие героев (по 100 за героя) и очки улучшений для дерева.</p>
+    <div class="kpis"><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">+1</div><div class="l">за каждую звезду раунда</div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">+16</div><div class="l">за победу; на высоких сложностях больше</div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">+100</div><div class="l">за первую победу на новой сложности</div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">+5%</div><div class="l">за каждого другого участника группы</div></div></div></div>
+    <div class="note"><span class="bar"></span><div><p>В полной группе из четырёх это <strong>+15%</strong> к шестерёнкам. Судя по файлам игры, за победу дают по 16 шестерёнок за <strong>каждую форму Кольяччи</strong> — поэтому на сложностях, где есть вторая форма, выходит больше.</p><p class="small"><span class="tag src">вывод источника</span> Расчёт для группы и связь с формами Кольяччи — вывод по файлам игры, а не текст подсказки из клиента.</p></div></div>
+  </section>
+
+  <section class="sec" id="tree" data-spy="upgrades" aria-labelledby="h-tree">
+    <div class="kicker">Улучшения · шаг 2</div>
+    <div class="sec-head"><h2 id="h-tree">Симулятор дерева улучшений</h2><span class="sub">80 из 146 очков</span><span class="rule"></span></div>
+    <p>Соберите билд как в игре. Узлы каждой ветки открываются строго по порядку, с 1-го по 8-й: клик по узлу берёт и все предыдущие, если хватает очков, а повторный клик по взятому узлу откатывает ветку до него. В игре улучшения тоже можно сбросить в любой момент.</p>
+    <div class="board" id="board">
+      <div class="board-head">
+        <div class="bh-block"><span class="bh-label">Потрачено очков</span><span class="bh-val"><span id="spent">0</span> <small>/ 80</small></span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
+        <div class="bh-block"><span class="bh-label">Цена этих очков</span><span class="bh-val gold">≈ <span id="gearCost">0</span> <small>шестерёнок</small></span><span class="bh-sub">расчёт: n-е очко = 20 + 2·(n − 1)</span></div>
+        <div class="bh-block"><span class="bh-label">Свободно</span><span class="bh-val"><span id="free">80</span> <small>оч.</small></span><span class="bh-sub">узлов: <span id="nodesTaken">0</span> / 64 · дерево 146 оч.</span></div>
+        <div class="bh-actions"><button type="button" class="btn" id="reset">Сбросить билд</button></div>
+      </div>
+      <div class="presets" role="group" aria-label="Пресеты билда">
+        <span class="lbl">Пресеты</span>
+        <button type="button" class="pill" data-preset="start" aria-pressed="false">Старт (6 очков)</button>
+        <button type="button" class="pill" data-preset="base" aria-pressed="false">База (20 очков)</button>
+        <button type="button" class="pill" data-preset="mid" aria-pressed="false">Мид (40 очков)</button>
+        <button type="button" class="pill" data-preset="max" aria-pressed="false">Максимум (80 очков)</button>
+      </div>
+      <p class="preset-note">«Старт» — частый первый шаг по статистике забегов: «Мощь» до «Стартовой примочки». «База», «Мид» и «Максимум» — наши примеры раскладок на заданное число очков, а не статистика; ветку под роль подбирайте сами (стрелкам — «Атака», Dark Seer и Timbersaw — «Заклинания», остальным — «Ресурсы»).</p>
+      <div class="scroll-hint" aria-hidden="true">← Листайте дерево вбок →</div>
+      <div class="tree-scroll"><div class="tree" id="treeRows" role="group" aria-label="Дерево улучшений: 8 веток по 8 узлов"></div></div>
+      <div class="board-foot">
+        <div class="legend" aria-hidden="true"><span><i class="on"></i>в билде</span><span><i class="nx"></i>следующий доступный</span><span><i class="ct"></i>не хватает очков</span><span>Число в узле — цена в очках</span></div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="points" data-spy="upgrades" aria-labelledby="h-points">
+    <div class="kicker">Улучшения · шаг 3</div>
+    <div class="sec-head"><h2 id="h-points">Очки улучшений</h2><span class="sub">цена растёт на 2 за очко</span><span class="rule"></span></div>
+    <p>Шестерёнки меняют на очки улучшений, а очки вкладывают в узлы дерева. Очков можно иметь не больше 80, а всё дерево из 64 узлов стоит 146 очков — взять всё сразу нельзя.</p>
+    <div class="kpis"><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">20</div><div class="l">первое очко, шестерёнок </div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">+2</div><div class="l">каждое следующее очко дороже </div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">80</div><div class="l">максимум очков у игрока </div></div></div><div class="kpi"><span class="ico"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></span><div><div class="v">≈7 920</div><div class="l">шестерёнок за все 80 очков <span class="tag calc">расчёт</span></div></div></div></div>
+    <div class="pgrid">
+      <div class="tbl-wrap">
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">Очко</th><th scope="col" class="r">Цена очка</th><th scope="col" class="r">Всего потрачено</th></tr></thead><tbody><tr><td class="strong">1-е</td><td class="r">20</td><td class="r strong">20</td></tr><tr><td class="strong">10-е</td><td class="r">38</td><td class="r strong">290</td></tr><tr><td class="strong">20-е</td><td class="r">58</td><td class="r strong">780</td></tr><tr><td class="strong">40-е</td><td class="r">98</td><td class="r strong">2 360</td></tr><tr><td class="strong">60-е</td><td class="r">138</td><td class="r strong">4 740</td></tr><tr><td class="strong">80-е</td><td class="r">178</td><td class="r strong">7 920</td></tr></tbody></table></div>
+        <div class="tbl-foot"><span class="tag calc">расчёт</span> Цена n-го очка = 20 + 2·(n − 1), итого за n очков = n·(n + 19) шестерёнок. Если первое очко уже стоит 22, все 80 обойдутся в 8 080.</div>
+      </div>
+      <div class="panel calc">
+        <h3>Калькулятор очков</h3>
+        <p class="small" style="margin:0">Сколько шестерёнок нужно, чтобы купить первые N очков.</p>
+        <label for="calcN" class="small" style="display:block;margin-top:12px">Купить очков: <strong id="calcOut" class="tnum" style="color:var(--text-hi)">40</strong></label>
+        <input type="range" id="calcN" min="0" max="80" step="1" value="40">
+        <div class="scale"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+        <dl>
+          <dt>Цена последнего очка</dt><dd id="calcNext">98</dd>
+          <dt>Всего шестерёнок</dt><dd class="gold" id="calcTotal">2 360</dd>
+          <dt>Если 1-е очко стоит 22</dt><dd class="sm" id="calcAlt">2 440</dd>
+        </dl>
+        <p class="small" style="margin:12px 0 0"><span class="tag calc">расчёт</span> по формуле выше, не значение из клиента.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="branches" data-spy="upgrades" aria-labelledby="h-branches">
+    <div class="kicker">Улучшения · справочник</div>
+    <div class="sec-head"><h2 id="h-branches">Все 8 веток</h2><span class="sub">64 узла · 146 очков</span><span class="rule"></span></div>
+    <div class="toolbar"><p>Чип «в билде» показывает, сколько очков вложено в ветку в симуляторе выше.</p><button type="button" class="btn btn-sm" id="toggleAll">Раскрыть все</button></div>
+    <div class="branches"><details class="br" id="br-shop" style="--c:#e3c77d;--ca:rgba(227,199,125,0.12)" open><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-shop"/></svg></span><span class="br-title"><span class="bname lg">Лавка</span><span class="br-meta">Shop · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="0">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Стартовое золото</div><div class="nd-eff">+25 к золоту в начале каждой игры.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Дешёвые замены</div><div class="nd-eff">Замены товаров в лавке стоят на 5% дешевле.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Стартовое золото</div><div class="nd-eff">+25 к золоту в начале каждой игры.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Ограниченное предложение<span class="nd-tag">веха</span></div><div class="nd-eff">В лавке появляется ещё одно ограниченное предложение.</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Бесплатная замена</div><div class="nd-eff">1 бесплатная замена товаров в лавке на каждую игру.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Стартовое золото</div><div class="nd-eff">+50 к золоту в начале каждой игры.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Бесплатная замена</div><div class="nd-eff">1 бесплатная замена товаров в лавке на каждую игру.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shop"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Ячейка в лавке<span class="nd-tag fin">финал</span></div><div class="nd-eff">В лавке появляется ещё один предмет.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-resources" style="--c:#7fe0c0;--ca:rgba(127,224,192,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-heart"/></svg></span><span class="br-title"><span class="bname lg">Ресурсы</span><span class="br-meta">Resources · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="1">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">Без улучшений герой начинает забег с 2 жизнями и держит не больше 3. «Дополнительная жизнь» даёт третью сразу, а «Повышенный запас жизней» поднимает потолок до 4 и добавляет ещё одну на старте. После «Мощи» большинству героев советуют качать эту ветку до «Дополнительной жизни» (данные источника).</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Жизненная сила</div><div class="nd-eff">+3 к максимальному здоровью за уровень.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Энергия</div><div class="nd-eff">+3 к максимальной мане за уровень.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Заряженные зелья</div><div class="nd-eff">Зелья на 5% эффективнее.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Дополнительная жизнь<span class="nd-tag">веха</span></div><div class="nd-eff">+1 жизнь в начале каждой игры.</div><div class="nd-note">Третья жизнь сразу на старте (без улучшений — 2).</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Заряженные зелья</div><div class="nd-eff">Зелья на 10% эффективнее.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Энергия</div><div class="nd-eff">+6 к максимальной мане за уровень.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Жизненная сила</div><div class="nd-eff">+6 к максимальному здоровью за уровень.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-heart"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Повышенный запас жизней<span class="nd-tag fin">финал</span></div><div class="nd-eff">+1 к максимуму жизней и +1 жизнь в начале каждой игры.</div><div class="nd-note">Потолок жизней поднимается с 3 до 4.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-power" style="--c:#ff8f3d;--ca:rgba(255,143,61,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-bolt"/></svg></span><span class="br-title"><span class="bname lg">Мощь</span><span class="br-meta">Power · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="2">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">По статистике забегов первой чаще всего берут «Мощь» до 4-го узла «Стартовая примочка» — это 6 очков (данные источника).</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Атрибуты</div><div class="nd-eff">+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Атрибуты</div><div class="nd-eff">+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Все атрибуты</div><div class="nd-eff">+2 ко всем атрибутам.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Стартовая примочка<span class="nd-tag">веха</span></div><div class="nd-eff">Ваш герой начинает каждую игру со случайной обычной примочкой.</div><div class="nd-note">Самая частая первая цель в дереве (данные источника).</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Атрибуты</div><div class="nd-eff">+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Улучшение стартовой примочки</div><div class="nd-eff">Ваша случайная стартовая примочка имеет следующий уровень редкости.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Все атрибуты</div><div class="nd-eff">+3 ко всем атрибутам.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-bolt"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Улучшение стартовой примочки<span class="nd-tag fin">финал</span></div><div class="nd-eff">Ваша случайная стартовая примочка имеет следующий уровень редкости.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-discounts" style="--c:#62c6ff;--ca:rgba(98,198,255,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-percent"/></svg></span><span class="br-title"><span class="bname lg">Скидки</span><span class="br-meta">Discounts · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="3">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">В английском тексте «Больше скидок» срабатывает на каждый shop roll — судя по формулировке, это любой набор товаров в лавке, а не только замена (вывод источника).</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Крупные скидки</div><div class="nd-eff">Увеличивает скидки в лавке ещё на 1%.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Дешёвые примочки</div><div class="nd-eff">Примочки в лавке стоят на 1% дешевле.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Крупные скидки</div><div class="nd-eff">Увеличивает скидки в лавке ещё на 1%.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Дешёвые жизни<span class="nd-tag">веха</span></div><div class="nd-eff">Жизни в лавке стоят на 15% дешевле.</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Дешёвые примочки</div><div class="nd-eff">Примочки в лавке стоят на 2% дешевле.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Крупные скидки</div><div class="nd-eff">Увеличивает скидки в лавке ещё на 3%.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Дешёвые примочки</div><div class="nd-eff">Примочки в лавке стоят на 2% дешевле.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-percent"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Больше скидок<span class="nd-tag fin">финал</span></div><div class="nd-eff">Шанс в 50% получить на одну скидку больше при замене товаров в лавке.</div><div class="nd-note">В английском тексте — на каждый shop roll.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-fortune" style="--c:#2fb143;--ca:rgba(47,177,67,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-star"/></svg></span><span class="br-title"><span class="bname lg">Везение</span><span class="br-meta">Fortune · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="4">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">«Талисманы удачи» дают +4, +4, +4 и затем +8, +8, +8 удачи. Что меняет удача, игра не объясняет. «Дополнительные примочки» в английском тексте тоже срабатывают на каждый shop roll. По статистике забегов ветку берут часто, но процент побед с ней ниже (данные источника).</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Больше удачи.</div><div class="nd-note">+4 удачи.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Больше удачи.</div><div class="nd-note">+4 удачи.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Больше удачи.</div><div class="nd-note">+4 удачи.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Легендарные примочки<span class="nd-tag">веха</span></div><div class="nd-eff">Удваивает шанс найти примочку легендарной редкости.</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Ещё больше удачи.</div><div class="nd-note">+8 удачи.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Ещё больше удачи.</div><div class="nd-note">+8 удачи.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Талисман удачи</div><div class="nd-eff">Ещё больше удачи.</div><div class="nd-note">+8 удачи.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-star"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Дополнительные примочки<span class="nd-tag fin">финал</span></div><div class="nd-eff">При замене товаров в лавке появится ещё 1 базовый предмет с примочкой.</div><div class="nd-note">В английском тексте — на каждый shop roll.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-survival" style="--c:#0396ff;--ca:rgba(3,150,255,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-shield"/></svg></span><span class="br-title"><span class="bname lg">Выживание</span><span class="br-meta">Survival · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="5">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Сопротивление магии</div><div class="nd-eff">+2% к сопротивлению магии.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Проворство</div><div class="nd-eff">+4 к скорости передвижения.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Броня</div><div class="nd-eff">+2 к броне.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Уклонение<span class="nd-tag">веха</span></div><div class="nd-eff">+4% к уклонению.</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Проворство</div><div class="nd-eff">+4 к скорости передвижения.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Сопротивление магии</div><div class="nd-eff">+4% к сопротивлению магии.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Проворство</div><div class="nd-eff">+4 к скорости передвижения.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-shield"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Больше проворства<span class="nd-tag fin">финал</span></div><div class="nd-eff">+5% к скорости передвижения.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-attack" style="--c:#ec57ce;--ca:rgba(236,87,206,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-sword"/></svg></span><span class="br-title"><span class="bname lg">Атака</span><span class="br-meta">Attack · 8 узлов · вся ветка 18 очков</span></span><span class="br-live" data-live="6">в билде 0 / 18</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">Стрелкам после «Мощи» советуют качать «Атаку» до «Дальности атаки» (данные источника).</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Урон от атак</div><div class="nd-eff">+4 к урону от атак.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Скорость атаки</div><div class="nd-eff">+5 к скорости атаки.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Урон от атак</div><div class="nd-eff">+3 к урону от атак.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Дальность атаки<span class="nd-tag">веха</span></div><div class="nd-eff">+80 к дальности атаки. Герои ближнего боя получают половину.</div><div class="nd-note">Цель для стрелков (данные источника).</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Скорость атаки</div><div class="nd-eff">+10 к скорости атаки.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Урон от атак</div><div class="nd-eff">+8 к урону от атак.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Больше скорости атаки</div><div class="nd-eff">+5% к скорости атаки.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-sword"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Вампиризм<span class="nd-tag fin">финал</span></div><div class="nd-eff">+8% к вампиризму.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details><details class="br" id="br-spells" style="--c:#a996ff;--ca:rgba(169,150,255,0.12)"><summary class="br-sum"><span class="br-ico"><svg width="20" height="20"><use href="#ic-spark"/></svg></span><span class="br-title"><span class="bname lg">Заклинания</span><span class="br-meta">Spells · 8 узлов · вся ветка 20 очков</span></span><span class="br-live" data-live="7">в билде 0 / 20</span><svg class="chev" width="18" height="18"><use href="#ic-chev"/></svg></summary><div class="br-body"><p class="br-note">Dark Seer и Timbersaw после «Мощи» советуют качать «Заклинания» (данные источника). Это единственная ветка за 20 очков: «Радиус заклинаний» стоит 4.</p><p class="br-order">Узлы открываются по порядку, с первого.</p><ol class="nodes"><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>1</small></span><div class="nd-txt"><div class="nd-name">Дальность заклинаний</div><div class="nd-eff">+40 к дальности заклинаний.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>2</small></span><div class="nd-txt"><div class="nd-name">Урон от заклинаний</div><div class="nd-eff">+2% к урону от заклинаний.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>3</small></span><div class="nd-txt"><div class="nd-name">Дальность заклинаний</div><div class="nd-eff">+40 к дальности заклинаний.</div></div><span class="cost" title="Цена узла в очках">1</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>4</small></span><div class="nd-txt"><div class="nd-name">Уменьшение перезарядок<span class="nd-tag">веха</span></div><div class="nd-eff">+5% к уменьшению перезарядок.</div></div><span class="cost" title="Цена узла в очках">3</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>5</small></span><div class="nd-txt"><div class="nd-name">Урон от заклинаний</div><div class="nd-eff">+2% к урону от заклинаний.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>6</small></span><div class="nd-txt"><div class="nd-name">Радиус заклинаний</div><div class="nd-eff">+50 к радиусу заклинаний.</div></div><span class="cost" title="Цена узла в очках">4</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>7</small></span><div class="nd-txt"><div class="nd-name">Урон от заклинаний</div><div class="nd-eff">+2% к урону от заклинаний.</div></div><span class="cost" title="Цена узла в очках">2</span></li><li class="nd"><span class="nd-ico"><svg width="16" height="16"><use href="#ic-spark"/></svg><small>8</small></span><div class="nd-txt"><div class="nd-name">Вампиризм заклинаниями<span class="nd-tag fin">финал</span></div><div class="nd-eff">+8% к вампиризму заклинаниями.</div></div><span class="cost" title="Цена узла в очках">6</span></li></ol></div></details></div>
+  </section>
+  </div>
+
+  <section class="sec" id="heroes" data-spy="heroes" aria-labelledby="h-heroes">
+    <div class="sec-head"><h2 id="h-heroes">Герои за шестерёнки</h2><span class="sub">29 героев · 21 × 100 = 2 100</span><span class="rule"></span></div>
+    <p>8 героев доступны сразу, остальные 21 открываются за 100 шестерёнок каждый — всего 2 100. Девять из них станут доступны только с главой «Ритуал призыва»: Valve её ещё не открыла.</p>
+    <div class="hsum"><span><b>8</b> бесплатно</span><span><b>12</b> за шестерёнки уже сейчас</span><span><b>9</b> с главы «Ритуал призыва»</span><span class="legend-r"><i></i>пунктир — герой главы «Ритуал призыва»</span></div>
+    <p class="small hs-hint"><svg width="16" height="16" aria-hidden="true"><use href="#ic-star"/></svg>Нажмите на героя — откроется его каталог сувениров: способности, популярные у игроков и весь пул. <a href="suveniry.html">Все 178 сувениров →</a> · <a href="kalkulyator.html">Калькулятор сборки героя →</a></p>
+    <div class="hfilters" role="group" aria-label="Фильтр героев">
+      <button type="button" class="pill hpill active" data-f="all" aria-pressed="true">Все (29)</button>
+      <button type="button" class="pill hpill" data-f="free" aria-pressed="false">Доступны сразу (8)</button>
+      <button type="button" class="pill hpill" data-f="paid" aria-pressed="false">За 100 шестерёнок (21)</button>
+      <button type="button" class="pill hpill" data-f="ritual" aria-pressed="false">«Ритуал призыва» (9)</button>
+    </div>
+    <div class="hgroup"><h3>Доступны сразу <span class="count">8</span></h3><ul class="hgrid"><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=dark-seer" aria-label="Сувениры героя Dark Seer"></a><span class="mono" aria-hidden="true"><img src="img/heroes/dark-seer.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">DS</span></span><span class="hname">Dark Seer</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=legion-commander" aria-label="Сувениры героя Legion Commander"></a><span class="mono" aria-hidden="true"><img src="img/heroes/legion-commander.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">LC</span></span><span class="hname">Legion Commander</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=timbersaw" aria-label="Сувениры героя Timbersaw"></a><span class="mono" aria-hidden="true"><img src="img/heroes/timbersaw.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ti</span></span><span class="hname">Timbersaw</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=kunkka" aria-label="Сувениры героя Kunkka"></a><span class="mono" aria-hidden="true"><img src="img/heroes/kunkka.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ku</span></span><span class="hname">Kunkka</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=lina" aria-label="Сувениры героя Lina"></a><span class="mono" aria-hidden="true"><img src="img/heroes/lina.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Li</span></span><span class="hname">Lina</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=crystal-maiden" aria-label="Сувениры героя Crystal Maiden"></a><span class="mono" aria-hidden="true"><img src="img/heroes/crystal-maiden.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">CM</span></span><span class="hname">Crystal Maiden</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=gyrocopter" aria-label="Сувениры героя Gyrocopter"></a><span class="mono" aria-hidden="true"><img src="img/heroes/gyrocopter.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Gy</span></span><span class="hname">Gyrocopter</span><span class="hprice free">бесплатно</span></li><li class="htile free" data-g="free"><a class="hlink" href="suveniry.html?hero=hoodwink" aria-label="Сувениры героя Hoodwink"></a><span class="mono" aria-hidden="true"><img src="img/heroes/hoodwink.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ho</span></span><span class="hname">Hoodwink</span><span class="hprice free">бесплатно</span></li></ul></div>
+    <div class="hgroup"><h3>За 100 шестерёнок <span class="count">21</span></h3><ul class="hgrid"><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=axe" aria-label="Сувениры героя Axe"></a><span class="mono" aria-hidden="true"><img src="img/heroes/axe.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ax</span></span><span class="hname">Axe</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=kez" aria-label="Сувениры героя Kez"></a><span class="mono" aria-hidden="true"><img src="img/heroes/kez.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ke</span></span><span class="hname">Kez</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=largo" aria-label="Сувениры героя Largo"></a><span class="mono" aria-hidden="true"><img src="img/heroes/largo.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">La</span></span><span class="hname">Largo</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=marci" aria-label="Сувениры героя Marci"></a><span class="mono" aria-hidden="true"><img src="img/heroes/marci.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ma</span></span><span class="hname">Marci</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=mirana" aria-label="Сувениры героя Mirana"></a><span class="mono" aria-hidden="true"><img src="img/heroes/mirana.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Mi</span></span><span class="hname">Mirana</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=muerta" aria-label="Сувениры героя Muerta"></a><span class="mono" aria-hidden="true"><img src="img/heroes/muerta.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Mu</span></span><span class="hname">Muerta</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=snapfire" aria-label="Сувениры героя Snapfire"></a><span class="mono" aria-hidden="true"><img src="img/heroes/snapfire.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Sn</span></span><span class="hname">Snapfire</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=sniper" aria-label="Сувениры героя Sniper"></a><span class="mono" aria-hidden="true"><img src="img/heroes/sniper.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Sn</span></span><span class="hname">Sniper</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=techies" aria-label="Сувениры героя Techies"></a><span class="mono" aria-hidden="true"><img src="img/heroes/techies.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Te</span></span><span class="hname">Techies</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=troll-warlord" aria-label="Сувениры героя Troll Warlord"></a><span class="mono" aria-hidden="true"><img src="img/heroes/troll-warlord.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">TW</span></span><span class="hname">Troll Warlord</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=venomancer" aria-label="Сувениры героя Venomancer"></a><span class="mono" aria-hidden="true"><img src="img/heroes/venomancer.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ve</span></span><span class="hname">Venomancer</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile paid" data-g="paid"><a class="hlink" href="suveniry.html?hero=void-spirit" aria-label="Сувениры героя Void Spirit"></a><span class="mono" aria-hidden="true"><img src="img/heroes/void-spirit.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">VS</span></span><span class="hname">Void Spirit</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=arc-warden" aria-label="Сувениры героя Arc Warden"></a><span class="mono" aria-hidden="true"><img src="img/heroes/arc-warden.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">AW</span></span><span class="hname">Arc Warden</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=dazzle" aria-label="Сувениры героя Dazzle"></a><span class="mono" aria-hidden="true"><img src="img/heroes/dazzle.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Da</span></span><span class="hname">Dazzle</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=invoker" aria-label="Сувениры героя Invoker"></a><span class="mono" aria-hidden="true"><img src="img/heroes/invoker.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">In</span></span><span class="hname">Invoker</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=keeper-of-the-light" aria-label="Сувениры героя Keeper of the Light"></a><span class="mono" aria-hidden="true"><img src="img/heroes/keeper-of-the-light.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ko</span></span><span class="hname">Keeper of the Light</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=mars" aria-label="Сувениры героя Mars"></a><span class="mono" aria-hidden="true"><img src="img/heroes/mars.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ma</span></span><span class="hname">Mars</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=oracle" aria-label="Сувениры героя Oracle"></a><span class="mono" aria-hidden="true"><img src="img/heroes/oracle.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Or</span></span><span class="hname">Oracle</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=spirit-breaker" aria-label="Сувениры героя Spirit Breaker"></a><span class="mono" aria-hidden="true"><img src="img/heroes/spirit-breaker.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">SB</span></span><span class="hname">Spirit Breaker</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=ursa" aria-label="Сувениры героя Ursa"></a><span class="mono" aria-hidden="true"><img src="img/heroes/ursa.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Ur</span></span><span class="hname">Ursa</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li><li class="htile ritual" data-g="ritual"><a class="hlink" href="suveniry.html?hero=windranger" aria-label="Сувениры героя Windranger"></a><span class="mono" aria-hidden="true"><img src="img/heroes/windranger.webp" width="44" height="44" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fail')"><span class="fb">Wi</span></span><span class="hname">Windranger</span><span class="hprice"><svg width="11" height="11"><use href="#ic-gear"/></svg>100</span><span class="hlock" aria-hidden="true"><svg width="12" height="12"><use href="#ic-lock"/></svg></span><span class="rbadge">С главы «Ритуал призыва»</span></li></ul></div>
+  </section>
+
+  <section class="sec" id="run" data-spy="run" aria-labelledby="h-run">
+    <div class="sec-head"><h2 id="h-run">Забег за минуту</h2><span class="sub">15 раундов · 3 этапа</span><span class="rule"></span></div>
+    <div class="minis">
+      <div class="mini"><b>4</b><span>игрока в команде</span></div>
+      <div class="mini"><b>2</b><span>жизни на старте</span></div>
+      <div class="mini"><b>500–800</b><span>золота за новую жизнь в лавке</span></div>
+      <div class="mini"><b>70–120 с</b><span>время на комнату</span></div>
+      <div class="mini"><b>Кольяччи</b><span>финальный босс</span></div>
+    </div>
+    <div class="stages"><div class="panel stage"><div class="stage-h"><h3>Этап 1</h3><span>раунды 1–5</span></div><ol class="rounds"><li class="rd k-fight"><b>1</b><span>Бой</span><em></em></li><li class="rd k-fight"><b>2</b><span>Бой</span><em></em></li><li class="rd k-fight"><b>3</b><span>Бой</span><em></em></li><li class="rd k-boss"><b>4</b><span>Босс</span><em>финал этапа</em></li><li class="rd k-side"><b>5</b><span>Сайдшоу</span><em>мини-игры</em></li></ol></div><div class="panel stage"><div class="stage-h"><h3>Этап 2</h3><span>раунды 6–10</span></div><ol class="rounds"><li class="rd k-fight"><b>6</b><span>Бой</span><em></em></li><li class="rd k-fight"><b>7</b><span>Бой</span><em></em></li><li class="rd k-fight"><b>8</b><span>Бой</span><em></em></li><li class="rd k-boss"><b>9</b><span>Босс</span><em>финал этапа</em></li><li class="rd k-side"><b>10</b><span>Сайдшоу</span><em>мини-игры</em></li></ol></div><div class="panel stage"><div class="stage-h"><h3>Этап 3</h3><span>раунды 11–15</span></div><ol class="rounds"><li class="rd k-fight"><b>11</b><span>Бой</span><em></em></li><li class="rd k-fight"><b>12</b><span>Бой</span><em></em></li><li class="rd k-def"><b>13</b><span>Оборона</span><em></em></li><li class="rd k-final"><b>14</b><span>Кольяччи</span><em>гранд-финал</em></li><li class="rd k-encore"><b>15</b><span>Бис</span><em></em></li></ol></div></div>
+    <div class="rlegend" aria-hidden="true"><span class="k-fight"><i></i>бой</span><span class="k-boss"><i></i>босс</span><span class="k-side"><i></i>сайдшоу</span><span class="k-def"><i></i>оборона</span><span class="k-final"><i></i>Кольяччи</span><span class="k-encore"><i></i>бис</span></div>
+    <ul class="facts-list">
+      <li>В каждом бою выпадает одна комната из трёх тем врагов: клоуны, лягушки или вселенские ужасы.</li>
+      <li>Сайдшоу (раунды 5 и 10) — мини-игры за золото без боя; смерти там жизни не тратят.</li>
+      <li>Между раундами — кулисы: лавка, святыня и гости с наградами. Раунд без смертей даёт +10% золота.</li>
+      <li>Победа над Кольяччи открывает следующий уровень сложности, а шестерёнки за забег идут на героев и улучшения.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="bosses" data-spy="run" aria-labelledby="h-bosses">
+    <div class="sec-head"><h2 id="h-bosses">Боссы</h2><span class="sub">6 автоматонов и Кольяччи</span><span class="rule"></span></div>
+    <div class="bgroup"><div class="bgroup-h"><strong>Финал этапа 1</strong><span>раунд 4 · выпадает один из трёх</span></div><div class="bosses"><article class="boss" style="--k:#62c6ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Механический мессия</h3><span class="bt">Pugna-автоматон</span><div class="br2">Раунд 4</div></article><article class="boss" style="--k:#62c6ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Махинация Мэльрона</h3><span class="bt">Tidehunter-автоматон</span><div class="br2">Раунд 4</div></article><article class="boss" style="--k:#62c6ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Зубастый зубач 2.0</h3><span class="bt">Lifestealer-автоматон</span><div class="br2">Раунд 4</div></article></div></div>
+    <div class="bgroup"><div class="bgroup-h"><strong>Финал этапа 2</strong><span>раунд 9 · выпадает один из трёх</span></div><div class="bosses"><article class="boss" style="--k:#a996ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Колодезный конструкт</h3><span class="bt">Lich-автоматон</span><div class="br2">Раунд 9</div></article><article class="boss" style="--k:#a996ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Rogue Replica</h3><span class="bt">Sven-автоматон</span><div class="br2">Раунд 9</div></article><article class="boss" style="--k:#a996ff"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Плавучий подражатель</h3><span class="bt">Morphling-автоматон</span><div class="br2">Раунд 9</div></article></div></div>
+    <div class="bgroup"><div class="bgroup-h"><strong>Гранд-финал</strong><span>раунды 14–15</span></div><div class="bosses"><article class="boss final" style="--k:#e3c77d"><span class="bi"><svg width="18" height="18" aria-hidden="true"><use href="#ic-gear"/></svg></span><h3>Король-кукловод Кольяччи</h3><span class="bt">Финальный босс</span><div class="br2">Раунды 14–15</div></article></div></div>
+  </section>
+
+  <section class="sec" id="difficulty" data-spy="difficulty" aria-labelledby="h-diff">
+    <div class="sec-head"><h2 id="h-diff">Сложность</h2><span class="sub">6 уровней</span><span class="rule"></span></div>
+    <p>Новый уровень открывает победа над Кольяччи на предыдущем. Последний уровень, «Безумие», бесконечный. Названия — как в русском клиенте Dota 2.</p>
+    <div class="tbl-wrap">
+      <div class="tbl-scroll"><table class="tbl"><thead><tr><th scope="col">Ур.</th><th scope="col">Сложность</th><th scope="col" class="r">Жизнь в лавке</th><th scope="col" class="r">Перенос</th></tr></thead><tbody><tr><td><span class="lvl" style="background:#8a94a6">0</span></td><td><span class="dname">Клоун<small>Clown</small></span></td><td class="r strong">500</td><td class="r"><span class="carry"><i><b style="width:100%"></b></i>100%</span></td></tr><tr><td><span class="lvl" style="background:#5fb3ff">1</span></td><td><span class="dname">Остряк<small>Joker</small></span></td><td class="r strong">600</td><td class="r"><span class="carry"><i><b style="width:95%"></b></i>95%</span></td></tr><tr><td><span class="lvl" style="background:#7fe0c0">2</span></td><td><span class="dname">Шут<small>Jester</small></span></td><td class="r strong">700</td><td class="r"><span class="carry"><i><b style="width:90%"></b></i>90%</span></td></tr><tr class="hl"><td><span class="lvl" style="background:#f2c14e">3</span></td><td><span class="dname">Арлекин<span class="dtag">порог курьера</span><small>Harlequin</small></span></td><td class="r strong">800</td><td class="r"><span class="carry"><i><b style="width:85%"></b></i>85%</span></td></tr><tr><td><span class="lvl" style="background:#ff7a45">4</span></td><td><span class="dname">Король кукол<small>Puppet King</small></span></td><td class="r strong">800</td><td class="r"><span class="carry"><i><b style="width:80%"></b></i>80%</span></td></tr><tr><td><span class="lvl" style="background:#ff4a4a">5+</span></td><td><span class="dname">Безумие<small>Insanity · бесконечный</small></span></td><td class="r strong">800</td><td class="r"><span class="carry"><i><b style="width:75%"></b></i>75%</span></td></tr></tbody></table></div>
+      <div class="tbl-foot">«Жизнь в лавке» — цена новой жизни в золоте. «Перенос» — какая часть недобранного золота и опыта переходит в следующий раунд (по файлам игры). С «Арлекина» засчитываются победы для курьера Cosmic Chaos Baby Roshan.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" data-spy="faq" aria-labelledby="h-faq">
+    <div class="sec-head"><h2 id="h-faq">Частые вопросы</h2><span class="sub">коротко и по делу</span><span class="rule"></span></div>
+    <div class="faq"><details><summary>Что такое «Балаган безумия»?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Кооперативный режим Dota 2 на 4 игроков из 2 акта «Тёмного карнавала» — «Вселенский хаос» (вышел 3 декабря 2026 года). Команда проходит 15 раундов, между раундами покупает предметы в лавке, а в финале сражается с Кольяччи — Королём-кукловодом.</p></div></details><details><summary>Нужно ли платить, чтобы играть?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Нет. Режим бесплатный.</p></div></details><details><summary>Можно ли играть без друзей?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да: можно играть одному — подбор найдёт команду. Но полной группой выгоднее: +5% шестерёнок за каждого другого участника, то есть +15% вчетвером.</p></div></details><details><summary>Что качать в дереве улучшений первым?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>По статистике забегов (данные источника) первой чаще всего берут «Мощь» до 4-го узла «Стартовая примочка» — это 6 очков. Дальше стрелкам — «Атака» до «Дальности атаки», Dark Seer и Timbersaw — «Заклинания», остальным — «Ресурсы» до «Дополнительной жизни». «Везение» берут часто, но процент побед с ним ниже.</p><p><button type="button" class="btn btn-sm btn-gold" data-apply="start">Применить пресет «Старт» в симуляторе</button></p></div></details><details><summary>Можно ли взять всё дерево улучшений?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Нет. Всё дерево из 64 узлов стоит 146 очков, а очков можно иметь не больше 80. Текущие улучшения можно сбросить в любой момент и выбрать другие.</p></div></details><details><summary>Сколько шестерёнок нужно на все 80 очков?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>≈7 920 — это <strong>расчёт</strong>, а не число из игры: первое очко стоит 20 шестерёнок, каждое следующее на 2 дороже. Если первое очко уже стоит 22, все 80 обойдутся в 8 080.</p></div></details><details><summary>Сколько стоит открыть всех героев?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>21 герой × 100 шестерёнок = 2 100. Восемь героев доступны сразу. Девять из платных откроются только с главой «Ритуал призыва»: Valve её ещё не открыла и дату не объявила.</p></div></details><details><summary>Как получить курьера Cosmic Chaos Baby Roshan?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Победить Кольяччи каждым героем на сложности «Арлекин» или выше. Девять героев откроются только с главой «Ритуал призыва», поэтому курьер станет доступен не раньше неё.</p></div></details><details><summary>Сколько жизней у героя?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>На старте 2, максимум 3. «Дополнительная жизнь» (ветка «Ресурсы», узел 4) даёт третью сразу, а «Повышенный запас жизней» (узел 8) поднимает потолок до 4 и добавляет ещё одну на старте. Новая жизнь в лавке стоит 500–800 золота: цена растёт со сложностью.</p></div></details><details><summary>До какого числа идёт событие?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Valve не назвала дату окончания. В файлах игры сезон 2 акта записан до 10 марта 2027 года, но это запись в файлах, а не официальный анонс.</p></div></details><details><summary>Можно ли пройти 2 акт без «Балагана безумия»?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да. Прогресс 2 акта идёт и в обычных матчах Dota 2, как в 1 акте. «Балаган безумия» — второй путь по сюжету, если хочется играть вместе, а не против других.</p></div></details></div>
+  </section>
+</main>
+
+<aside class="toc" aria-label="Оглавление">
+  <p class="toc-title">На странице</p>
+  <nav><a href="#overview" class="">Обзор режима</a><a href="#gears" class="sub">Шестерёнки</a><a href="#tree" class="sub">Симулятор дерева</a><a href="#points" class="sub">Очки улучшений</a><a href="#branches" class="sub">Все 8 веток</a><a href="#heroes" class="">Герои</a><a href="#run" class="">Забег за минуту</a><a href="#bosses" class="sub">Боссы</a><a href="#difficulty" class="">Сложность</a><a href="#faq" class="">FAQ</a></nav>
+  <div class="toc-build">Ваш билд<b><span id="tocSpent">0</span> / 80</b>≈ <span id="tocGears">0</span> шестерёнок (расчёт)<div style="margin-top:10px"><a class="btn btn-sm" href="#tree" style="width:100%">К симулятору</a></div></div>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="container foot">
+    <div>
+      <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e3c77d" fill-rule="evenodd" d="M16.00,4.00 L16.94,1.03 L19.73,1.47 L19.71,4.59 L23.05,6.29 L25.56,4.44 L27.56,6.44 L25.71,8.95 L27.41,12.29 L30.53,12.27 L30.97,15.06 L28.00,16.00 L27.41,19.71 L29.95,21.52 L28.66,24.04 L25.71,23.05 L23.05,25.71 L24.04,28.66 L21.52,29.95 L19.71,27.41 L16.00,28.00 L15.06,30.97 L12.27,30.53 L12.29,27.41 L8.95,25.71 L6.44,27.56 L4.44,25.56 L6.29,23.05 L4.59,19.71 L1.47,19.73 L1.03,16.94 L4.00,16.00 L4.59,12.29 L2.05,10.48 L3.34,7.96 L6.29,8.95 L8.95,6.29 L7.96,3.34 L10.48,2.05 L12.29,4.59 Z M24.20,16.00 A8.2,8.2 0 1 0 7.80,16.00 A8.2,8.2 0 1 0 24.20,16.00 Z"/><path fill="#e3c77d" d="M16 9.5l1.7 4.8 4.8 1.7-4.8 1.7L16 22.5l-1.7-4.8-4.8-1.7 4.8-1.7z"/></svg><span>Кодекс Балагана</span></a>
+      <p>Неофициальный фанатский гайд по режиму «Балаган безумия». Не связан с Valve Corporation; Dota 2 — товарный знак Valve. Значения с пометкой «расчёт» получены по формуле, а не взяты из клиента игры.</p>
+    </div>
+    <div>
+      <strong style="color:var(--text-hi)">Источники данных</strong> · последняя сверка 7 декабря 2026
+      <ul>
+        <li><a href="https://battlepass.ru/dota2/temnyy-karnaval/balagan-bezumiya/uluchsheniya" target="_blank" rel="noopener">Улучшения за шестерёнки</a> — сборка 27103803</li>
+        <li><a href="https://battlepass.ru/dota2/temnyy-karnaval/balagan-bezumiya" target="_blank" rel="noopener">Обзор режима</a> — сборка 27160998</li>
+        <li><a href="https://battlepass.ru/dota2/temnyy-karnaval" target="_blank" rel="noopener">Обзор события «Тёмный карнавал»</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div id="tip" class="tip" role="tooltip" aria-hidden="true"></div>
+<script>(function(){
+"use strict";
+var DATA = [{"id": "shop", "ru": "Лавка", "en": "Shop", "color": "#e3c77d", "ca": "rgba(227,199,125,0.35)", "total": 18, "nodes": [{"n": "Стартовое золото", "e": "+25 к золоту в начале каждой игры.", "c": 1, "note": ""}, {"n": "Дешёвые замены", "e": "Замены товаров в лавке стоят на 5% дешевле.", "c": 1, "note": ""}, {"n": "Стартовое золото", "e": "+25 к золоту в начале каждой игры.", "c": 1, "note": ""}, {"n": "Ограниченное предложение", "e": "В лавке появляется ещё одно ограниченное предложение.", "c": 3, "note": ""}, {"n": "Бесплатная замена", "e": "1 бесплатная замена товаров в лавке на каждую игру.", "c": 2, "note": ""}, {"n": "Стартовое золото", "e": "+50 к золоту в начале каждой игры.", "c": 2, "note": ""}, {"n": "Бесплатная замена", "e": "1 бесплатная замена товаров в лавке на каждую игру.", "c": 2, "note": ""}, {"n": "Ячейка в лавке", "e": "В лавке появляется ещё один предмет.", "c": 6, "note": ""}]}, {"id": "resources", "ru": "Ресурсы", "en": "Resources", "color": "#7fe0c0", "ca": "rgba(127,224,192,0.35)", "total": 18, "nodes": [{"n": "Жизненная сила", "e": "+3 к максимальному здоровью за уровень.", "c": 1, "note": ""}, {"n": "Энергия", "e": "+3 к максимальной мане за уровень.", "c": 1, "note": ""}, {"n": "Заряженные зелья", "e": "Зелья на 5% эффективнее.", "c": 1, "note": ""}, {"n": "Дополнительная жизнь", "e": "+1 жизнь в начале каждой игры.", "c": 3, "note": "Третья жизнь сразу на старте (без улучшений — 2)."}, {"n": "Заряженные зелья", "e": "Зелья на 10% эффективнее.", "c": 2, "note": ""}, {"n": "Энергия", "e": "+6 к максимальной мане за уровень.", "c": 2, "note": ""}, {"n": "Жизненная сила", "e": "+6 к максимальному здоровью за уровень.", "c": 2, "note": ""}, {"n": "Повышенный запас жизней", "e": "+1 к максимуму жизней и +1 жизнь в начале каждой игры.", "c": 6, "note": "Потолок жизней поднимается с 3 до 4."}]}, {"id": "power", "ru": "Мощь", "en": "Power", "color": "#ff8f3d", "ca": "rgba(255,143,61,0.35)", "total": 18, "nodes": [{"n": "Атрибуты", "e": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.", "c": 1, "note": ""}, {"n": "Атрибуты", "e": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.", "c": 1, "note": ""}, {"n": "Все атрибуты", "e": "+2 ко всем атрибутам.", "c": 1, "note": ""}, {"n": "Стартовая примочка", "e": "Ваш герой начинает каждую игру со случайной обычной примочкой.", "c": 3, "note": "Самая частая первая цель в дереве (данные источника)."}, {"n": "Атрибуты", "e": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев.", "c": 2, "note": ""}, {"n": "Улучшение стартовой примочки", "e": "Ваша случайная стартовая примочка имеет следующий уровень редкости.", "c": 2, "note": ""}, {"n": "Все атрибуты", "e": "+3 ко всем атрибутам.", "c": 2, "note": ""}, {"n": "Улучшение стартовой примочки", "e": "Ваша случайная стартовая примочка имеет следующий уровень редкости.", "c": 6, "note": ""}]}, {"id": "discounts", "ru": "Скидки", "en": "Discounts", "color": "#62c6ff", "ca": "rgba(98,198,255,0.35)", "total": 18, "nodes": [{"n": "Крупные скидки", "e": "Увеличивает скидки в лавке ещё на 1%.", "c": 1, "note": ""}, {"n": "Дешёвые примочки", "e": "Примочки в лавке стоят на 1% дешевле.", "c": 1, "note": ""}, {"n": "Крупные скидки", "e": "Увеличивает скидки в лавке ещё на 1%.", "c": 1, "note": ""}, {"n": "Дешёвые жизни", "e": "Жизни в лавке стоят на 15% дешевле.", "c": 3, "note": ""}, {"n": "Дешёвые примочки", "e": "Примочки в лавке стоят на 2% дешевле.", "c": 2, "note": ""}, {"n": "Крупные скидки", "e": "Увеличивает скидки в лавке ещё на 3%.", "c": 2, "note": ""}, {"n": "Дешёвые примочки", "e": "Примочки в лавке стоят на 2% дешевле.", "c": 2, "note": ""}, {"n": "Больше скидок", "e": "Шанс в 50% получить на одну скидку больше при замене товаров в лавке.", "c": 6, "note": "В английском тексте — на каждый shop roll."}]}, {"id": "fortune", "ru": "Везение", "en": "Fortune", "color": "#2fb143", "ca": "rgba(47,177,67,0.35)", "total": 18, "nodes": [{"n": "Талисман удачи", "e": "Больше удачи.", "c": 1, "note": "+4 удачи."}, {"n": "Талисман удачи", "e": "Больше удачи.", "c": 1, "note": "+4 удачи."}, {"n": "Талисман удачи", "e": "Больше удачи.", "c": 1, "note": "+4 удачи."}, {"n": "Легендарные примочки", "e": "Удваивает шанс найти примочку легендарной редкости.", "c": 3, "note": ""}, {"n": "Талисман удачи", "e": "Ещё больше удачи.", "c": 2, "note": "+8 удачи."}, {"n": "Талисман удачи", "e": "Ещё больше удачи.", "c": 2, "note": "+8 удачи."}, {"n": "Талисман удачи", "e": "Ещё больше удачи.", "c": 2, "note": "+8 удачи."}, {"n": "Дополнительные примочки", "e": "При замене товаров в лавке появится ещё 1 базовый предмет с примочкой.", "c": 6, "note": "В английском тексте — на каждый shop roll."}]}, {"id": "survival", "ru": "Выживание", "en": "Survival", "color": "#0396ff", "ca": "rgba(3,150,255,0.35)", "total": 18, "nodes": [{"n": "Сопротивление магии", "e": "+2% к сопротивлению магии.", "c": 1, "note": ""}, {"n": "Проворство", "e": "+4 к скорости передвижения.", "c": 1, "note": ""}, {"n": "Броня", "e": "+2 к броне.", "c": 1, "note": ""}, {"n": "Уклонение", "e": "+4% к уклонению.", "c": 3, "note": ""}, {"n": "Проворство", "e": "+4 к скорости передвижения.", "c": 2, "note": ""}, {"n": "Сопротивление магии", "e": "+4% к сопротивлению магии.", "c": 2, "note": ""}, {"n": "Проворство", "e": "+4 к скорости передвижения.", "c": 2, "note": ""}, {"n": "Больше проворства", "e": "+5% к скорости передвижения.", "c": 6, "note": ""}]}, {"id": "attack", "ru": "Атака", "en": "Attack", "color": "#ec57ce", "ca": "rgba(236,87,206,0.35)", "total": 18, "nodes": [{"n": "Урон от атак", "e": "+4 к урону от атак.", "c": 1, "note": ""}, {"n": "Скорость атаки", "e": "+5 к скорости атаки.", "c": 1, "note": ""}, {"n": "Урон от атак", "e": "+3 к урону от атак.", "c": 1, "note": ""}, {"n": "Дальность атаки", "e": "+80 к дальности атаки. Герои ближнего боя получают половину.", "c": 3, "note": "Цель для стрелков (данные источника)."}, {"n": "Скорость атаки", "e": "+10 к скорости атаки.", "c": 2, "note": ""}, {"n": "Урон от атак", "e": "+8 к урону от атак.", "c": 2, "note": ""}, {"n": "Больше скорости атаки", "e": "+5% к скорости атаки.", "c": 2, "note": ""}, {"n": "Вампиризм", "e": "+8% к вампиризму.", "c": 6, "note": ""}]}, {"id": "spells", "ru": "Заклинания", "en": "Spells", "color": "#a996ff", "ca": "rgba(169,150,255,0.35)", "total": 20, "nodes": [{"n": "Дальность заклинаний", "e": "+40 к дальности заклинаний.", "c": 1, "note": ""}, {"n": "Урон от заклинаний", "e": "+2% к урону от заклинаний.", "c": 1, "note": ""}, {"n": "Дальность заклинаний", "e": "+40 к дальности заклинаний.", "c": 1, "note": ""}, {"n": "Уменьшение перезарядок", "e": "+5% к уменьшению перезарядок.", "c": 3, "note": ""}, {"n": "Урон от заклинаний", "e": "+2% к урону от заклинаний.", "c": 2, "note": ""}, {"n": "Радиус заклинаний", "e": "+50 к радиусу заклинаний.", "c": 4, "note": ""}, {"n": "Урон от заклинаний", "e": "+2% к урону от заклинаний.", "c": 2, "note": ""}, {"n": "Вампиризм заклинаниями", "e": "+8% к вампиризму заклинаниями.", "c": 6, "note": ""}]}];
+var PRESETS = {"start": [0, 0, 4, 0, 0, 0, 0, 0], "base": [0, 4, 5, 0, 0, 0, 4, 0], "mid": [2, 5, 6, 0, 0, 4, 5, 4], "max": [4, 8, 8, 4, 0, 4, 8, 5]};
+var PRESET_NAMES = {start:"Старт",base:"База",mid:"Мид",max:"Максимум"};
+var LIMIT = 80;
+var state = DATA.map(function(){return 0;});
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");}
+function G(n){return n*(n+19);} /* расчёт: сумма 20+2(k-1) для k=1..n */
+function cost(b,from,to){var s=0;for(var k=from;k<to;k++)s+=DATA[b].nodes[k].c;return s;}
+function spent(){var s=0;for(var b=0;b<state.length;b++)s+=cost(b,0,state[b]);return s;}
+
+var tree=$("#treeRows"), rows=[];
+DATA.forEach(function(br,b){
+  var row=document.createElement("div");
+  row.className="row"; row.style.setProperty("--c",br.color); row.style.setProperty("--ca",br.ca);
+  row.innerHTML='<div class="row-label"><span class="bname">'+br.ru+'</span><span class="bcount"><b>0</b> / '+br.total+'</span><span class="bmark"></span></div><div class="track"><div class="line"><i></i></div></div>';
+  var track=row.querySelector(".track");
+  var btns=br.nodes.map(function(n,i){
+    var el=document.createElement("button");
+    el.type="button";
+    el.className="node"+(i===3?" m":"")+(i===7?" f":"");
+    el.textContent=n.c; el.dataset.b=b; el.dataset.i=i;
+    track.appendChild(el); return el;
+  });
+  tree.appendChild(row);
+  rows.push({btns:btns,count:row.querySelector(".bcount b"),fill:row.querySelector(".line i")});
+});
+
+var msgEl=$("#msg");
+function say(t,warn){msgEl.textContent=t;msgEl.classList.toggle("warn",!!warn);}
+
+function update(){
+  var sp=spent(), free=LIMIT-sp, taken=0;
+  rows.forEach(function(r,b){
+    var lvl=state[b]; taken+=lvl;
+    r.count.textContent=cost(b,0,lvl);
+    r.fill.style.width=(lvl>1?((lvl-1)/7*100):0)+"%";
+    r.btns.forEach(function(el,i){
+      var on=i<lvl, need=on?0:cost(b,lvl,i+1), n=DATA[b].nodes[i];
+      el.classList.toggle("on",on);
+      el.classList.toggle("next",!on&&i===lvl&&need<=free);
+      el.classList.toggle("cant",!on&&need>free);
+      el.setAttribute("aria-pressed",on?"true":"false");
+      el.setAttribute("aria-label","«"+DATA[b].ru+"», узел "+(i+1)+" из 8: "+n.n+". Цена "+n.c+" оч. "+(on?"В билде.":"Чтобы взять по порядку: "+need+" оч."));
+    });
+  });
+  $("#spent").textContent=sp; $("#free").textContent=free; $("#nodesTaken").textContent=taken;
+  $("#gearCost").textContent=fmt(G(sp)); $("#meter").style.width=(sp/LIMIT*100)+"%";
+  var ts=$("#tocSpent"); if(ts){ts.textContent=sp; $("#tocGears").textContent=fmt(G(sp));}
+  DATA.forEach(function(br,b){
+    var chip=document.querySelector('[data-live="'+b+'"]');
+    if(chip){var v=cost(b,0,state[b]);chip.textContent="в билде "+v+" / "+br.total;chip.classList.toggle("has",v>0);}
+    $$("#br-"+br.id+" li.nd").forEach(function(li,i){li.classList.toggle("inb",i<state[b]);});
+  });
+  var act=null;
+  Object.keys(PRESETS).forEach(function(k){if(PRESETS[k].every(function(v,i){return v===state[i];}))act=k;});
+  $$(".pill[data-preset]").forEach(function(p){var a=p.dataset.preset===act;p.classList.toggle("active",a);p.setAttribute("aria-pressed",a?"true":"false");});
+  try{localStorage.setItem("balagan-build",JSON.stringify(state));}catch(e){}
+}
+
+var tip=$("#tip"), tipFor=null;
+function tipHTML(b,i){
+  var br=DATA[b], n=br.nodes[i], lvl=state[b], on=i<lvl, sp=spent(), free=LIMIT-sp;
+  var kind=i===3?" · веха":(i===7?" · финал":"");
+  var dl='<dt>Цена узла</dt><dd class="gold">'+n.c+' оч.</dd><dt>Весь путь 1–'+(i+1)+'</dt><dd>'+cost(b,0,i+1)+' оч.</dd>';
+  var foot;
+  if(on){
+    dl+='<dt>Статус</dt><dd class="ok">в билде</dd>';
+    foot="Клик — откатить ветку до узла "+i+" (вернёт "+cost(b,i,lvl)+" оч.)";
+  } else {
+    var need=cost(b,lvl,i+1);
+    dl+='<dt>Докупить сейчас</dt><dd>'+need+' оч.</dd>';
+    if(need<=free){ dl+='<dt>≈ шестерёнок (расчёт)</dt><dd>'+fmt(G(sp+need)-G(sp))+'</dd>'; foot="Клик — взять узлы по порядку до этого"; }
+    else { dl+='<dt>Свободно</dt><dd class="warn">'+free+' оч.</dd>'; foot="Не хватает очков — освободите их в других ветках"; }
+  }
+  return '<div class="tb"><i style="background:'+br.color+'"></i>'+br.ru+' · узел '+(i+1)+' из 8'+kind+'</div><h4>'+n.n+'</h4><p>'+n.e+'</p>'+(n.note?'<p class="tn">'+n.note+'</p>':'')+'<dl>'+dl+'</dl><div class="tf">'+foot+'</div>';
+}
+function place(el){
+  var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, m=12;
+  var x=r.left+r.width/2-tw/2; x=Math.max(m,Math.min(x,window.innerWidth-tw-m));
+  var y=r.top-th-12; if(y<72) y=r.bottom+12;
+  if(y+th>window.innerHeight-8) y=Math.max(72,window.innerHeight-th-8);
+  tip.style.left=Math.round(x)+"px"; tip.style.top=Math.round(y)+"px";
+}
+function showTip(el){
+  tip.innerHTML=tipHTML(+el.dataset.b,+el.dataset.i); tipFor=el;
+  tip.classList.add("show"); tip.setAttribute("aria-hidden","false"); place(el);
+}
+function hideTip(){tip.classList.remove("show");tip.setAttribute("aria-hidden","true");tipFor=null;}
+tree.addEventListener("mouseover",function(e){var el=e.target.closest(".node");if(el&&el!==tipFor)showTip(el);});
+tree.addEventListener("mouseleave",function(){var a=document.activeElement,kb=false;try{kb=!!(a&&tree.contains(a)&&a.matches(":focus-visible"));}catch(e){}if(!kb)hideTip();});
+tree.addEventListener("focusin",function(e){var el=e.target.closest(".node");if(el)showTip(el);});
+tree.addEventListener("focusout",function(e){if(!e.relatedTarget||!tree.contains(e.relatedTarget))hideTip();});
+window.addEventListener("scroll",function(){if(tipFor)place(tipFor);},{passive:true});
+window.addEventListener("resize",function(){if(tipFor)place(tipFor);});
+$(".tree-scroll").addEventListener("scroll",function(){if(tipFor)place(tipFor);},{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideTip();});
+document.addEventListener("click",function(e){if(!e.target.closest(".node"))hideTip();});
+
+tree.addEventListener("click",function(e){
+  var el=e.target.closest(".node"); if(!el) return;
+  var b=+el.dataset.b, i=+el.dataset.i, br=DATA[b];
+  if(state[b]>i){
+    var back=cost(b,i,state[b]); state[b]=i;
+    say("«"+br.ru+"»: откат до узла "+i+" (−"+back+" оч.).");
+  } else {
+    var need=cost(b,state[b],i+1), free=LIMIT-spent();
+    if(need>free){
+      say("Не хватает очков: до узла "+(i+1)+" ветки «"+br.ru+"» нужно "+need+", свободно "+free+".",true);
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      showTip(el); return;
+    }
+    state[b]=i+1; say("«"+br.ru+"»: взято до узла "+(i+1)+" (+"+need+" оч.).");
+  }
+  update(); showTip(el);
+});
+function applyPreset(k){
+  PRESETS[k].forEach(function(v,i){state[i]=v;}); update();
+  say("Пресет «"+PRESET_NAMES[k]+"»: "+spent()+" оч.");
+}
+$$(".pill[data-preset]").forEach(function(p){p.addEventListener("click",function(){applyPreset(p.dataset.preset);});});
+$("#reset").addEventListener("click",function(){state=state.map(function(){return 0;});update();hideTip();say("Билд сброшен.");});
+$$("[data-apply]").forEach(function(btn){btn.addEventListener("click",function(){applyPreset(btn.dataset.apply);var t=$("#tree");if(t)t.scrollIntoView({behavior:"smooth"});});});
+
+try{var saved=JSON.parse(localStorage.getItem("balagan-build")||"null");
+  if(Array.isArray(saved)&&saved.length===8){var tot=0;saved.forEach(function(v,b){v=Math.max(0,Math.min(8,v|0));tot+=cost(b,0,v);});
+    if(tot<=LIMIT)saved.forEach(function(v,b){state[b]=Math.max(0,Math.min(8,v|0));});}}catch(e){}
+var fromCalc=null;
+try{
+  var qPairs=location.search.slice(1).split("&"), qBuild="", qFrom="";
+  qPairs.forEach(function(kv){var i=kv.indexOf("=");if(i<1)return;var k=kv.slice(0,i),v="";
+    try{v=decodeURIComponent(kv.slice(i+1).replace(/\+/g," "));}catch(e){return;}
+    if(k==="build")qBuild=v;else if(k==="from")qFrom=v.slice(0,40);});
+  if(qBuild){
+    var qLv=/^[0-8]{8}$/.test(qBuild)?qBuild.split(""):qBuild.split(",");
+    if(qLv.length===8&&qLv.every(function(x){return /^[0-8]$/.test(String(x).trim());})){
+      var qTot=0; qLv=qLv.map(function(x){return parseInt(x,10);});
+      qLv.forEach(function(v,b){qTot+=cost(b,0,v);});
+      if(qTot<=LIMIT){qLv.forEach(function(v,b){state[b]=v;});fromCalc={from:qFrom,pts:qTot};}
+    }
+  }
+}catch(e){}
+update();
+if(fromCalc){say("Билд из калькулятора"+(fromCalc.from?" ("+fromCalc.from+")":"")+": "+fromCalc.pts+" оч. — "+fmt(G(fromCalc.pts))+" шестерёнок. Он заменил сохранённый билд; «Сбросить билд» обнуляет дерево.");
+  var qTree=document.getElementById("tree");if(qTree&&location.hash==="#tree")setTimeout(function(){qTree.scrollIntoView({block:"start",behavior:"instant"});},0);}
+else say("");
+
+var calc=$("#calcN");
+function updCalc(){var n=+calc.value;$("#calcOut").textContent=n;$("#calcNext").textContent=n?fmt(20+2*(n-1)):"—";$("#calcTotal").textContent=fmt(G(n));$("#calcAlt").textContent=fmt(n*(n+21));}
+calc.addEventListener("input",updCalc); updCalc();
+
+$("#toggleAll").addEventListener("click",function(){
+  var ds=$$("details.br"), open=!ds.every(function(d){return d.open;});
+  ds.forEach(function(d){d.open=open;}); this.textContent=open?"Свернуть все":"Раскрыть все";
+});
+
+$$(".hpill").forEach(function(p){p.addEventListener("click",function(){
+  var f=p.dataset.f;
+  $$(".hpill").forEach(function(q){var a=q===p;q.classList.toggle("active",a);q.setAttribute("aria-pressed",a?"true":"false");});
+  $$(".htile").forEach(function(t){var g=t.dataset.g;
+    t.hidden=!(f==="all"||(f==="free"&&g==="free")||(f==="paid"&&g!=="free")||(f==="ritual"&&g==="ritual"));});
+  $$(".hgroup").forEach(function(gr){gr.hidden=!gr.querySelector(".htile:not([hidden])");});
+});});
+
+var navLinks=$$(".nav-links a"), tocLinks=$$(".toc nav a");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;
+    var id=en.target.id, nav=en.target.getAttribute("data-spy");
+    navLinks.forEach(function(a){a.classList.toggle("active",a.dataset.nav===nav);});
+    tocLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+id);});
+  });},{rootMargin:"-40% 0px -55% 0px"});
+  $$("main [data-spy]").forEach(function(s){io.observe(s);});
+}
+$$(".toc-m nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").open=false;});});
+})();
+</script>
+</body>
+</html>
